@@ -17,6 +17,491 @@
         "chatSessionId": "sess_9094cee8-9aab-4edf-aee1-70f44ac4c0f4",
         "timestamp": 1795876662338
       }
+    ],
+    "2. Replace `public/favicon.svg` with the logo SVG": [
+      {
+        "executionId": "84a495f3-fe8b-4034-b9cc-5d8117a939cc",
+        "chatSessionId": "sess_d68bb082-d60e-4d52-a581-60a860a701ff",
+        "timestamp": 1795877315032
+      },
+      {
+        "executionId": "84a495f3-fe8b-4034-b9cc-5d8117a939cc",
+        "chatSessionId": "sess_d68bb082-d60e-4d52-a581-60a860a701ff",
+        "timestamp": 1795877343409
+      }
+    ],
+    "3. Add static rewrite config files for SPA routing": [
+      {
+        "executionId": "cc4012a9-9db1-4df3-9c7c-36729de27ba1",
+        "chatSessionId": "sess_6fb7338a-8108-4d7d-988d-fe3f053f7154",
+        "timestamp": 1795878515876
+      },
+      {
+        "executionId": "cc4012a9-9db1-4df3-9c7c-36729de27ba1",
+        "chatSessionId": "sess_6fb7338a-8108-4d7d-988d-fe3f053f7154",
+        "timestamp": 1795878531503
+      }
+    ],
+    "4. Create typed content modules in `src/content/`": [
+      {
+        "executionId": "b97cdc54-e7f2-4070-a54c-8eedb218ca4c",
+        "chatSessionId": "sess_8190baee-ac9f-4e36-a7ae-52886b774bf0",
+        "timestamp": 1795878612984
+      },
+      {
+        "executionId": "b97cdc54-e7f2-4070-a54c-8eedb218ca4c",
+        "chatSessionId": "sess_8190baee-ac9f-4e36-a7ae-52886b774bf0",
+        "timestamp": 1795878641278
+      }
+    ],
+    "5. Create `src/components/Logo/Logo.tsx`": [
+      {
+        "executionId": "11eccd05-274b-4225-9ddf-e2b8ce850220",
+        "chatSessionId": "sess_9374301b-63ca-42a8-b72e-469dd5811d0f",
+        "timestamp": 1795878688227
+      },
+      {
+        "executionId": "11eccd05-274b-4225-9ddf-e2b8ce850220",
+        "chatSessionId": "sess_9374301b-63ca-42a8-b72e-469dd5811d0f",
+        "timestamp": 1795878738002
+      }
+    ],
+    "6. Create `src/layout/Layout.tsx`": [
+      {
+        "executionId": "52f7cb04-8739-4bb5-a435-2f3dfc8d9d34",
+        "chatSessionId": "sess_b9cd94da-b616-479a-aba1-75725a49cf24",
+        "timestamp": 1795878782618
+      },
+      {
+        "executionId": "52f7cb04-8739-4bb5-a435-2f3dfc8d9d34",
+        "chatSessionId": "sess_b9cd94da-b616-479a-aba1-75725a49cf24",
+        "timestamp": 1795878919694
+      }
+    ],
+    "7. Create `src/components/Navbar/Navbar.tsx` and `Navbar.css`": [
+      {
+        "executionId": "12cd93d8-43e3-4498-b4c4-d1e23486dd0e",
+        "chatSessionId": "sess_56d0a08e-4653-495f-bca8-315d4a8d93a2",
+        "timestamp": 1795879823035
+      },
+      {
+        "executionId": "12cd93d8-43e3-4498-b4c4-d1e23486dd0e",
+        "chatSessionId": "sess_56d0a08e-4653-495f-bca8-315d4a8d93a2",
+        "timestamp": 1795879924401
+      }
+    ],
+    "7.2 Implement mobile hamburger behaviour": [
+      {
+        "executionId": "814ea0f6-8a7c-4b0b-af3a-0ebf04861939",
+        "chatSessionId": "sess_ebb82832-86fb-40d4-b1b4-500db021d4b1",
+        "timestamp": 1795880039107
+      },
+      {
+        "executionId": "814ea0f6-8a7c-4b0b-af3a-0ebf04861939",
+        "chatSessionId": "sess_ebb82832-86fb-40d4-b1b4-500db021d4b1",
+        "timestamp": 1795880061637
+      }
+    ],
+    "7.1 Implement desktop Navbar layout": [
+      {
+        "executionId": "d9599be3-fd4c-44dd-b8c4-f7494d954191",
+        "chatSessionId": "sess_7aea97d4-0dbb-4275-8061-59398d091e8c",
+        "timestamp": 1795880072911
+      },
+      {
+        "executionId": "d9599be3-fd4c-44dd-b8c4-f7494d954191",
+        "chatSessionId": "sess_7aea97d4-0dbb-4275-8061-59398d091e8c",
+        "timestamp": 1795880114211
+      }
+    ],
+    "7.3 Write unit tests for Navbar": [
+      {
+        "executionId": "232fc572-511d-45fc-a110-84d3752cfe9a",
+        "chatSessionId": "sess_d8f64095-679d-4254-bd0b-ad89bc39692a",
+        "timestamp": 1795880124559
+      },
+      {
+        "executionId": "232fc572-511d-45fc-a110-84d3752cfe9a",
+        "chatSessionId": "sess_d8f64095-679d-4254-bd0b-ad89bc39692a",
+        "timestamp": 1795880439012
+      }
+    ],
+    "8. Create `src/components/Footer/Footer.tsx` and `Footer.css`": [
+      {
+        "executionId": "4f4b8903-de82-4ea1-9289-73b2eadf897b",
+        "chatSessionId": "sess_d986c800-a765-4707-801b-6d580067cb47",
+        "timestamp": 1795880588496
+      },
+      {
+        "executionId": "4f4b8903-de82-4ea1-9289-73b2eadf897b",
+        "chatSessionId": "sess_d986c800-a765-4707-801b-6d580067cb47",
+        "timestamp": 1795880673672
+      }
+    ],
+    "8.2 Write unit tests for Footer": [
+      {
+        "executionId": "d3723ceb-390c-40df-9d06-7fd63ef2981d",
+        "chatSessionId": "sess_682150ab-0626-40d2-b052-d343149b6ec7",
+        "timestamp": 1795880800111
+      },
+      {
+        "executionId": "d3723ceb-390c-40df-9d06-7fd63ef2981d",
+        "chatSessionId": "sess_682150ab-0626-40d2-b052-d343149b6ec7",
+        "timestamp": 1795880871832
+      }
+    ],
+    "9. Create `src/components/Hero/Hero.tsx` and `Hero.css`": [
+      {
+        "executionId": "efd6bfde-2765-44bb-ad8d-6b3698c529e5",
+        "chatSessionId": "sess_0bf94621-5029-4649-90d0-ab7a6bccb0f9",
+        "timestamp": 1795880939971
+      },
+      {
+        "executionId": "efd6bfde-2765-44bb-ad8d-6b3698c529e5",
+        "chatSessionId": "sess_0bf94621-5029-4649-90d0-ab7a6bccb0f9",
+        "timestamp": 1795880992667
+      }
+    ],
+    "10. Create `src/components/About/About.tsx` and `About.css`": [
+      {
+        "executionId": "8cafb63e-4714-47ff-a445-9345961049c7",
+        "chatSessionId": "sess_1b3dcfa8-4fb4-482f-868a-86869517dd07",
+        "timestamp": 1795881238201
+      },
+      {
+        "executionId": "8cafb63e-4714-47ff-a445-9345961049c7",
+        "chatSessionId": "sess_1b3dcfa8-4fb4-482f-868a-86869517dd07",
+        "timestamp": 1795881284130
+      }
+    ],
+    "11. Create `src/components/Gatherings/Gatherings.tsx` and `Gatherings.css`": [
+      {
+        "executionId": "ad960e7d-d472-4b5a-ad2b-185abf68dc63",
+        "chatSessionId": "sess_188e15d5-1807-4263-9536-15a506e17fb8",
+        "timestamp": 1795881356131
+      },
+      {
+        "executionId": "ad960e7d-d472-4b5a-ad2b-185abf68dc63",
+        "chatSessionId": "sess_188e15d5-1807-4263-9536-15a506e17fb8",
+        "timestamp": 1795881406039
+      }
+    ],
+    "4.1 Create `src/content/nav.ts` — export `NavContent` interface and `navContent` object (siteName, links array, ctaLabel)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461119
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881469287
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881517634
+      }
+    ],
+    "4.2 Create `src/content/hero.ts` — export `HeroContent` interface and `heroContent` object (headline, welcomeLine, scriptureText, scriptureReference, ctaLabel)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461276
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881471787
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881520834
+      }
+    ],
+    "4.3 Create `src/content/about.ts` — export `AboutContent` interface and `aboutContent` object (heading, body, pastorName, pastorTitle, pastorTagline)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461373
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881474449
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881824899
+      }
+    ],
+    "4.4 Create `src/content/gatherings.ts` — export `GatheringItem` interface and `gatherings` array with the three events (Sunday Worship, Wednesday Fellowship Supper, Friday Midnight Vigil with `membersOnly: true`)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461490
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881477037
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881827837
+      }
+    ],
+    "4.5 Create `src/content/testimonials.ts` — export `TestimonialItem` interface and `testimonials` array with the three entries (Daniel R., Grace A., Martha K.)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461601
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881479636
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881830926
+      }
+    ],
+    "4.6 Create `src/content/footer.ts` — export `FooterContent` interface and `footerContent` object (addressLines, serviceTimeSummary, disclaimer)": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461774
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881482595
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881833998
+      }
+    ],
+    "8.1 Implement Footer component": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461866
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881839999
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881897584
+      }
+    ],
+    "9.1 Implement Hero content and layout": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881461987
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881903693
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881976030
+      }
+    ],
+    "9.2 Implement Framer Motion fade-in with reduced-motion support": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462103
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881979174
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882024899
+      }
+    ],
+    "10.1 Implement About component": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462226
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882032429
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882061923
+      }
+    ],
+    "11.1 Implement Gatherings component": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462363
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882067989
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882398622
+      }
+    ],
+    "12.1 Implement Testimonials component": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462517
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882401500
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882448332
+      }
+    ],
+    "13.1 Create `src/pages/HomePage.tsx` — renders `<main id=\"main-content\">` containing `<Hero />`, `<About />`, `<Gatherings />`, `<Testimonials />`": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462641
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882451919
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882486752
+      }
+    ],
+    "13.2 Create `src/pages/JoinPage.tsx` — renders `<main>` with centred \"Registration opens soon\" text": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462746
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882455300
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882490965
+      }
+    ],
+    "14.1 Wire up BrowserRouter and route tree": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881462869
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882494761
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882782713
+      }
+    ],
+    "15.1 Implement skip link and focus styles": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881463032
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882786703
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882937105
+      }
+    ],
+    "16. Final cleanup and checkpoint": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795881463180
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882943070
+      },
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795883006712
+      }
+    ],
+    "12. Create `src/components/Testimonials/Testimonials.tsx` and `Testimonials.css`": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882448468
+      }
+    ],
+    "13. Create page components": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882491146
+      }
+    ],
+    "14. Rewrite `src/App.tsx` and update `src/main.tsx` for routing": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882782843
+      }
+    ],
+    "15. Add skip-to-content link and accessibility polish": [
+      {
+        "executionId": "6a5eaa78-8a61-4cc3-922b-04b4ebf4d28a",
+        "chatSessionId": "sess_06598bc7-1af8-41ea-a759-14009e55322d",
+        "timestamp": 1795882937194
+      }
     ]
   }
 }

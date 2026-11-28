@@ -1,0 +1,112 @@
+/* ============================================================
+   About — The Meridian Fellowship
+   ============================================================ */
+
+/* Section container */
+#about {
+  scroll-margin-top: var(--navbar-height);
+}
+
+.about {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-padding-y) var(--section-padding-x);
+
+  /* Mobile: single column */
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* ---- Copy column ---- */
+.about__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.about__body {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 56ch;
+}
+
+/* ---- Leadership card ---- */
+.about__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Portrait placeholder — 3:4 aspect ratio */
+.about__portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-accent-light);
+  flex-shrink: 0;
+}
+
+/* Card text block */
+.about__card-text {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.about__pastor-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.about__pastor-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.about__pastor-tagline {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ---- Desktop: two-column grid (≥ 768 px) ---- */
+@media (min-width: 768px) {
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Cap the portrait height on wider screens */
+  .about__portrait {
+    max-height: 320px;
+    aspect-ratio: auto;
+    height: 320px;
+  }
+}
+
+/* ---- Large desktops: give copy column more room ---- */
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: 3fr 2fr;
+  }
+}

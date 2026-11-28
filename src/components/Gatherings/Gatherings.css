@@ -1,0 +1,124 @@
+/* ============================================================
+   Gatherings — The Meridian Fellowship
+   ============================================================ */
+
+#gatherings {
+  scroll-margin-top: var(--navbar-height);
+}
+
+.gatherings {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gatherings__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+/* ---- Headings ---- */
+.gatherings__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.gatherings__subheading {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 3rem;
+}
+
+/* ---- List ---- */
+.gatherings__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Row ---- */
+.gatherings__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gatherings__row:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---- Name + badge ---- */
+.gatherings__name-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gatherings__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+/* Gold pill badge for members-only items */
+.gatherings__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.75em;
+  border-radius: 100px;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  /* Keep badge baseline-aligned with the heading text */
+  align-self: center;
+}
+
+/* ---- Day / time meta ---- */
+.gatherings__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.gatherings__separator {
+  color: var(--color-accent-light);
+  font-size: 1rem;
+}
+
+.gatherings__time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Desktop: single row layout (≥ 600 px) ---- */
+@media (min-width: 600px) {
+  .gatherings__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .gatherings__meta {
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+}

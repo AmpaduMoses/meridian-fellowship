@@ -1,0 +1,93 @@
+/* ============================================================
+   Testimonials — The Meridian Fellowship
+   ============================================================ */
+
+/* Section anchor offset */
+#testimonials {
+  scroll-margin-top: 64px;
+}
+
+/* Outer section */
+.testimonials {
+  background-color: var(--color-bg);
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+/* Centred inner wrapper */
+.testimonials__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Section heading */
+.testimonials__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: -0.01em;
+}
+
+/* Card grid — single column by default (mobile) */
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Individual card */
+.testimonials__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonials__quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1.25rem;
+}
+
+/* Quote text */
+.testimonials__quote-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-style: italic;
+  color: var(--color-text);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* Attribution line */
+.testimonials__attribution {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.testimonials__attribution cite {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- Desktop: three-column grid (≥ 768 px) ---- */
+@media (min-width: 768px) {
+  .testimonials__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

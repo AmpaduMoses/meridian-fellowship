@@ -1,0 +1,124 @@
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+
+.footer {
+  background-color: #1F2A44;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 48px var(--section-padding-x) 32px;
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ─── Brand column ────────────────────────────────────────────────────────── */
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #E8E4D9;
+  margin-bottom: 20px;
+}
+
+.footer__brand:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.footer__site-name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #E8E4D9;
+  white-space: nowrap;
+}
+
+/* ─── Address ─────────────────────────────────────────────────────────────── */
+
+.footer__address {
+  font-style: normal;
+  margin-bottom: 12px;
+}
+
+.footer__address-line {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: rgba(232, 228, 217, 0.75);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─── Service times ───────────────────────────────────────────────────────── */
+
+.footer__service-times {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: rgba(232, 228, 217, 0.75);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─── Disclaimer column ───────────────────────────────────────────────────── */
+
+.footer__disclaimer {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: rgba(232, 228, 217, 0.6);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 480px;
+}
+
+/* ─── Bottom bar ──────────────────────────────────────────────────────────── */
+
+.footer__bottom {
+  max-width: var(--max-width);
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__copyright {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: rgba(232, 228, 217, 0.5);
+  margin: 0;
+}
+
+/* ─── Desktop layout (≥768px) ─────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .footer__brand-col {
+    flex: 1 1 auto;
+  }
+
+  .footer__disclaimer-col {
+    flex: 0 1 400px;
+    display: flex;
+    align-items: flex-end;
+  }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer,
+  .footer * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,248 @@
+/* ============================================================
+   Navbar — The Meridian Fellowship
+   Fixed top bar: logo + site name | nav links + CTA
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height, 64px);
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width, 1200px);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x, 24px);
+}
+
+/* ── Brand (logo + site name) ───────────────────────────── */
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.navbar__brand:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.navbar__site-name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  /* Prevent wrapping on small-but-not-mobile viewports */
+  white-space: nowrap;
+}
+
+/* ── Desktop nav ────────────────────────────────────────── */
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar__link {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 200ms ease;
+}
+
+.navbar__link:hover {
+  color: var(--color-accent);
+}
+
+.navbar__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── CTA button ─────────────────────────────────────────── */
+
+.navbar__cta {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: var(--color-accent);
+  color: var(--color-surface, #ffffff);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+.navbar__cta:hover {
+  background-color: #9e7d3a;
+}
+
+.navbar__cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ── Hamburger button (hidden on desktop) ────────────────── */
+
+.navbar__hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  border-radius: 3px;
+}
+
+.navbar__hamburger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ── Mobile dropdown ─────────────────────────────────────── */
+
+.navbar__mobile-menu {
+  display: none;
+}
+
+/* ============================================================
+   Responsive — below 768 px
+   ============================================================ */
+
+@media (max-width: 767px) {
+  /* Show hamburger, hide desktop nav */
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__nav {
+    display: none;
+  }
+
+  /* Mobile dropdown panel */
+  .navbar__mobile-menu {
+    display: block;
+    position: absolute;
+    top: var(--navbar-height, 64px);
+    left: 0;
+    width: 100%;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    /* Hidden until open */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 300ms ease;
+  }
+
+  .navbar__mobile-menu--open {
+    max-height: 400px; /* tall enough for all links */
+  }
+
+  .navbar__mobile-links {
+    display: flex;
+    flex-direction: column;
+    padding: 16px var(--section-padding-x, 24px) 24px;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+  }
+
+  .navbar__mobile-link {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    display: block;
+    transition: color 200ms ease;
+  }
+
+  .navbar__mobile-link:last-of-type {
+    border-bottom: none;
+  }
+
+  .navbar__mobile-link:hover {
+    color: var(--color-accent);
+  }
+
+  .navbar__mobile-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .navbar__mobile-cta {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 20px;
+    background-color: var(--color-accent);
+    color: var(--color-surface, #ffffff);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background-color 200ms ease;
+  }
+
+  .navbar__mobile-cta:hover {
+    background-color: #9e7d3a;
+  }
+
+  .navbar__mobile-cta:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Respect reduced-motion: disable slide transitions */
+@media (prefers-reduced-motion: reduce) {
+  .navbar__mobile-menu {
+    transition: none;
+  }
+
+  .navbar__link,
+  .navbar__cta,
+  .navbar__mobile-link,
+  .navbar__mobile-cta {
+    transition: none;
+  }
+}

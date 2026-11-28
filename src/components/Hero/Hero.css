@@ -1,0 +1,147 @@
+/* ============================================================
+   Hero — The Meridian Fellowship
+   ============================================================ */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--navbar-height));
+  padding: var(--section-padding-y) var(--section-padding-x);
+  scroll-margin-top: 64px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Background placeholder — 16:9 panel, capped to viewport height */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(44, 58, 90, 0.15);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: 100vh;
+  margin: auto;
+  z-index: 0;
+}
+
+/* Outer wrapper — full section width, content centred, max ~1200px */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-width); /* 1200px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+/* Headline — Cormorant Garamond */
+.hero__headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  max-width: 760px;
+}
+
+/* Welcome paragraph — Inter */
+.hero__welcome {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--color-text-muted);
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+/* Scripture figure */
+.hero__scripture {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.25rem 2rem;
+  border-left: 3px solid var(--color-accent);
+  background-color: rgba(184, 149, 74, 0.06);
+  border-radius: 0 4px 4px 0;
+  text-align: left;
+  width: 100%;
+  max-width: 540px;
+}
+
+/* blockquote inside figure — Cormorant Garamond */
+.hero__scripture-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-style: italic;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* Attribution — Inter */
+.hero__scripture-ref {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: flex-end;
+}
+
+.hero__scripture-ref cite {
+  font-style: normal;
+}
+
+/* CTA button — Inter */
+.hero__cta {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Transitions — only run when motion is acceptable */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content {
+    /* Framer Motion handles the fade-in; this guard keeps any future
+       CSS transitions from running under reduced-motion preferences. */
+  }
+
+  .hero__cta {
+    transition: background-color 200ms ease, transform 200ms ease;
+  }
+
+  .hero__cta:hover {
+    background-color: #a07d3a;
+    transform: translateY(-2px);
+  }
+}
+
+.hero__cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .hero__scripture {
+    padding: 1rem 1.25rem;
+  }
+
+  .hero__cta {
+    width: 100%;
+    text-align: center;
+  }
+}
