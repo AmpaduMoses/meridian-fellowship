@@ -5,7 +5,7 @@ inclusion: always
 
 ## Stack
 - React + TypeScript, built with Vite
-- Tailwind CSS for styling
+- Plain CSS with CSS custom properties (design tokens) for styling — no Tailwind
 - Framer Motion for animation
 - lucide-react for icons
 - Web Audio API and small audio files for sound
