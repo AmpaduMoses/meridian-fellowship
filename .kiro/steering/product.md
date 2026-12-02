@@ -45,7 +45,8 @@ The archive keeps bleeding through. That is why "glitches" show archive words
 ## Build phases (follow this order)
 - Phase 1: a normal, professional church registration website. No horror yet.
 - Phase 2: the working multi-step signup and a confirmation screen.
-- Phase 3: the cross transformation and reveal.
-- Phase 4: the glitch system.
-- Phase 5: the archive, escape and ending.
-- Optional later: webcam sign-of-the-cross release (computer vision), alternative endings.
+- Phase 3: The Antimeridian archive. Covers Acts 4-5 of the story (archive, escape and ending): the archive rooms, shards, the way out, the Mirror Room (click fallback plus optional local webcam sign of the cross) and both endings.
+- Phase 4: the cross transformation and reveal.
+- Phase 5: the glitch system.
+- Note: the archive is built before the reveal and the glitch system so it can be played and tested on its own, so the former Phase 3 (reveal) and Phase 4 (glitch) became Phases 4 and 5.
+- Optional later: alternative endings, and the Bell and Watchers trials (deferred).

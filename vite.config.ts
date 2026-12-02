@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    exclude: ['lovable-reference/**', 'node_modules/**'],
     setupFiles: ['./src/test-setup.ts'],
   },
 })

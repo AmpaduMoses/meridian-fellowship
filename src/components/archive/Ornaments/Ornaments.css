@@ -1,0 +1,154 @@
+/*
+ * Archive ornaments. Plain CSS using the --am-* tokens from styles/antimeridian.css.
+ * Materials (.am-wax, .am-gilt, .am-brass, .am-frame-void, .am-gold-rule) are defined there.
+ */
+
+.am-sigil {
+  height: 2rem;
+  width: auto;
+  color: var(--am-gold-bright);
+}
+
+/* Wax seal */
+.am-wax-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  color: var(--am-foreground);
+}
+
+.am-wax-seal__ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 72%;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--am-foreground) 25%, transparent);
+  box-shadow: inset 0 2px 4px oklch(0 0 0 / 0.5);
+}
+
+.am-wax-seal__cross {
+  height: 55%;
+  width: auto;
+  color: color-mix(in oklab, var(--am-foreground) 80%, transparent);
+}
+
+/* Empty frame */
+.am-empty-frame {
+  padding: 0.75rem;
+}
+
+.am-empty-frame__mat {
+  padding: 0.25rem;
+  background-color: var(--am-abyss);
+}
+
+.am-empty-frame__brass {
+  padding: 2px;
+}
+
+.am-empty-frame__opening {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--am-abyss);
+}
+
+.am-empty-frame__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Paper frame */
+.am-paper-frame {
+  border: 1px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+  background-color: color-mix(in oklab, var(--am-ink) 10%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--am-paper),
+    inset 0 0 0 4px color-mix(in oklab, var(--am-ink) 45%, transparent);
+}
+
+/* Paperclip */
+.am-paperclip {
+  height: 3.5rem;
+  width: auto;
+  color: var(--am-stone);
+  filter: drop-shadow(0 2px 2px oklch(0 0 0 / 0.5));
+}
+
+/* Rules */
+.am-rule {
+  width: 100%;
+}
+
+.am-diamond-rule {
+  position: relative;
+}
+
+.am-diamond-rule__gem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid var(--am-gold-bright);
+  background-color: var(--am-background);
+}
+
+.am-sigil-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.am-sigil-divider__rule {
+  flex: 1 1 0;
+}
+
+.am-sigil-divider__sigil {
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+
+/* Scripture */
+.am-scripture {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.am-scripture__text {
+  margin: 0;
+  font-family: var(--am-font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.375;
+  color: color-mix(in oklab, var(--am-foreground) 90%, transparent);
+}
+
+.am-scripture__reference {
+  margin-top: 0.75rem;
+  font-family: var(--am-font-type);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--am-gold-bright);
+}
+
+@media (min-width: 640px) {
+  .am-scripture__text {
+    font-size: 1.7rem;
+  }
+}

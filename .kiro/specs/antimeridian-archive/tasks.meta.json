@@ -1,0 +1,867 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add `fast-check` and scaffold the archive module tree": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228058704
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228073980
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228285216
+      }
+    ],
+    "2.1 Create `src/features/archive/rules/shatteredWindow.ts` with `PanelId` (`'the-wolf' | 'the-last-supper' | 'the-kiss' | 'the-denial' | 'the-trial' | 'peters-cross'`), `isPanelId`, `windowProgress`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228058835
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228289630
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228356887
+      }
+    ],
+    "3.1 Create `src/features/archive/rules/mirrorRite.ts` with `Touch`, `RiteOutcome`, `TRUE_SIGN`, `RITE_OF_DEPARTURE`, `riteOutcome`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228058917
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228290185
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228357552
+      }
+    ],
+    "4.1 Create `src/features/archive/rules/wayOut.ts` with `ExaminationState`, `answerExamination`, `BELL_ECHOES`, `bellAnswer`, `watchersProgress` (the `EXAMINATION` question data moves to a content file in task 6)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228058999
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228291741
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228358597
+      }
+    ],
+    "5.1 Create `src/features/archive/rules/member.ts` with `DEFAULT_FULL_NAME`, `formatJoinedAt`, `normalizeName`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059071
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228291874
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228359431
+      }
+    ],
+    "6. Checkpoint — rule modules": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059159
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228363104
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228450735
+      }
+    ],
+    "7.1 Create `src/features/archive/routes.ts` with `ARCHIVE_BASE`, `ArchiveRouteKey` and `archivePath`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059235
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228458784
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228561381
+      }
+    ],
+    "7.2 Create `src/features/archive/cx.ts` (tiny class-name joiner) and `src/features/archive/playerName.ts` (`readPlayerName` reading `sessionStorage` key `meridian.playerName` inside a try/catch)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059329
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228458968
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228561556
+      }
+    ],
+    "7.3 Create `src/content/archive/lore.ts` with `FILES` (9 entries), `SHEPHERDS` (5 entries), `DOSSIER_HEADINGS` (5 entries), `VISITOR`, `CHURCH_HOME`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059412
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228459078
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228561662
+      }
+    ],
+    "7.4 Create `src/content/archive/verses.ts` with the `ScriptureVerse` type and `VERSES` for the 12 KJV references used as Scripture blocks plus Ruth 1:16-17, and `src/content/archive/verses.fixture.ts` with an independently transcribed copy of the same 13 texts for the exact-wording test": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059484
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228459567
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228562630
+      }
+    ],
+    "7.5 Create `src/content/archive/panels.ts` with `Panel`, `PANELS` (6 entries in window order: The Wolf `the-wolf` (Lightbearers), The Last Supper `the-last-supper` (Correspondence), The Kiss `the-kiss` (Correspondence), The Denial `the-denial` (Lightbearers), The Trial `the-trial` (The Exposed), Peter's Cross `peters-cross` (The Shepherds), each with room, route and glass token) and `PANEL_IDS`; the old ids `vigil`, `harvest`, `garden`, `deep`, `veil` and `dawn` are not used anywhere": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059564
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228460886
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228564232
+      }
+    ],
+    "7.6 Write a content test asserting each `VERSES` entry equals its `verses.fixture.ts` counterpart character for character, and that `VERSES` Ruth 1:16-17 equals the exact string in Requirement 15.11 (required, not optional)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059650
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228618993
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229592494
+      }
+    ],
+    "8.1 Create `src/styles/antimeridian.css` with the `@import` for the Google Fonts request, the Prince Valiant `@font-face`, and the `.am-root` token block (dark palette and all font tokens) from the design's Tokens and Fonts sections": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059717
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228569844
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228613354
+      }
+    ],
+    "8.2 Add the `.am-root.am-morning` override block and the `am-body` rule": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059785
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229594649
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229625904
+      }
+    ],
+    "8.3 Add the `am-` utility classes (engraved, engraved-sm, paper, airmail, cream, lucia-script, shard-trigger, daylight-glow, dawn-reveal, frame-void, to-white, gold-rule, brass, plaque, wax, candle-glow, fade-line, shard, stone-wall, stone-floor, fog, dust, light-flood, flood-flash, door-leaf, door-light, btn-rite, scene-fade, scene-rise, scene-calm, exhibit, gilt, smoke) and their keyframes, all `am-`-prefixed": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059864
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228619554
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229594031
+      }
+    ],
+    "8.4 Add the `@media (prefers-reduced-motion: reduce)` block disabling candle flicker, smoke, fog, dust, shard pulse and fade-up, and softening the flood-flash per Requirement 11.9": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228059937
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229626038
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229671695
+      }
+    ],
+    "9. Checkpoint — stylesheet loads without touching the light side": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060016
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229675560
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229710488
+      }
+    ],
+    "10.1 Create `src/components/archive/Shards/ShardsContext.tsx` (`ShardsProvider`, `useShards`) and `ShardTrigger.tsx` (a native `button` with a caller-supplied neutral `aria-label`, `data-shard-target` set to the kebab-case Panel id, no resting highlight)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060094
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229714980
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229821480
+      }
+    ],
+    "10.2 Create `src/components/archive/Shards/ShardCounter.tsx` rendering the `windowProgress` label with `aria-live=\"polite\"`, and `Shards.css` with a faint hover glint of 200ms or less on `ShardTrigger` (no resting glow or pulse; instant and static under `prefers-reduced-motion`)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060174
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229828343
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229924137
+      }
+    ],
+    "11.1 Create `src/components/archive/Member/MemberContext.tsx` (`MemberProvider` accepting `seedName`, `useMember`) and `JoinedLine.tsx`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060251
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229715692
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229821657
+      }
+    ],
+    "12.1 Create `src/features/archive/audio/SoundContext.tsx` (`SoundProvider` defaulting to enabled, `useSound`) and `src/features/archive/audio/bell.ts` (`ringBell`, constructing `AudioContext` only when called and only if supported)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060336
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229716925
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229822604
+      }
+    ],
+    "13.1 Create `src/components/archive/Ornaments/` with `Sigil.tsx`, `InvertedCross.tsx`, `WaxSeal.tsx`, `EmptyFrame.tsx` (with the `image`/`imageAlt`/`onError`-fallback behaviour), `PaperFrame.tsx`, `Paperclip.tsx`, `Rules.tsx` (`GoldRule`, `DiamondRule`, `SigilDivider`), `Scripture.tsx`, `index.ts`, and `Ornaments.css`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060417
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229718026
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229824569
+      }
+    ],
+    "14. Checkpoint — shards, member, sound and ornaments": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060486
+      },
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229935033
+      }
+    ],
+    "15.1 Create `src/components/archive/StainedWindow/geometry.ts` with the pure geometry builders ported from the reference (`buildGeometry`, `quarries`, `remnants`, `SPLINTERS`, `DUST`, `CANDLES`)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060562
+      }
+    ],
+    "15.2 Create `src/components/archive/StainedWindow/StainedWindow.tsx` and `StainedWindow.css` drawing the SVG from the geometry, fading in recovered panels and oculi, with the reduced-motion rule": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060633
+      }
+    ],
+    "16.1 Create `src/content/archive/grounds.ts` with the title, caption, map labels, aria-label and paragraph copy": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060711
+      }
+    ],
+    "16.2 Create `src/components/archive/ChurchGrounds/ChurchGrounds.tsx` and `.css` drawing the 400×300 map from that content": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060785
+      }
+    ],
+    "17.1 Create `src/content/archive/shell.ts` with `BRAND`, `NAV_ITEMS`, `FOOTER`, `A11Y_LABELS`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060871
+      }
+    ],
+    "17.2 Create `src/components/archive/PageShell/Brand.tsx`, `Scene.tsx`, `SoundToggle.tsx`, `LeaveControl.tsx`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228060948
+      }
+    ],
+    "17.3 Create `src/components/archive/PageShell/PageShell.tsx` assembling header, nav with `aria-current`, DiamondRule, main, footer, candle-glow/smoke/dust layers, `ShardCounter`, `SoundToggle`, `LeaveControl`, and the `morning` branch that omits chrome per Requirement 4.8": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061035
+      }
+    ],
+    "17.4 Create `src/components/archive/PageShell/PageHeading.tsx` and `Exhibit.tsx`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061163
+      }
+    ],
+    "17.5 Create `src/features/archive/usePageMeta.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061243
+      }
+    ],
+    "18.1 Create `src/features/archive/ArchiveLayout.tsx`: mounts `SoundProvider > MemberProvider > ShardsProvider`, adds/removes `am-body` on `document.body`, seeds `MemberProvider` from `readPlayerName()`, scrolls to top or to the URL hash on route change, renders `<Outlet />`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061314
+      }
+    ],
+    "18.2 Create `src/pages/archive/ArchiveNotFoundPage.tsx` (archive-styled, link to `/antimeridian`)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061394
+      }
+    ],
+    "18.3 Create `src/features/archive/ArchiveRoutes.tsx` importing `antimeridian.css` once and declaring the 14 core lazy page routes (the Bell and Watchers routes are added only by optional tasks 39.2 and 40.2) plus the not-found route, wrapped in `ArchiveLayout`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061470
+      }
+    ],
+    "18.4 Edit `src/App.tsx` to add one lazy `Route path=\"antimeridian/*\"` sibling to the existing light-side layout route, inside a `Suspense`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061553
+      }
+    ],
+    "19. Checkpoint — archive mounts and routes without touching the light side": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061624
+      }
+    ],
+    "20.1 Create `src/content/archive/home.ts` with the intro sentence, title, fading lines, door copy, reset label and sealed text": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061700
+      }
+    ],
+    "20.2 Create `src/pages/archive/ArchiveHomePage.tsx` and `.css`: stone-wall hero with `StainedWindow`, fading title block, `SigilDivider`, seven doorways from `FILES.slice(0, 7)`, \"Shatter it again\" button, the gated Way Out door with the softened light flood, and the closing `Scripture` for Luke 8:17": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061783
+      }
+    ],
+    "21.1 Create `src/content/archive/archives.ts` with the heading copy, four object Exhibits, six ledger lines and the admitted-row template": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061861
+      }
+    ],
+    "21.2 Create `src/pages/archive/ArchivesPage.tsx` and `.css`: eight tilted folder cards from `FILES.slice(1)`, the four Exhibits, the \"Files issued\" ledger Exhibit with the live `fullName`/`joinedAt` row, `ChurchGrounds`, and `Scripture` for 1 Corinthians 13:12": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228061951
+      }
+    ],
+    "22.1 Create `src/content/archive/writings.ts` with the record fields, labels and the three Observations paragraphs": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062034
+      }
+    ],
+    "22.2 Create `src/pages/archive/WritingsPage.tsx` and `.css`: the typed form with the stamp, the definition list reading `fullName`/`joinedAt` from `useMember()`, the empty portrait `PaperFrame`, the Observations paragraphs, the \"BOUND\" seal and the \"Collect your card →\" link": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062115
+      }
+    ],
+    "23.1 Create `src/content/archive/rituals.ts` with the four instruments (`image: string | null`), the five vigil steps, and the three 1931 register names": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062192
+      }
+    ],
+    "23.2 Create `src/pages/archive/RitualsPage.tsx` and `.css`: four instrument cards (image or Placeholder), the Order of the Midnight Vigil, the `#rite-of-departure` article with `InvertedCross`, the four `RITE_OF_DEPARTURE` touches and the \"Perform the rite\" link to Kept, the 1931 register table, and `Scripture` for Psalm 139:12": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062263
+      }
+    ],
+    "24. Checkpoint — Files I to III render end to end": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062343
+      }
+    ],
+    "25.1 Add `LUCIA_NOTES` to `src/content/archive/correspondence.ts` with the three notes' paragraphs and scripture lines copied verbatim from the reference `NOTES` array": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062483
+      }
+    ],
+    "25.2 Create `src/components/archive/LuciaNotes/LuciaNotes.tsx` and `.css` implementing the single-column 600px-max-width cards with the exact padding, font-size, line-height, letter-spacing and paragraph/scripture/inter-note gaps from Requirement 16, keeping the per-note tilt as a static transform": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062569
+      }
+    ],
+    "25.3 Confirm the shared `am-lucia-script` utility (22px, used for \"Received by: L.B.\" and Door 4) is unchanged and add a separate `am-lucia-note` class for the note typography so the two never collide": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062652
+      }
+    ],
+    "26.1 Add Ruth's letter, Earl's ledger rows, the Wren letter, Martha's 15 notebook entries and the minutes/table-objects copy to `src/content/archive/correspondence.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062734
+      }
+    ],
+    "26.2 Create `src/pages/archive/CorrespondencePage.tsx` and `.css`: the heading, Ruth's airmail letter in `--am-font-ruth`, Earl's ledger table with blotted empty cells, Thomas Wren's letter to Lucia (Miss Benedetti) on cream paper with the `the-kiss` (The Kiss) `ShardTrigger` on the upside-down brass seal (accessible name \"Brass seal\"), the `LuciaNotes` component with pressed-herb ornaments, Martha's two-column `cream` notebook with the `the-last-supper` (The Last Supper) `ShardTrigger` on \"one place more\" in the Wednesday supper line (accessible name \"one place more\") and the exact-KJV verse entries, the minutes paper, the \"Left on the table\" Exhibits, and the Ruth 1:16-17 `Scripture` block placed after Ruth's letter caption; neither trigger has a resting highlight": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062848
+      }
+    ],
+    "27. Checkpoint — Correspondence and Lucia's notes": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228062932
+      }
+    ],
+    "28.1 Add the Shepherds page copy (eyebrow, intro, \"One shepherd. Many names.\" line) to `src/content/archive/shepherds.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063017
+      }
+    ],
+    "28.2 Create `src/pages/archive/ShepherdsPage.tsx` and `.css`: five `EmptyFrame`s with brass plaques from `SHEPHERDS`, the `peters-cross` (Peter's Cross) `ShardTrigger` (accessible name \"Shadow in the portrait frame\", no resting highlight) over Elias's shadow in the lower third of the Pastor Elias Wren frame, the hover/focus-revealed hidden line, and `Scripture` for John 10:11": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063116
+      }
+    ],
+    "29.1 Create `src/content/archive/lightbearers.ts` with `LightbearerRecord`, `buildLightbearers(about)` and the `ORDER` mapping table from the design (seven Lightbearers: Pastor Elias Wren plus the six `aboutContent.team` members, no one else), including the pastor's \"High Lightbearer\" title and the dossier copy: Elias's Lore file deliberately almost empty (header, name, role and the investigator note \"Nobody has anything on him.\", no headings), and for the other six the five headings' placeholder text, the two filled-in entries for Dmitri's \"Known for\" and Oluwatosin's \"The story\", and \"[ Note to be written in. ]\"": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063200
+      }
+    ],
+    "29.2 Create `src/components/archive/DossierModal/DossierModal.tsx` and `.css` following the `Lightbox` focus-trap pattern (portal, `role=\"dialog\"`, focus in on open, Tab trapped, Escape and close button close it, scroll lock, focus returned on close)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063288
+      }
+    ],
+    "30.1 Create `src/pages/archive/LightbearersPage.tsx` and `.css`: Elias alone on the top row, centred and larger (about 1.4 times the others' portrait width), the six others in a 3-column grid, each `Bearer` with a dark `EmptyFrame` portrait, a brass plaque, a \"Lore\" button opening `DossierModal`, with the `the-wolf` (The Wolf) `ShardTrigger` on \"volk\" in Dmitri's \"Known for\" entry (accessible name \"volk\") and the `the-denial` (The Denial) `ShardTrigger` on \"Not yet.\" in Oluwatosin's \"The story\" entry (accessible name \"Not yet.\"), neither with a resting highlight, and `Scripture` for John 1:5": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063381
+      }
+    ],
+    "31. Checkpoint — Files V and VI": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063465
+      }
+    ],
+    "32.1 Add `PINS`, `THREADS` (exactly five pin-to-pin threads in date order: 1931 to 1958, 1958 to 1983, 1983 to SAME MAN, SAME MAN to 1984, 1984 to 2009), `CLIPPINGS`, `SAME_MAN` (headline \"HE IS THE SAME MAN\", body \"Five pastors. The same eyes. The same ring.\", hint \"SOMETHING GLINTS WHERE THE THREADS MEET\"; no shard fields) and `THREAD_KNOT` (labels \"A knot in the red thread\" and \"A knot in the red thread. Shard recovered.\", panel id `the-trial`) to `src/content/archive/exposed.ts` per the design's data model": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063555
+      }
+    ],
+    "32.2 Create `src/components/archive/Exposed/wall.ts` with the pure helpers `pinPoint(pin)` and `knotPoint(from, to)` (midpoint of the 1984 to 2009 thread), so the Thread_Knot position is computed from the pins and not hard-coded": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063650
+      }
+    ],
+    "32.3 Create `src/pages/archive/ExposedPage.tsx` and `.css`: the five pinned Gazette clippings in reading order, the `SAME_MAN_Card` between the 1983 (Ruth) and 1984 (Daniel Price) clippings using the shared `am-paper` class with the headline/body/hint styling and no shard, no glass graphic, no glow and no interactive control, the red-thread SVG overlay drawing exactly five threads from `THREADS`, the Thread_Knot (the `the-trial` (The Trial) `ShardTrigger`, accessible name \"A knot in the red thread\", no resting highlight, at most a faint hover glint, static under reduced motion) at the midpoint of the 1984 to 2009 thread and reachable by keyboard, the narrow-screen stacked fallback that keeps the knot as its own control between 1984 and 2009, the three table Exhibits, and `Scripture` for Matthew 10:26": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063735
+      }
+    ],
+    "33.1 Add the Membership page copy and helper text to `src/content/archive/membership.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063830
+      }
+    ],
+    "33.2 Create `src/pages/archive/MembershipPage.tsx` and `.css`: the \"Full name\" form calling `issueCard`, the three list lines, the black-and-gold card with the Sigil, `fullName`, \"Member No. 1204\", `JoinedLine` and \"Received by: L.B.\" in the `am-lucia-script` class, and the \"kept in this tab only\" helper text": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228063920
+      }
+    ],
+    "34.1 Add the Mirror Room copy (including \"No camera? Touch the four lights.\") and the four `LIGHTS` positions to `src/content/archive/mirror.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064014
+      }
+    ],
+    "34.2 Create `src/pages/archive/MirrorRoomPage.tsx` and `.css` (the click fallback, built first and always present): the oval brass mirror with the four light buttons, the touch sequence with order numbers, the live region text, navigation to Daylight/Kept via `riteOutcome`, the \"Nothing answers.\" message, and \"Lower your hand and begin again\"": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064100
+      }
+    ],
+    "34.4 Create the pure camera rule module `src/features/archive/rules/signOfCross.ts` (no React, DOM or MediaPipe imports): `HandSample`, `Zone`, `ZONES` (ellipses centred on the four `LIGHTS`, `rx` 0.12, `ry` 0.16), `DWELL_MS` (400), `IDLE_RESET_MS` (10000), `SignState`, `INITIAL_SIGN`, `zoneAt`, `stepSign` (dwell counting, no immediate repeat of the same zone, stops at four touches, idle reset) and `cameraTouches` (forehead, chest, right, left is rewritten to `TRUE_SIGN`; every other sequence unchanged)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064189
+      }
+    ],
+    "34.9 Add the camera dependency and self-hosted assets: add `@mediapipe/tasks-vision` to `package.json`; add `scripts/copy-mediapipe-wasm.mjs` that copies `node_modules/@mediapipe/tasks-vision/wasm/` to `public/mediapipe/wasm/` and run it from `postinstall` and `prebuild`; git-ignore `public/mediapipe/wasm/`; place the Hand Landmarker model at `public/mediapipe/hand_landmarker.task`; append `MEDIAPIPE_WASM_PATH`, `MEDIAPIPE_MODEL_PATH` and `CAMERA_COPY` (Begin, Stop camera, guide line, \"Camera on. Nothing is recorded or sent.\", and the four fallback messages) to `src/content/archive/mirror.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064281
+      }
+    ],
+    "34.10 Create `src/features/archive/camera/useHandTracker.ts`: `CameraStatus`, `begin()` (the only place that calls `getUserMedia`, video only and `audio: false`; maps `NotAllowedError` and `SecurityError` to `denied`, `NotFoundError` and `OverconstrainedError` to `not-found`, a missing `mediaDevices` to `unsupported`), a dynamic `import('@mediapipe/tasks-vision')` after permission, `FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH)` and `HandLandmarker` (`numHands` 1, `runningMode` VIDEO, GPU delegate with a CPU retry, model from `MEDIAPIPE_MODEL_PATH`), a frame loop of about 15 fps that turns landmarks 0, 5, 9 and 17 into one mirrored `HandSample` per frame and keeps no frame, and an idempotent `stop()` that stops every track, cancels the loop, closes the landmarker and clears `srcObject`, also run on unmount, `pagehide` and hidden `visibilitychange`; any load failure stops the stream and sets `load-failed`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064369
+      }
+    ],
+    "34.11 Create `src/components/archive/MirrorCamera/MirrorCamera.tsx` and `.css` and wire it into `MirrorRoomPage.tsx`: a keyboard-operable \"Begin\" button (no permission request before it is activated), a mirrored muted `playsInline` preview with an `aria-label` and the four guide zones, a text status, a polite live region for the denied / not-found / load-failed / unsupported messages from `CAMERA_COPY`, a \"Stop camera\" button while running, camera touches appended through `stepSign` and `cameraTouches` to the same `touches` state as the clicks so `riteOutcome` decides Daylight, Kept or \"Nothing answers.\", the camera stopped when four touches are complete, and the four lights always working": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064460
+      }
+    ],
+    "35.1 Add the Kept page copy to `src/content/archive/kept.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064563
+      }
+    ],
+    "35.2 Create `src/pages/archive/KeptPage.tsx` and `.css`: the certificate with the double border, `fullName` in red, `JoinedLine`, \"Received by: L.B.\", the \"BOUND\" `WaxSeal`, and \"Return to your seat\" linking to the Archive home": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064653
+      }
+    ],
+    "36. Checkpoint: Files VII to IX, the Mirror Room (click fallback and webcam check) and the Kept ending": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064736
+      }
+    ],
+    "37.1 Add the Way Out page copy and the four `DOORS` definitions (`open: true` for Door 1 and Door 4, `open: false` for Door 2 and Door 3 until their optional pages are built; sealed text \"Not yet open.\") to `src/content/archive/wayOut.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064903
+      }
+    ],
+    "37.2 Create `src/pages/archive/WayOutPage.tsx` and `.css`: the four gothic-arch brass doors; Door 1 links to Examination; Door 4 is in `am-lucia-script` and links to Rituals with the `rite-of-departure` hash; a door with `open: false` renders sealed with \"Not yet open.\", no link, no tab stop and `aria-disabled=\"true\"`; reachable regardless of shard count, and the Examination door alone or Door 4 alone must still reach the Mirror Room, Daylight and Kept": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228064997
+      }
+    ],
+    "38.1 Add `EXAMINATION` (three questions, four answers each, correct indices 0/1/2, exact KJV wording) to `src/content/archive/wayOut.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065081
+      }
+    ],
+    "38.2 Create `src/pages/archive/ExaminationPage.tsx` and `.css`: the question/answer UI calling `answerExamination`, the \"Ji-hyun has noticed you.\" assertive live region, and navigation to Mirror Room on `passed`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065170
+      }
+    ],
+    "41. Checkpoint: the Way Out hub and the Examination door (the Bell and Watchers doors only if their optional tasks were run)": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065264
+      }
+    ],
+    "42.1 Add the Daylight essay paragraphs, five warning signs and callout copy to `src/content/archive/daylight.ts`": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065353
+      }
+    ],
+    "42.2 Create `src/pages/archive/DaylightPage.tsx` and `.css`: `PageShell morning`, the `Reveal` intersection-observer blocks, the dark-to-ivory cover cross-fade on mount, the \"To morning\" button fading to white over 1500ms before navigating to `CHURCH_HOME`, and the reduced-motion bypass of both fades": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065456
+      }
+    ],
+    "43. Checkpoint — both endings complete": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065554
+      }
+    ],
+    "45. Final checkpoint": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228065647
+      }
+    ],
+    "2. Pure rule module: shattered window": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228357002
+      }
+    ],
+    "3. Pure rule module: mirror rite": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228357633
+      }
+    ],
+    "4. Pure rule module: the three trials": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228358703
+      }
+    ],
+    "5. Pure rule module: member formatting": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796228359507
+      }
+    ],
+    "7. Routing scaffold and archive-wide content": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229592615
+      }
+    ],
+    "8. Dark stylesheet: tokens, fonts and utilities": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229671806
+      }
+    ],
+    "11. Member context": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229821744
+      }
+    ],
+    "12. Sound context and bell audio": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229822694
+      }
+    ],
+    "13. Ornaments": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229824667
+      }
+    ],
+    "10. Shards context and trigger": [
+      {
+        "executionId": "2e7d1aa3-9e00-4ff3-aaf2-c4340ca1b198",
+        "chatSessionId": "sess_91fbb680-c5ca-4c8d-bfda-06781e99b414",
+        "timestamp": 1796229924255
+      }
+    ]
+  }
+}

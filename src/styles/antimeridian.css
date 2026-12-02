@@ -1,0 +1,660 @@
+@import url("https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Special+Elite&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Petit+Formal+Script&family=Pinyon+Script&family=Cedarville+Cursive&family=Reenie+Beanie&family=Caveat:wght@500&display=swap");
+
+/*
+ * The Antimeridian: the hidden archive behind The Meridian Fellowship.
+ * All dark-side tokens are scoped to .am-root and prefixed --am-, so they never
+ * collide with the light-side tokens in src/index.css. Colours are oklch.
+ */
+
+@font-face {
+  font-family: "Prince Valiant";
+  src: url("/fonts/PrinceValiant.ttf") format("truetype");
+  font-display: swap;
+}
+
+.am-root {
+  color-scheme: dark;
+  --am-radius: 0.25rem;
+
+  /* Surfaces and text */
+  --am-background: oklch(0.135 0.008 359.9); /* near-black #0B0708 */
+  --am-foreground: oklch(0.909 0.023 84.6); /* bone #E8E0D0 */
+  --am-card: oklch(0.175 0.014 10.2);
+  --am-card-foreground: oklch(0.909 0.023 84.6);
+  --am-muted: oklch(0.239 0.026 15);
+  --am-muted-foreground: oklch(0.74 0.03 82); /* secondary text */
+  --am-border: oklch(0.477 0.067 85.4 / 45%);
+
+  /* Reds */
+  --am-primary: oklch(0.423 0.15 26.6); /* deep red #8E1B1B */
+  --am-blood: oklch(0.554 0.217 27); /* bright red #D4161E: borders, glows, large display only */
+  --am-blood-text: oklch(0.68 0.18 25); /* small red text, 6.41:1 on #0B0708 */
+
+  /* Golds */
+  --am-gold: oklch(0.477 0.067 85.4); /* tarnished #6E5A2E: borders only */
+  --am-gold-bright: oklch(0.72 0.09 87.9); /* readable gold for text */
+
+  /* Materials */
+  --am-paper: oklch(0.839 0.053 89);
+  --am-paper-stain: oklch(0.55 0.08 65);
+  --am-ink: oklch(0.22 0.025 30);
+  --am-candle: oklch(0.72 0.14 62);
+  --am-abyss: oklch(0.09 0.005 0);
+  --am-stone: oklch(0.21 0.01 55);
+
+  /* Inks */
+  --am-ink-blue: oklch(0.36 0.13 262);
+  --am-biro: oklch(0.4 0.15 255);
+
+  /* Stained glass, for the restored window only */
+  --am-glass-ruby: oklch(0.58 0.23 25);
+  --am-glass-amber: oklch(0.8 0.16 78);
+  --am-glass-emerald: oklch(0.66 0.17 155);
+  --am-glass-sapphire: oklch(0.55 0.19 258);
+  --am-glass-violet: oklch(0.55 0.2 305);
+  --am-glass-rose: oklch(0.7 0.17 5);
+
+  --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
+
+  /* Fonts (no blackletter font is used) */
+  --am-font-display: "Prince Valiant", "Grenze Gotisch", serif;
+  --am-font-serif: "EB Garamond", Georgia, serif;
+  --am-font-type: "Special Elite", "Courier New", monospace;
+  --am-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --am-font-label: "IM Fell English SC", "EB Garamond", serif;
+  --am-font-daylight: "Cormorant Garamond", "EB Garamond", serif;
+  --am-font-copper: "Petit Formal Script", "Snell Roundhand", cursive; /* Lucia */
+  --am-font-script: "Pinyon Script", "Snell Roundhand", cursive; /* signatures */
+  --am-font-ruth: "Cedarville Cursive", "Bradley Hand", cursive;
+  --am-font-biro: "Reenie Beanie", "Bradley Hand", cursive; /* Martha */
+  --am-font-hand: "Caveat", "Bradley Hand", cursive; /* investigator */
+}
+
+/* ==========================================================================
+ * Archive utilities (am- prefixed). Converted from the Lovable @utility blocks.
+ * They read the --am- tokens, which inherit from .am-root.
+ * ========================================================================== */
+
+/* Blackletter headings: a subtle engraved red shadow. */
+.am-root .am-engraved {
+  text-shadow:
+    1px 1px 0 color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)),
+    2px 2px 0 var(--am-primary),
+    3px 3px 0 color-mix(in oklab, var(--am-primary) 70%, var(--am-abyss)),
+    4px 4px 0 color-mix(in oklab, var(--am-primary) 40%, var(--am-abyss)),
+    0 0 42px color-mix(in oklab, var(--am-primary) 50%, transparent);
+}
+
+/* Smaller engraving for headings set on paper or in tight spots. */
+.am-root .am-engraved-sm {
+  text-shadow:
+    1px 1px 0 var(--am-paper),
+    2px 2px 0 color-mix(in oklab, var(--am-primary) 70%, transparent),
+    3px 3px 0 var(--am-paper),
+    4px 4px 0 color-mix(in oklab, var(--am-primary) 45%, transparent);
+}
+
+/* Aged paper: grain, foxing stains and burnt edges. */
+.am-root .am-paper {
+  color: var(--am-ink);
+  background-color: var(--am-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.16 0 0 0 0 0.07 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(
+      ellipse at 12% 8%,
+      color-mix(in oklab, var(--am-paper-stain) 45%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 92% 96%,
+      color-mix(in oklab, var(--am-paper-stain) 60%, transparent),
+      transparent 46%
+    ),
+    radial-gradient(
+      ellipse at 70% 30%,
+      color-mix(in oklab, var(--am-paper-stain) 18%, transparent),
+      transparent 30%
+    );
+  box-shadow:
+    inset 0 0 70px color-mix(in oklab, var(--am-paper-stain) 70%, transparent),
+    inset 0 0 8px color-mix(in oklab, var(--am-ink) 50%, transparent),
+    var(--am-shadow-deep);
+}
+
+/* Lined airmail paper: pale blue, ruled, with a red-and-blue chevron edge. */
+.am-root .am-airmail {
+  color: var(--am-ink-blue);
+  background-color: color-mix(in oklab, var(--am-paper) 55%, oklch(0.93 0.03 240));
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.35rem,
+      color-mix(in oklab, var(--am-ink-blue) 28%, transparent) 2.35rem calc(2.35rem + 1px)
+    ),
+    radial-gradient(
+      ellipse at 90% 95%,
+      color-mix(in oklab, var(--am-paper-stain) 40%, transparent),
+      transparent 45%
+    );
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--am-primary) 0 12px,
+      var(--am-paper) 12px 24px,
+      var(--am-ink-blue) 24px 36px,
+      var(--am-paper) 36px 48px
+    )
+    10;
+  box-shadow: var(--am-shadow-deep);
+}
+
+/* Cream letter paper, cleaner than the archive stock. */
+.am-root .am-cream {
+  color: var(--am-ink);
+  background-color: color-mix(in oklab, var(--am-paper) 45%, oklch(0.96 0.03 92));
+  background-image: radial-gradient(
+    ellipse at 88% 94%,
+    color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
+    transparent 45%
+  );
+  box-shadow:
+    inset 0 0 50px color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
+    var(--am-shadow-deep);
+}
+
+/* Lucia's readable black copperplate, with only a faint paper-coloured halo. */
+.am-root .am-lucia-script {
+  font-family: var(--am-font-copper);
+  font-size: 22px;
+  line-height: 1.8;
+  color: var(--am-ink);
+  text-shadow: 0 0 2px color-mix(in oklab, var(--am-paper) 75%, transparent);
+}
+
+/*
+ * Concealed shard triggers. No resting highlight, glow or pulse (requirement 6.7).
+ * Only a faint glint on direct hover, with a transition of 180ms (<= 250ms).
+ */
+.am-root .am-shard-trigger {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  border-radius: 2px;
+  transition: filter 180ms ease, background-color 180ms ease;
+}
+
+.am-root .am-shard-trigger:hover {
+  filter: drop-shadow(0 0 2px color-mix(in oklab, var(--am-foreground) 24%, transparent));
+}
+
+.am-root .am-shard-trigger:focus-visible {
+  outline: 1px solid color-mix(in oklab, var(--am-gold-bright) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.am-root .am-daylight-glow {
+  background-image: radial-gradient(
+    ellipse 75% 32rem at 50% 0%,
+    color-mix(in oklab, var(--am-candle) 58%, transparent),
+    transparent 75%
+  );
+}
+
+.am-root .am-dawn-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.am-root .am-dawn-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* An empty picture frame: nothing inside but shadow. */
+.am-root .am-frame-void {
+  background-image: radial-gradient(
+    ellipse at 50% 35%,
+    color-mix(in oklab, var(--am-paper-stain) 22%, var(--am-abyss)),
+    var(--am-abyss) 85%
+  );
+  box-shadow: inset 0 0 45px var(--am-abyss);
+}
+
+/* The daylight ending's slow fade to white. */
+.am-root .am-to-white {
+  background-color: oklch(1 0 0);
+  transition: opacity 1.5s ease;
+}
+
+/* Thin gold rule that fades at both ends. */
+.am-root .am-gold-rule {
+  height: 1px;
+  border: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--am-gold) 15%,
+    var(--am-gold-bright) 50%,
+    var(--am-gold) 85%,
+    transparent
+  );
+}
+
+/* Brass: frames, plaques, card edges. */
+.am-root .am-brass {
+  background-image: linear-gradient(
+    135deg,
+    var(--am-gold-bright) 0%,
+    var(--am-gold) 28%,
+    color-mix(in oklab, var(--am-gold) 45%, var(--am-abyss)) 52%,
+    var(--am-gold) 74%,
+    var(--am-gold-bright) 100%
+  );
+}
+
+/* Polished brass name plaque: light enough for engraved dark lettering. */
+.am-root .am-plaque {
+  color: var(--am-ink);
+  background-image: linear-gradient(
+    180deg,
+    var(--am-gold-bright) 0%,
+    color-mix(in oklab, var(--am-gold-bright) 72%, var(--am-gold)) 55%,
+    var(--am-gold-bright) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--am-foreground) 55%, transparent),
+    inset 0 -2px 3px oklch(0 0 0 / 0.35),
+    0 6px 14px oklch(0 0 0 / 0.7);
+}
+
+.am-root .am-wax {
+  border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%;
+  background-image: radial-gradient(
+    circle at 34% 28%,
+    var(--am-blood) 0%,
+    var(--am-primary) 46%,
+    color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)) 100%
+  );
+  box-shadow:
+    inset 0 2px 3px color-mix(in oklab, var(--am-foreground) 35%, transparent),
+    inset 0 -6px 10px oklch(0 0 0 / 0.55),
+    0 6px 14px oklch(0 0 0 / 0.6);
+}
+
+/* Faint candle glow at the screen edges. */
+.am-root .am-candle-glow {
+  background-image:
+    radial-gradient(
+      ellipse 38% 60% at 0% 55%,
+      color-mix(in oklab, var(--am-candle) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 38% 60% at 100% 45%,
+      color-mix(in oklab, var(--am-candle) 17%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 30% at 50% 100%,
+      color-mix(in oklab, var(--am-primary) 22%, transparent),
+      transparent 75%
+    );
+  animation: am-candle-flicker 7s ease-in-out infinite;
+}
+
+.am-root .am-fade-line {
+  opacity: 0;
+  animation: am-fade-up 1.6s ease forwards;
+}
+
+.am-root .am-shard {
+  animation: am-shard-pulse 4.5s ease-in-out infinite;
+}
+
+/* Dressed stone: coursed blocks, grain and a vignette. */
+.am-root .am-stone-wall {
+  background-color: var(--am-stone);
+  background-image:
+    radial-gradient(ellipse 80% 90% at 50% 40%, transparent 30%, var(--am-abyss) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110'%3E%3Cpath d='M0 1.5H220M0 56.5H220M1.5 0V55M111.5 55V110' fill='none' stroke='%23000' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M0 4.5H220M0 59.5H220M4.5 3V55M114.5 58V110' fill='none' stroke='%23fff' stroke-opacity='.045'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.am-root .am-stone-floor {
+  background-color: var(--am-abyss);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='72'%3E%3Cpath d='M0 1H320M0 37H320M1 0V36M161 36V72' fill='none' stroke='%23000' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--am-stone) 80%, var(--am-foreground)) 0,
+      var(--am-stone) 5%,
+      var(--am-abyss) 100%
+    );
+  box-shadow: inset 0 14px 22px -10px oklch(0 0 0 / 0.9);
+}
+
+/* Low fog drifting across the floor. */
+.am-root .am-fog {
+  background-image:
+    radial-gradient(
+      ellipse 30% 50% at 20% 75%,
+      color-mix(in oklab, var(--am-foreground) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36% 45% at 58% 85%,
+      color-mix(in oklab, var(--am-foreground) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 28% 55% at 92% 70%,
+      color-mix(in oklab, var(--am-foreground) 22%, transparent),
+      transparent 70%
+    );
+  background-size: 200% 100%;
+  filter: blur(14px);
+  animation: am-fog-drift 46s ease-in-out infinite alternate;
+}
+
+.am-root .am-dust {
+  animation: am-dust-drift 12s linear infinite;
+}
+
+/* The restored window's light, across the whole page. */
+.am-root .am-light-flood {
+  background-image: radial-gradient(
+    ellipse 95% 75% at 50% 28%,
+    color-mix(in oklab, var(--am-candle) 46%, transparent),
+    color-mix(in oklab, var(--am-gold-bright) 16%, transparent) 60%,
+    transparent 100%
+  );
+}
+
+/*
+ * Softened for requirement 11.9: a dark-to-dark warm wash, never a bright full-screen
+ * flash. It cross-fades in and out over 3.2s (each half 1.6s) and peaks at 35% opacity.
+ */
+.am-root .am-flood-flash {
+  opacity: 0;
+  background-color: color-mix(in oklab, var(--am-candle) 35%, var(--am-abyss));
+  animation: am-flood-flash 3.2s ease-in-out 1.8s both;
+}
+
+.am-root .am-door-leaf {
+  border-color: var(--am-gold);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--am-primary) 30%, var(--am-abyss)),
+    color-mix(in oklab, var(--am-primary) 14%, var(--am-abyss)) 50%,
+    color-mix(in oklab, var(--am-primary) 30%, var(--am-abyss))
+  );
+  box-shadow: inset 0 0 18px oklch(0 0 0 / 0.8);
+}
+
+.am-root .am-door-light {
+  background-image: radial-gradient(
+    ellipse at 50% 60%,
+    var(--am-foreground),
+    var(--am-candle) 55%,
+    color-mix(in oklab, var(--am-candle) 40%, var(--am-abyss)) 100%
+  );
+}
+
+/* Buttons: deep red, engraved double border, spaced caps. */
+.am-root .am-btn-rite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--am-foreground);
+  border: 1px solid color-mix(in oklab, var(--am-gold-bright) 70%, transparent);
+  border-radius: 2px;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--am-primary) 85%, var(--am-blood)),
+    color-mix(in oklab, var(--am-primary) 70%, var(--am-abyss))
+  );
+  box-shadow:
+    inset 0 0 0 3px color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)),
+    inset 0 0 0 4px color-mix(in oklab, var(--am-gold-bright) 45%, transparent),
+    0 12px 30px -12px color-mix(in oklab, var(--am-blood) 70%, transparent);
+  text-shadow: 0 1px 0 oklch(0 0 0 / 0.6);
+  transition: filter 0.2s ease;
+}
+
+.am-root .am-btn-rite:hover {
+  filter: brightness(1.25);
+}
+
+/* Still-life scenery: fades into the page and keeps the centre calm. */
+.am-root .am-scene-fade {
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+.am-root .am-scene-rise {
+  mask-image: linear-gradient(to top, black 45%, transparent 100%);
+}
+
+.am-root .am-scene-calm {
+  background-image: radial-gradient(
+    ellipse 40% 80% at 50% 50%,
+    color-mix(in oklab, var(--am-background) 85%, transparent),
+    color-mix(in oklab, var(--am-background) 40%, transparent) 65%,
+    transparent 100%
+  );
+}
+
+/* A dark card for an object to examine. */
+.am-root .am-exhibit {
+  border: 1px solid var(--am-border);
+  background-color: color-mix(in oklab, var(--am-card) 88%, transparent);
+  box-shadow:
+    inset 0 0 0 4px color-mix(in oklab, var(--am-abyss) 80%, transparent),
+    inset 0 0 0 5px color-mix(in oklab, var(--am-gold) 45%, transparent),
+    var(--am-shadow-deep);
+}
+
+/* Square gilded picture frame. */
+.am-root .am-gilt {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 5px,
+      color-mix(in oklab, var(--am-abyss) 30%, transparent) 5px 6px
+    ),
+    linear-gradient(
+      135deg,
+      var(--am-gold-bright) 0%,
+      var(--am-gold) 30%,
+      color-mix(in oklab, var(--am-gold) 50%, var(--am-abyss)) 52%,
+      var(--am-gold) 72%,
+      var(--am-gold-bright) 100%
+    );
+  box-shadow:
+    inset 0 2px 0 color-mix(in oklab, var(--am-foreground) 45%, transparent),
+    inset 0 -3px 5px oklch(0 0 0 / 0.55),
+    inset 0 0 0 6px color-mix(in oklab, var(--am-abyss) 35%, transparent),
+    var(--am-shadow-deep);
+}
+
+/* Faint smoke rising through the page. */
+.am-root .am-smoke {
+  background-image:
+    radial-gradient(
+      ellipse 18% 40% at 14% 60%,
+      color-mix(in oklab, var(--am-foreground) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 16% 45% at 86% 40%,
+      color-mix(in oklab, var(--am-foreground) 8%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 30% 30% at 55% 85%,
+      color-mix(in oklab, var(--am-foreground) 5%, transparent),
+      transparent 70%
+    );
+  background-size: 100% 200%;
+  filter: blur(18px);
+  animation: am-smoke-rise 38s ease-in-out infinite alternate;
+}
+
+@keyframes am-smoke-rise {
+  from {
+    background-position: 0 0%;
+  }
+  to {
+    background-position: 0 100%;
+  }
+}
+
+@keyframes am-fog-drift {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes am-dust-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(22px, -80px);
+    opacity: 0;
+  }
+}
+
+/* Slow dark-to-dark swell, capped at 35% opacity (requirement 11.9). */
+@keyframes am-flood-flash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes am-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes am-candle-flicker {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  22% {
+    opacity: 0.7;
+  }
+  37% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.78;
+  }
+  81% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes am-shard-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Morning variant: overrides only these tokens. */
+.am-root.am-morning {
+  color-scheme: light;
+  --am-background: oklch(0.973 0.009 85);
+  --am-foreground: oklch(0.235 0.014 55);
+  --am-card: oklch(0.99 0.004 91.5);
+  --am-muted: oklch(0.94 0.01 91.5);
+  --am-muted-foreground: oklch(0.43 0.02 65);
+  --am-border: oklch(0.84 0.025 80);
+  --am-gold: oklch(0.72 0.09 87.9);
+  --am-gold-bright: oklch(0.62 0.08 85);
+  --am-candle: oklch(0.93 0.07 92);
+}
+
+/* Dark page background so overscroll never shows ivory. */
+body.am-body {
+  background: oklch(0.135 0.008 359.9);
+}
+
+/* Visible keyboard focus across the archive. */
+.am-root :focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+/*
+ * Reduced motion (requirements 33.3, 11.9, 11.10): no animation or transition.
+ * Final states are shown instantly. The flood flash is a transient effect, so its
+ * static final state is hidden; the steady light flood remains visible.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-candle-glow,
+  .am-root .am-smoke,
+  .am-root .am-fog,
+  .am-root .am-dust,
+  .am-root .am-shard,
+  .am-root .am-flood-flash {
+    animation: none;
+  }
+
+  .am-root .am-fade-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .am-root .am-flood-flash {
+    opacity: 0;
+  }
+
+  .am-root .am-dawn-reveal,
+  .am-root .am-dawn-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .am-root .am-to-white,
+  .am-root .am-shard-trigger {
+    transition: none;
+  }
+}
