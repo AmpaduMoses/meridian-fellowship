@@ -111,7 +111,7 @@ Replaces the Vite starter template with a fully responsive, accessible, multi-se
     - Render `<h2>` heading, body copy paragraph, and a Leadership Card containing: portrait placeholder `<div>` with `background: #D4C5A0`, `role="img"` with `aria-label` describing the placeholder, pastor name, title, and tagline "A faith that is truly lived."
     - Desktop layout (≥ 768 px): `display: grid; grid-template-columns: 1fr 1fr` via `About.css` media query
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 9.3, 9.4, 13.1_
-  - [ ]* 10.2 Write unit tests for About
+  - [x]* 10.2 Write unit tests for About
     - Renders `<h2>` heading (Req 5.5)
     - Renders pastor name "Pastor Elias Wren" (Req 5.2)
     - Leadership card placeholder has descriptive aria-label (Req 5.3)
@@ -165,7 +165,7 @@ Replaces the Vite starter template with a fully responsive, accessible, multi-se
     - Confirm all images and icon-only controls carry `alt` or `aria-label`
     - Confirm colour contrast for `--color-text` on `--color-bg` meets 4.5:1 (can be verified statically)
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
-  - [ ]* 15.2 Write accessibility tests
+  - [x]* 15.2 Write accessibility tests
     - Run axe-core against full page render and assert zero violations (Req 10)
     - _Requirements: 10.1, 10.2, 10.3, 10.5, 10.6, 10.7_
 

@@ -1,10 +1,10 @@
 /**
- * About — The Meridian Fellowship
+ * About â€” The Meridian Fellowship
  *
  * Introduces the church and its senior pastor. Content is loaded from
  * src/content/about.ts so no copy lives in this file.
  *
- * Layout: single-column on mobile, two-column grid (copy | card) at ≥ 768 px.
+ * Layout: single-column on mobile, two-column grid (copy | card) at â‰¥ 768 px.
  *
  * Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 9.3, 9.4, 13.1
  */
@@ -26,10 +26,11 @@ export function About(): React.ReactElement {
 
       {/* Right column: leadership card */}
       <article className="about__card" aria-label="Leadership">
-        <div
+        <img
           className="about__portrait"
-          role="img"
-          aria-label={`Portrait placeholder for ${aboutContent.pastorName}`}
+          src={aboutContent.pastorImage}
+          alt={aboutContent.pastorAlt}
+          loading="lazy"
         />
         <div className="about__card-text">
           <h3 className="about__pastor-name">{aboutContent.pastorName}</h3>
@@ -37,6 +38,30 @@ export function About(): React.ReactElement {
           <p className="about__pastor-tagline">{aboutContent.pastorTagline}</p>
         </div>
       </article>
+
+      {/* Ministry team */}
+      <section className="about__team" aria-labelledby="team-heading">
+        <h3 id="team-heading" className="about__team-heading">
+          {aboutContent.teamHeading}
+        </h3>
+        <ul className="about__team-grid">
+          {aboutContent.team.map((member) => (
+            <li key={member.name} className="about__member">
+              <img
+                className="about__member-img"
+                src={member.image}
+                alt={member.alt}
+                loading="lazy"
+              />
+              <div className="about__member-text">
+                <p className="about__member-name">{member.name}</p>
+                <p className="about__member-role">{member.role}</p>
+                <p className="about__member-from">From: {member.from}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

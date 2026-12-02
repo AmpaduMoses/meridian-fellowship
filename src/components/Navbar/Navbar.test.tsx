@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Navbar unit tests
  *
  * Coverage:
  *  - Renders Logo and site name (Req 3.1)
- *  - Shows all nav links and CTA in the desktop nav (Req 3.2–3.3)
+ *  - Shows all nav links and CTA in the desktop nav (Req 3.2â€“3.3)
  *  - Hamburger button is present in the DOM with correct mobile-only CSS class (Req 3.5)
  *  - Clicking hamburger sets aria-expanded="true" and reveals links in mobile menu (Req 3.6, 3.9)
  *  - Clicking a nav link inside open menu closes the dropdown (Req 3.7)
@@ -11,7 +11,6 @@
  *  - Hamburger aria-label toggles correctly between open/closed states (Req 3.10)
  */
 
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
@@ -27,7 +26,7 @@ function renderNavbar() {
 }
 
 describe('Navbar', () => {
-  // ── Req 3.1 ─────────────────────────────────────────────────────────────
+  // â”€â”€ Req 3.1 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('renders the Logo SVG and site name', () => {
     renderNavbar();
 
@@ -45,7 +44,7 @@ describe('Navbar', () => {
     expect(screen.getByText(navContent.siteName)).toBeInTheDocument();
   });
 
-  // ── Req 3.2 & 3.3 ───────────────────────────────────────────────────────
+  // â”€â”€ Req 3.2 & 3.3 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('shows all nav links and the CTA in the desktop navigation', () => {
     renderNavbar();
 
@@ -60,7 +59,7 @@ describe('Navbar', () => {
     expect(ctaLinks.length).toBeGreaterThanOrEqual(1);
   });
 
-  // ── Req 3.5 ─────────────────────────────────────────────────────────────
+  // â”€â”€ Req 3.5 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('hamburger button is present in the DOM with the correct class and hidden by default via CSS', () => {
     renderNavbar();
 
@@ -71,7 +70,7 @@ describe('Navbar', () => {
     expect(hamburger).toHaveClass('navbar__hamburger');
   });
 
-  // ── Req 3.6 & 3.9 ───────────────────────────────────────────────────────
+  // â”€â”€ Req 3.6 & 3.9 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('clicking the hamburger sets aria-expanded="true" and the mobile menu gets the open class', () => {
     renderNavbar();
 
@@ -91,7 +90,7 @@ describe('Navbar', () => {
     expect(mobileMenu).toHaveClass('navbar__mobile-menu--open');
   });
 
-  // ── Req 3.7 ─────────────────────────────────────────────────────────────
+  // â”€â”€ Req 3.7 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('clicking a nav link inside the open mobile menu closes the menu', () => {
     renderNavbar();
 
@@ -110,7 +109,7 @@ describe('Navbar', () => {
     expect(mobileMenu).not.toHaveClass('navbar__mobile-menu--open');
   });
 
-  // ── Req 3.8 ─────────────────────────────────────────────────────────────
+  // â”€â”€ Req 3.8 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('<nav> elements carry aria-label="Main navigation"', () => {
     renderNavbar();
 
@@ -122,7 +121,7 @@ describe('Navbar', () => {
     }
   });
 
-  // ── Req 3.10 ────────────────────────────────────────────────────────────
+  // â”€â”€ Req 3.10 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   it('hamburger aria-label toggles between "Open navigation menu" and "Close navigation menu"', () => {
     renderNavbar();
 

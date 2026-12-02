@@ -13,8 +13,8 @@ inclusion: always
 
 ## Structure
 src/
-  components/   reusable UI (Navbar, Footer, Button, GlitchText, GlitchImage)
-  sections/     homepage sections (Hero, About, Testimonials, Gatherings)
+  components/   UI and homepage sections (Navbar, Footer, Button, GlitchText, GlitchImage,
+                Hero, About, Testimonials, Gatherings)
   features/
     registration/   multi-step signup
     transformation/ cross flip and reveal
