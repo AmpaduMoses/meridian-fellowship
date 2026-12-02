@@ -6,7 +6,7 @@ Source of truth for the escape. Lore comes from `docs/lore-files.md`. Every answ
 
 1. Find all six shards (the-wolf, the-last-supper, the-kiss, the-denial, the-trial, peters-cross).
 2. Rebuild the window. The Way Out opens.
-3. Three doors. Each is a multiple-choice game, 5 questions, 4 options.
+3. Three doors. Each is a multiple-choice game with 4 options per question: Lucia 7 questions, Martha 6, the investigator 6.
    - **Door 1: unsigned, in outlined copperplate: "The secret way. Trust me."** (Lucia's game. It cannot be won.)
    - **Door 2: a hollowed-out hymn book: "Martha's notebook."** (Clues the player can see on the site.)
    - **Door 3: a typed file tab: "The investigator's file."** (Deeper lore from the Lore dossiers, connected across characters.)
@@ -19,24 +19,27 @@ The Bell and The Watchers are retired. Door 1 is never labelled "Lucia": players
 ## Rules shared by the true games (Martha, investigator)
 
 - One wrong answer and Ji-hyun notices: "Ji-hyun has noticed you." The game restarts from question 1, with the options shuffled.
-- All five right: "The door opens." Then the Mirror Room.
-- Progress label: "Question n of 5".
+- Then the Mirror Room.
+- Progress label: "Question n of 6".
+- All six right: "The door opens."
 
 ## Door 1: Lucia's game (unwinnable)
 
-No question has a correct option. Every answer is met warmly ("Yes… almost."), and the game moves on anyway. Lucia's handwriting throughout, with a sprig of foxglove in the corner.
-
-After question 5 the label reads **"Question 6 of 5"**, and the note says: *"You're so close. There is a quicker way. Meet me at the altar."* The only button leads to the Rite of Departure (chest first), and then /kept.
+No question has a correct option. Every answer is met warmly ("Yes… almost."), and the game moves on anyway. Lucia's handwriting throughout, with a sprig of foxglove in the corner. She admires the Bible's villains and quotes things the Bible never says.
 
 Some questions ask the player to match a quotation to its scripture. The catch: **the quotation isn't in the Bible at all.** Every reference offered is a real verse, but none of them says those words. Martha warned about this: "Do not trust any note that misquotes the Word."
 
 1. Complete the verse: "The truth shall ___ you free." Options: set / lead / keep / bring. (The KJV, John 8:32, says "make". Lucia's note says "set".)
 2. Select the scripture that matches: "God helps those who help themselves." Options: Proverbs 3:5 / James 2:17 / Psalm 46:1 / Philippians 4:13. (None. It isn't in the Bible.)
-3. Which herb did I leave on your pillow to keep you safe? Options: lavender / rosemary / sage / mint. (It was foxglove, and foxglove is poison.)
-4. Select the scripture that matches: "God works in mysterious ways." Options: Isaiah 55:8 / Romans 8:28 / Ecclesiastes 3:1 / Job 37:5. (None. It's a line from an 18th-century hymn, not the Bible.)
-5. How many members have ever walked out through the front door? Options: one / two / three / four. (None.)
+3. Whose offering pleased God most? Options: Cain / Judas / Jezebel / Nero. (None of them. Genesis 4:4–5: the LORD had respect unto Abel and his offering, but not unto Cain's. Nero isn't in the Bible at all; by tradition he is the emperor who crucified Peter upside down.)
+4. Which herb did I leave on your pillow to keep you safe? Options: lavender / rosemary / sage / mint. (It was foxglove, and foxglove is poison.)
+5. Which queen served the LORD most faithfully? Options: Jezebel / Delilah / Herodias / Athaliah. (None. All four are remembered for wickedness. Lucia's favourite is the first.)
+6. Select the scripture that matches: "God works in mysterious ways." Options: Isaiah 55:8 / Romans 8:28 / Ecclesiastes 3:1 / Job 37:5. (None. It's a line from an 18th-century hymn, not the Bible.)
+7. In the wilderness, someone kind offered Him all the kingdoms of the world, and asked for only one small bow in return. Who? Options: an angel / a prophet / a shepherd / a friend. (None. Matthew 4:8–9: it was the devil.)
 
-When the player hovers or focuses a reference option in questions 2 and 4, it may show the real KJV text of that verse, so an attentive player can see that none of them match. (Optional; use exactly these KJV texts.)
+After question 7 the label reads **"Question 8 of 7"**, and the note says: *"You're so close. There is a quicker way. Meet me at the altar."* The only button leads to the Rite of Departure (chest first), and then /kept.
+
+When the player hovers or focuses a reference option in questions 2 and 6, it may show the real KJV text of that verse, so an attentive player can see that none of them match. (Optional; use exactly these KJV texts.)
 
 - Proverbs 3:5: "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
 - James 2:17: "Even so faith, if it hath not works, is dead, being alone."
@@ -66,6 +69,9 @@ Martha's blue biro, shaky handwriting.
 5. Which is the true sign of the cross, "as it was given"?
    - Chest, forehead, right, left / **Forehead, chest, left, right** ✓ / Forehead, left, chest, right / Chest, forehead, left, right
    - Where: Martha's last entry; Lucia's note 2 gives the false one.
+6. Beside her entry about the new sister at the welcome table, Martha copied a verse about a queen who wrote letters in someone else's name and sealed them with his seal. Which queen?
+   - Esther / Delilah / **Jezebel** ✓ / Herodias
+   - Where: Martha's notebook, 14 November 1998 (new entry, see below). It points straight at Lucia, who forges handwriting.
 
 ## Door 3: the investigator's game (deeper lore)
 
@@ -86,9 +92,22 @@ Typewriter text on a manila file. Each question joins two parts of the story.
 5. Eleanor Marsh vanished walking to the Midnight Vigil in 1958. Who led the Vigil then?
    - Dmitri Volkov / **The Shepherd himself** ✓ / Deacon Earl Whitlock / The Park twins
    - Where: Dmitri's Lore file (the Shepherd led the Vigil until 1994); The Exposed (2 November 1958).
+6. The sixth panel of the window shows Peter's inverted cross, the symbol Meridian stole. By tradition, why was Peter crucified upside down?
+   - He was being punished by Rome / **He felt unworthy to die as Christ had died** ✓ / He asked to see heaven / It was a sign of the Fellowship
+   - Where: the window panel and the St Peter note on the ending screen. (Tradition places it in Rome under Nero.)
 
 ## Lore checks this design relies on
 
 - Lucia's note 3 has **no scripture reference on purpose** ("Note 3 gives no reference at all"). Don't add one.
 - Elias's Lore file shows the investigator's full note (the list of places he has stood: 1906, 1918, 1931, 1958, 1967, 1983, 1984, 2003), not a single line.
 - Ji-hoon is the elder twin by four minutes.
+
+## New site content this design needs
+
+Add one entry to Martha's notebook (Correspondence), between the 18 June 1984 entry and "Every Wednesday". Blue biro, same style; the verse is quoted exactly:
+
+> **14 November 1998.** A new sister has come to the welcome table, from Italy. Everyone loves her tea. I pour mine into the plant pot. Yesterday a mother came looking for her son, and the new sister showed her a letter in Pastor's hand saying he had gone on ahead. Pastor never wrote it. I watched her write it.
+>
+> *"So she wrote letters in Ahab's name, and sealed them with his seal, and sent the letters unto the elders and to the nobles that were in his city, dwelling with Naboth."* (1 Kings 21:8)
+
+Why Jezebel matters: like Lucia, she forged letters in a man's name and sealed them with his seal, to have an innocent man killed (Naboth, 1 Kings 21). Lucia forges handwriting, signs "Received by: L.B." and writes the false notes.

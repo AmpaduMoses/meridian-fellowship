@@ -510,6 +510,10 @@ These are the in-world documents players read in the archive. Lucia's notes misq
 >
 > *"And no marvel; for Satan himself is transformed into an angel of light."* (2 Corinthians 11:14)
 >
+> **14 November 1998.** A new sister has come to the welcome table, from Italy. Everyone loves her tea. I pour mine into the plant pot. Yesterday a mother came looking for her son, and the new sister showed her a letter in Pastor's hand saying he had gone on ahead. Pastor never wrote it. I watched her write it.
+>
+> *"So she wrote letters in Ahab's name, and sealed them with his seal, and sent the letters unto the elders and to the nobles that were in his city, dwelling with Naboth."* (1 Kings 21:8)
+>
 > **Every Wednesday.** We lay one place more than we are at supper. Every week it has been used.
 >
 > **18 September 2011.** Pastor Thomas retired today. He told us his son, Elias, would take the church. Nobody has ever met this son. Nobody has ever heard Thomas speak of a wife.
