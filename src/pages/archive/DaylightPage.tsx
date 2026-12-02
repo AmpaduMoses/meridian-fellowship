@@ -110,6 +110,9 @@ export default function DaylightPage() {
           <Reveal still={still}>
             <p className="am-daylight__be">{copy.beThatPerson}</p>
           </Reveal>
+          <Reveal still={still}>
+            <p className="am-daylight__note">{copy.crossNote}</p>
+          </Reveal>
         </div>
         <div className="am-daylight__actions">
           <button type="button" className="am-daylight__button" onClick={toMorning} disabled={leaving}>

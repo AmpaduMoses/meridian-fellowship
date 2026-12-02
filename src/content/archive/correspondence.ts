@@ -144,7 +144,7 @@ export const WREN_LETTER = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Martha's notebook, 15 entries (Requirements 15.6, 15.7, 15.8)       */
+/* Martha's notebook, 17 items (16 entries plus 1 Kings verse) (Requirements 15.6, 15.7, 15.8)       */
 /* Verse entries are exact KJV. Do not alter.                          */
 /* ------------------------------------------------------------------ */
 
@@ -184,12 +184,20 @@ export const MARTHA_ENTRIES: readonly NotebookEntry[] = [
     text: "Rev. Crane has gone and Rev. Thomas Wren has come. Everyone says how young and strong the new pastor is. I held his hand at the door. The same ring. The same cold hand. He looked at me as if to say, 'You know.' I said nothing. God forgive me, I said nothing.",
   },
   {
-    date: '21 June 1984',
-    text: "The reporter, Mr Price, came to my door last week and asked about the photographs. Today he is missing. Ruth's brother drove the van tonight.",
+    date: '18 June 1984',
+    text: "The reporter, Mr Price, came to my door last week and asked about the photographs. Today he did not come to work, and nobody can find him. Ruth's brother drove the van last night.",
   },
   {
     text: 'And no marvel; for Satan himself is transformed into an angel of light.',
     verse: '2 Corinthians 11:14',
+  },
+  {
+    date: '14 November 1998',
+    text: 'A new sister has come to the welcome table, from Italy. Everyone loves her tea. I pour mine into the plant pot. Yesterday a mother came looking for her son, and the new sister showed her a letter in Pastor\'s hand saying he had gone on ahead. Pastor never wrote it. I watched her write it.',
+  },
+  {
+    text: "So she wrote letters in Ahab's name, and sealed them with his seal, and sent the letters unto the elders and to the nobles that were in his city, dwelling with Naboth.",
+    verse: '1 Kings 21:8',
   },
   {
     date: 'Every Wednesday',

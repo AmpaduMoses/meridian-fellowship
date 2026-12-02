@@ -23,6 +23,7 @@ const MARTHA_CORRECT = [
   'Foxglove, hemlock and oleander',
   'A small white scar across the left knuckle',
   'Forehead, chest, left, right',
+  'Jezebel',
 ]
 const INVESTIGATOR_CORRECT = [
   'Deacon Earl Whitlock',
@@ -30,6 +31,7 @@ const INVESTIGATOR_CORRECT = [
   'Lake Como',
   'Rev. Silas Crane',
   'The Shepherd himself',
+  'He felt unworthy to die as Christ had died',
 ]
 
 const games = [
@@ -102,8 +104,14 @@ describe.each(games)('%s trial', (_name, source, expected) => {
   })
 })
 
+describe('question counts', () => {
+  it('matches the doc: Lucia 7, Martha 6, investigator 6', () => {
+    expect([LUCIA_QUESTIONS.length, MARTHA_QUESTIONS.length, INVESTIGATOR_QUESTIONS.length]).toEqual([7, 6, 6])
+  })
+})
+
 describe("Lucia's trial", () => {
-  it('derives counts from the data and labels the end "Question 6 of 5"', () => {
+  it('derives counts from the data and labels the end "Question 8 of 7"', () => {
     let s: LuciaState = createLucia()
     for (let i = 0; i < LUCIA_QUESTIONS.length; i++) {
       expect(s.status).toBe('playing')
@@ -114,7 +122,7 @@ describe("Lucia's trial", () => {
     }
     expect(s.status).toBe('altar')
     if (s.status === 'altar') {
-      expect(s.label).toBe('Question 6 of 5')
+      expect(s.label).toBe('Question 8 of 7')
       expect(s.reply).toBe('Yes\u2026 almost.')
     }
   })

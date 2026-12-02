@@ -102,11 +102,11 @@ describe('Martha trial page', () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/martha')
     const first = await screen.findByRole('heading', { level: 2 })
-    expect(screen.getByText('Question 1 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
 
     // Answer question 1 right, question 2 wrong.
     await user.click(screen.getByRole('button', { name: correctFor(first.textContent ?? '') }))
-    const second = await screen.findByText('Question 2 of 5')
+    const second = await screen.findByText('Question 2 of 6')
     expect(second).toBeInTheDocument()
     const q2 = MARTHA_QUESTIONS.find(
       (m) => m.question === screen.getByRole('heading', { level: 2 }).textContent,
@@ -116,7 +116,7 @@ describe('Martha trial page', () => {
     await user.click(screen.getByRole('button', { name: wrong }))
 
     expect(screen.getByText('Ji-hyun has noticed you.')).toBeInTheDocument()
-    expect(screen.getByText('Question 1 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
     expect(hasProgress('trialWon')).toBe(false)
   })
 
@@ -144,7 +144,7 @@ describe("Lucia's trial page", () => {
       expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     }
     expect(await screen.findByText('Yes\u2026 almost.')).toBeInTheDocument()
-    expect(screen.getByText('Question 6 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Question 8 of 7')).toBeInTheDocument()
     expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     const altar = within(screen.getByRole('main')).getAllByRole('link')
     expect(altar).toHaveLength(1)

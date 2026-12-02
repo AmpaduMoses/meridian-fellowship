@@ -2,20 +2,11 @@
  * The Way Out: the three trials. Copy source: docs/escape-games.md.
  * Types and data only. The rules (shuffle, restart, progression) live elsewhere.
  *
- * AMBIGUITIES (doc vs task brief), left for the reviewer:
- * - docs/escape-games.md gives 5 questions per door ("Question n of 5"), and
- *   lists exactly 5 for Lucia, Martha and the investigator. The spec
- *   (requirements 12) says Lucia 7, Martha 6, investigator 6. Only the 5 questions
- *   in the doc are included here; none were invented.
- * - The doc's final Lucia label is "Question 6 of 5"; the brief said "Question 8 of 7".
- *   The doc is the source of truth: counts are derived from the data and the final label
- *   is computed in rules/trials.ts as `Question ${total + 1} of ${total}`.
- * - Lucia's questions 1, 3 and 5 are not scripture matches; only questions 2 and 4
- *   carry reference options, so only those have `referenceTexts`.
- * - The doc says the game restarts "with the options shuffled"; the correct index
- *   below refers to the options as authored (unshuffled).
+ * - Lucia has 7 questions, Martha 6, the investigator 6. Counts are derived from the data;
+ *   Lucia's final label is computed in rules/trials.ts as `Question ${total + 1} of ${total}`.
+ * - Only Lucia's scripture-matching questions carry `referenceTexts`.
+ * - The correct index refers to the options as authored (unshuffled).
  */
-
 export type TrialId = 'lucia' | 'martha' | 'investigator'
 
 export type TrialHandwriting = 'lucia' | 'martha' | 'investigator'
@@ -81,7 +72,7 @@ export interface WinnableTrialQuestion extends TrialQuestion {
   readonly correct: number
 }
 
-/** Real KJV texts for the references offered in Lucia's questions 2 and 4. */
+/** Real KJV texts for the references offered in Lucia's scripture-matching questions. */
 const KJV_REFERENCE_TEXTS = {
   'Proverbs 3:5':
     'Trust in the LORD with all thine heart; and lean not unto thine own understanding.',
@@ -116,9 +107,20 @@ export const LUCIA_QUESTIONS: readonly TrialQuestion[] = [
     },
   },
   {
+    // None. Genesis 4:4-5: the LORD had respect unto Abel, not unto Cain's offering.
+    // Nero is not in the Bible; by tradition he is the emperor who crucified Peter upside down.
+    question: 'Whose offering pleased God most?',
+    options: ['Cain', 'Judas', 'Jezebel', 'Nero'],
+  },
+  {
     // It was foxglove, and foxglove is poison.
     question: 'Which herb did I leave on your pillow to keep you safe?',
     options: ['lavender', 'rosemary', 'sage', 'mint'],
+  },
+  {
+    // None. All four are remembered for wickedness. Lucia's favourite is the first.
+    question: 'Which queen served the LORD most faithfully?',
+    options: ['Jezebel', 'Delilah', 'Herodias', 'Athaliah'],
   },
   {
     // None. A line from an 18th-century hymn, not the Bible.
@@ -132,9 +134,10 @@ export const LUCIA_QUESTIONS: readonly TrialQuestion[] = [
     },
   },
   {
-    // None.
-    question: 'How many members have ever walked out through the front door?',
-    options: ['one', 'two', 'three', 'four'],
+    // None. Matthew 4:8-9: it was the devil.
+    question:
+      'In the wilderness, someone kind offered Him all the kingdoms of the world, and asked for only one small bow in return. Who?',
+    options: ['an angel', 'a prophet', 'a shepherd', 'a friend'],
   },
 ]
 
@@ -191,6 +194,13 @@ export const MARTHA_QUESTIONS: readonly WinnableTrialQuestion[] = [
     ],
     correct: 1,
   },
+  {
+    // Where: Martha's notebook, 14 November 1998. Points straight at Lucia, who forges handwriting.
+    question:
+      "Beside her entry about the new sister at the welcome table, Martha copied a verse about a queen who wrote letters in someone else's name and sealed them with his seal. Which queen?",
+    options: ['Esther', 'Delilah', 'Jezebel', 'Herodias'],
+    correct: 2,
+  },
 ]
 
 /** Door 3: the investigator's game. Deeper lore, each question joins two parts of the story. */
@@ -226,15 +236,26 @@ export const INVESTIGATOR_QUESTIONS: readonly WinnableTrialQuestion[] = [
     options: ['Dmitri Volkov', 'The Shepherd himself', 'Deacon Earl Whitlock', 'The Park twins'],
     correct: 1,
   },
+  {
+    // Where: the window panel and the St Peter note on the ending screen.
+    question:
+      "The sixth panel of the window shows Peter's inverted cross, the symbol Meridian stole. By tradition, why was Peter crucified upside down?",
+    options: [
+      'He was being punished by Rome',
+      'He felt unworthy to die as Christ had died',
+      'He asked to see heaven',
+      'It was a sign of the Fellowship',
+    ],
+    correct: 1,
+  },
 ]
-
 /** Copy shared by the true games (Martha, investigator). */
 export const TRIAL_COPY = {
   /** Shown after one wrong answer. The game restarts from question 1 with shuffled options. */
   noticed: 'Ji-hyun has noticed you.',
   /** Shown when every answer is right. Leads to the Mirror Room. */
   won: 'The door opens.',
-  /** Progress label is "Question n of 5" (doc). Parts are exported; formatting comes in 3.2. */
+  /** Progress label is "Question n of 6" (doc). Parts are exported; formatting comes in 3.2. */
   progressPrefix: 'Question',
   progressJoiner: 'of',
 } as const
@@ -268,17 +289,17 @@ export const TRIAL_PAGE_COPY: Readonly<
 > = {
   lucia: {
     metaTitle: 'The Secret Way',
-    metaDescription: 'An unsigned note and five questions.',
+    metaDescription: 'An unsigned note and seven questions.',
     eyebrow: 'Door 1',
   },
   martha: {
     metaTitle: "Martha's Notebook",
-    metaDescription: 'Five questions from a hollowed-out hymn book.',
+    metaDescription: 'Six questions from a hollowed-out hymn book.',
     eyebrow: 'Door 2',
   },
   investigator: {
     metaTitle: "The Investigator's File",
-    metaDescription: 'Five questions from a manila folder.',
+    metaDescription: 'Six questions from a manila folder.',
     eyebrow: 'Door 3',
   },
 }

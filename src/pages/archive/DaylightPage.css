@@ -74,6 +74,13 @@
   font-weight: 500;
 }
 
+.am-daylight__note {
+  padding-top: 1.5rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
 .am-daylight__actions {
   margin-top: 4rem;
   text-align: center;

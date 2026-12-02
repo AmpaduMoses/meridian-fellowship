@@ -27,6 +27,8 @@ export interface DaylightContent {
   /** Closing paragraph after the callout. */
   readonly closing: string;
   readonly beThatPerson: string;
+  /** Calm note on the inverted cross, shown before the "To morning" button. */
+  readonly crossNote: string;
   readonly toMorningLabel: string;
 }
 
@@ -72,6 +74,8 @@ export const daylightContent: DaylightContent = {
   closing:
     'And if someone you know has gone quiet, call them. Ask how they really are. Sometimes the only thing standing between a person and a place like Meridian is one person who would miss them.',
   beThatPerson: 'Be that person.',
+  crossNote:
+    'A note on the upside-down cross. By tradition, Peter asked to be crucified upside down because he felt unworthy to die as Christ had died. For most of history it has been a symbol of humility. Horror films made it sinister. Meridian stole it.',
   toMorningLabel: 'To morning',
 };
 

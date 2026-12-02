@@ -2,8 +2,8 @@
  * Rules for the Way Out trials. Pure: no React, no DOM. Copy lives in
  * src/content/archive/trials.ts (source: docs/escape-games.md).
  *
- * Counts are derived from the data. The doc has 5 questions per door, so
- * Lucia's final label computes to "Question 6 of 5".
+ * Counts are derived from the data (Lucia 7, Martha 6, investigator 6), so
+ * Lucia's final label computes to "Question 8 of 7".
  */
 import {
   LUCIA_COPY,
