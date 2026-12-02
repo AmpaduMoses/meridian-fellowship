@@ -34,3 +34,13 @@ inclusion: always
 ## Layout
 - Responsive from 360px phones to large desktops.
 - Generous whitespace. Content max width about 1200px.
+
+## Typography (light side)
+Defined in `src/index.css`. Future light-side pages and components MUST use these instead of ad-hoc font styles.
+- `--font-label`: Cinzel, serif. Used for small uppercase labels.
+- `--font-quote`: Cormorant Garamond, serif. Used for quotes and scripture.
+- `--color-accent-text` #85651F: antique gold for small text (4.97:1 on ivory). `--color-accent` #B8954A is only 2.6:1, so use it for borders and decoration, not small text.
+- `.label-caps`: Cinzel 600, 0.8rem, uppercase, letter-spacing 0.12em, antique gold. For roles, titles, days, citations, scripture references.
+- `.quote-italic`: Cormorant Garamond italic, 1.05rem, warm dark grey (#4A443C). For testimonials, bios, scripture, taglines. Larger sizes are set per component with a compound selector (e.g. `.hero__scripture-text.quote-italic`).
+- `.label-meta`: Cinzel 500, 0.7rem, uppercase, letter-spacing 0.15em, muted grey #6B6358 (5.4:1 on ivory). For secondary metadata such as "Serving since 1981" and the Members only badge.
+- Photo frames (team and pastor): `.about__frame`, 2px #B8963E border, 5px ivory mat, 1px outer gold line, inset shadow.

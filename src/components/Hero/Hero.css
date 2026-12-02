@@ -75,21 +75,12 @@
 }
 
 /* blockquote inside figure — Cormorant Garamond */
-.hero__scripture-text {
-  font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-style: italic;
-  color: var(--color-text);
-  line-height: 1.5;
+.hero__scripture-text.quote-italic {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
 }
 
 /* Attribution — Inter */
 .hero__scripture-ref {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: var(--color-accent);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   align-self: flex-end;
 }
 

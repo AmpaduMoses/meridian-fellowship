@@ -59,11 +59,8 @@
 }
 
 /* Quote text */
-.testimonials__quote-text {
-  font-family: var(--font-heading);
+.testimonials__quote-text.quote-italic {
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-style: italic;
-  color: var(--color-text);
   line-height: 1.65;
   flex: 1;
 }
@@ -76,13 +73,7 @@
 }
 
 .testimonials__attribution cite {
-  font-family: var(--font-body);
   font-style: normal;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-accent);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* ---- Desktop: three-column grid (≥ 768 px) ---- */

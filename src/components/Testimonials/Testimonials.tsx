@@ -25,9 +25,9 @@ export function Testimonials(): React.ReactElement {
           {testimonials.map((item: TestimonialItem, index: number) => (
             <li key={index} className="testimonials__card">
               <blockquote className="testimonials__quote">
-                <p className="testimonials__quote-text">"{item.quote}"</p>
+                <p className="testimonials__quote-text quote-italic">"{item.quote}"</p>
                 <footer className="testimonials__attribution">
-                  <cite>{item.attribution}</cite>
+                  <cite className="label-caps">{item.attribution}</cite>
                 </footer>
               </blockquote>
             </li>

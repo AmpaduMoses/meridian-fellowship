@@ -77,13 +77,8 @@
   align-items: center;
   padding: 0.2em 0.75em;
   border-radius: 100px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-text);
   color: var(--color-surface);
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   line-height: 1;
   /* Keep badge baseline-aligned with the heading text */
   align-self: center;

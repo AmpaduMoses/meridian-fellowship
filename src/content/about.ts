@@ -2,6 +2,8 @@ export interface TeamMember {
   name: string;
   role: string;
   from: string;
+  bio: string;
+  servingSince: number;
   image: string;
   alt: string;
   /** Used only in later phases. Must never be rendered, labelled or used as alt/title text. */
@@ -14,9 +16,13 @@ export interface AboutContent {
   pastorName: string;
   pastorTitle: string;
   pastorTagline: string;
+  pastorBio: string;
+  servingSinceLabel: string;
   pastorImage: string;
   pastorAlt: string;
   teamHeading: string;
+  viewPhotoLabel: string;
+  closeLightboxLabel: string;
   team: readonly TeamMember[];
 }
 
@@ -26,14 +32,20 @@ export const aboutContent: AboutContent = {
   pastorName: 'Pastor Elias Wren',
   pastorTitle: 'Founding Pastor',
   pastorTagline: 'A faith that is truly lived.',
+  pastorBio: 'Has faithfully served Meridian for as long as anyone can remember.',
+  servingSinceLabel: 'Serving since',
   pastorImage: '/images/pastor.png',
   pastorAlt: 'Portrait of Pastor Elias Wren, founding pastor of The Meridian Fellowship',
   teamHeading: 'Our ministry team',
+  viewPhotoLabel: 'View full photo of',
+  closeLightboxLabel: 'Close photo',
   team: [
     {
       name: 'Deacon Earl Whitlock',
       role: 'Pastoral Care',
       from: 'Macon, Georgia',
+      bio: "Earl visits every new member at home, to make sure they're settling in.",
+      servingSince: 1981,
       image: '/images/team-whitlock.png',
       alt: 'Portrait of Deacon Earl Whitlock',
       revealedRole: 'Keeper of Records',
@@ -42,6 +54,8 @@ export const aboutContent: AboutContent = {
       name: 'Brother Dmitri Volkov',
       role: 'Worship & Music',
       from: 'Ivanovo, Russia',
+      bio: "Dmitri leads our choir and the Friday Midnight Vigil.",
+      servingSince: 1994,
       image: '/images/team-volkov.png',
       alt: 'Portrait of Brother Dmitri Volkov',
       revealedRole: 'Choirmaster of the Vigil',
@@ -50,6 +64,8 @@ export const aboutContent: AboutContent = {
       name: 'Deacon Oluwatosin Akintola',
       role: 'Outreach & Missions',
       from: 'Lagos, Nigeria',
+      bio: "Tosin brings Meridian to those who need it most.",
+      servingSince: 1984,
       image: '/images/team-akintola.png',
       alt: 'Portrait of Deacon Oluwatosin Akintola',
       revealedRole: 'The Hand of the Shepherd',
@@ -58,6 +74,8 @@ export const aboutContent: AboutContent = {
       name: 'Brother Park Ji-hoon',
       role: 'Youth & Young Adults',
       from: 'Busan, South Korea',
+      bio: "Our twins make every young newcomer feel instantly at home.",
+      servingSince: 2020,
       image: '/images/team-park-jihoon.png',
       alt: 'Portrait of Brother Park Ji-hoon',
       revealedRole: 'Keeper of the Way In',
@@ -66,6 +84,8 @@ export const aboutContent: AboutContent = {
       name: 'Brother Park Ji-hyun',
       role: 'Youth & Young Adults',
       from: 'Busan, South Korea',
+      bio: "Our twins make every young newcomer feel instantly at home.",
+      servingSince: 2020,
       image: '/images/team-park-jihyun.png',
       alt: 'Portrait of Brother Park Ji-hyun',
       revealedRole: 'Keeper of the Way Out',
@@ -74,6 +94,8 @@ export const aboutContent: AboutContent = {
       name: 'Sister Lucia Benedetti',
       role: 'Hospitality & Welcome',
       from: 'Florence, Italy',
+      bio: "Lucia is the first smile you'll see at Meridian.",
+      servingSince: 1998,
       image: '/images/team-benedetti.png',
       alt: 'Portrait of Sister Lucia Benedetti',
       revealedRole: 'Intake',

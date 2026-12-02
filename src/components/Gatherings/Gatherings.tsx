@@ -31,13 +31,13 @@ export function Gatherings(): React.ReactElement {
               <div className="gatherings__name-wrap">
                 <span className="gatherings__name">{item.name}</span>
                 {item.membersOnly && (
-                  <span className="gatherings__badge" aria-label="Members only">
+                  <span className="gatherings__badge label-meta" aria-label="Members only">
                     Members only
                   </span>
                 )}
               </div>
               <div className="gatherings__meta">
-                <span className="gatherings__day">{item.day}</span>
+                <span className="gatherings__day label-caps">{item.day}</span>
                 <span className="gatherings__separator" aria-hidden="true">·</span>
                 <time className="gatherings__time">{item.time}</time>
               </div>

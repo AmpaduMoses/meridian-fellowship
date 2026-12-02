@@ -38,10 +38,10 @@ export function Hero(): React.ReactElement {
         <p className="hero__welcome">{heroContent.welcomeLine}</p>
 
         <figure className="hero__scripture">
-          <blockquote className="hero__scripture-text">
+          <blockquote className="hero__scripture-text quote-italic">
             &ldquo;{heroContent.scriptureText}&rdquo;
           </blockquote>
-          <figcaption className="hero__scripture-ref">
+          <figcaption className="hero__scripture-ref label-caps">
             <cite>â€” {heroContent.scriptureReference}</cite>
           </figcaption>
         </figure>

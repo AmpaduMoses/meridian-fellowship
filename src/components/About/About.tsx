@@ -9,11 +9,19 @@
  * Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 9.3, 9.4, 13.1
  */
 
-import React from 'react';
+import React, { useState } from 'react';
+import { Lightbox } from '../Lightbox/Lightbox';
 import { aboutContent } from '../../content/about';
 import './About.css';
 
+interface Photo {
+  src: string;
+  alt: string;
+  name: string;
+}
+
 export function About(): React.ReactElement {
+  const [photo, setPhoto] = useState<Photo | null>(null);
   return (
     <section id="about" className="about" aria-labelledby="about-heading">
       {/* Left column: heading + body copy */}
@@ -26,16 +34,24 @@ export function About(): React.ReactElement {
 
       {/* Right column: leadership card */}
       <article className="about__card" aria-label="Leadership">
-        <img
-          className="about__portrait"
-          src={aboutContent.pastorImage}
-          alt={aboutContent.pastorAlt}
-          loading="lazy"
-        />
+        <button
+          type="button"
+          className="about__photo-btn about__frame about__portrait-wrap"
+          aria-label={`${aboutContent.viewPhotoLabel} ${aboutContent.pastorName}`}
+          onClick={() => setPhoto({ src: aboutContent.pastorImage, alt: aboutContent.pastorAlt, name: aboutContent.pastorName })}
+        >
+          <img
+            className="about__portrait"
+            src={aboutContent.pastorImage}
+            alt={aboutContent.pastorAlt}
+            loading="lazy"
+          />
+        </button>
         <div className="about__card-text">
           <h3 className="about__pastor-name">{aboutContent.pastorName}</h3>
-          <p className="about__pastor-title">{aboutContent.pastorTitle}</p>
-          <p className="about__pastor-tagline">{aboutContent.pastorTagline}</p>
+          <p className="about__pastor-title label-caps">{aboutContent.pastorTitle}</p>
+          <p className="about__pastor-bio quote-italic">{`\u201C${aboutContent.pastorBio}\u201D`}</p>
+          <p className="about__pastor-tagline quote-italic">{aboutContent.pastorTagline}</p>
         </div>
       </article>
 
@@ -47,21 +63,38 @@ export function About(): React.ReactElement {
         <ul className="about__team-grid">
           {aboutContent.team.map((member) => (
             <li key={member.name} className="about__member">
-              <img
-                className="about__member-img"
-                src={member.image}
-                alt={member.alt}
-                loading="lazy"
-              />
+              <button
+                type="button"
+                className="about__photo-btn about__frame about__member-photo"
+                aria-label={`${aboutContent.viewPhotoLabel} ${member.name}`}
+                onClick={() => setPhoto({ src: member.image, alt: member.alt, name: member.name })}
+              >
+                <img
+                  className="about__member-img"
+                  src={member.image}
+                  alt={member.alt}
+                  loading="lazy"
+                />
+              </button>
               <div className="about__member-text">
                 <p className="about__member-name">{member.name}</p>
-                <p className="about__member-role">{member.role}</p>
-                <p className="about__member-from">From: {member.from}</p>
+                <p className="about__member-role label-caps">{member.role}</p>
+                <p className="about__member-bio quote-italic">{`\u201C${member.bio}\u201D`}</p>
+                <p className="about__member-since label-meta">{`${aboutContent.servingSinceLabel} ${member.servingSince}`}</p>
               </div>
             </li>
           ))}
         </ul>
       </section>
+      {photo && (
+        <Lightbox
+          src={photo.src}
+          alt={photo.alt}
+          caption={photo.name}
+          closeLabel={aboutContent.closeLightboxLabel}
+          onClose={() => setPhoto(null)}
+        />
+      )}
     </section>
   );
 }
