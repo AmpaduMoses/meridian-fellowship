@@ -1,0 +1,95 @@
+.shepherds {
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+.shepherds__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.shepherds__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+.shepherds__intro {
+  margin: 0.75rem auto 2.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.shepherds__grid,
+.shepherds__life {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shepherds__item,
+.shepherds__life-item {
+  text-align: center;
+}
+.shepherds__photo,
+.shepherds__life-photo {
+  width: 100%;
+}
+.shepherds__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+.shepherds__life-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+.shepherds__life-label {
+  margin-top: 0.75rem;
+  color: #85651F;
+}
+.shepherds__caption.quote-italic {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.shepherds__life-empty {
+  aspect-ratio: 16 / 10;
+  background-color: #F4EDDC;
+}
+.shepherds__name {
+  margin-top: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.shepherds__years {
+  margin-top: 0.2rem;
+}
+.shepherds__life-heading {
+  margin: 4rem 0 1.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+}
+.shepherds__caption {
+  margin-top: 0.6rem;
+}
+@media (min-width: 768px) {
+  .shepherds__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .shepherds__life {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

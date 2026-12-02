@@ -137,7 +137,27 @@
 }
 
 .am-root .am-leave {
-  bottom: 4rem;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.am-root .am-leave:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  .am-root .am-leave {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .am-root .am-sound-toggle {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.75rem;
+  }
 }
 
 /* Shell */
@@ -149,7 +169,7 @@
   overflow-x: clip;
   background-color: var(--am-background);
   color: var(--am-foreground);
-  font-family: var(--am-font-sans);
+  font-family: var(--am-font-type);
 }
 
 .am-root .am-skip-link {
@@ -197,10 +217,18 @@
   display: flex;
   width: 100%;
   gap: 1.75rem;
+  min-width: 0;
+  flex-wrap: nowrap;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   white-space: nowrap;
   font-family: var(--am-font-type);
   font-size: 15px;
+}
+
+.am-root .am-nav__link {
+  flex: 0 0 auto;
 }
 
 .am-root .am-nav__link,
@@ -352,8 +380,10 @@
   margin: 1rem 0 0;
   font-family: var(--am-font-display);
   font-weight: 400;
-  font-size: 3.75rem;
+  font-size: clamp(2.25rem, 11vw, 3.75rem);
   line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .am-root .am-heading__intro {

@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BloodDripsBottom } from '../../components/archive/Atmosphere'
+import { Lightbox } from '../../components/Lightbox/Lightbox'
 import { SigilDivider, Scripture } from '../../components/archive/Ornaments'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
@@ -16,6 +19,8 @@ import './ArchiveHomePage.css'
 
 const ROOMS = FILES.slice(0, 7)
 
+type Twin = (typeof HOME.twins.items)[number]
+
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` })
 
 export default function ArchiveHomePage() {
@@ -23,6 +28,7 @@ export default function ArchiveHomePage() {
   const { fullName } = useMember()
   const { found, reset } = useShards()
   const { restored } = windowProgress(found)
+  const [twin, setTwin] = useState<Twin | null>(null)
 
   return (
     <PageShell>
@@ -39,6 +45,7 @@ export default function ArchiveHomePage() {
         <div className="am-home__window-wrap">
           <div className="am-stone-floor am-home__floor" aria-hidden="true" />
           <StainedWindow found={found} restored={restored} className="am-home__window" />
+          <BloodDripsBottom seed={19} count={10} opacity={0.4} />
           <div className="am-fog am-home__fog" aria-hidden="true" />
         </div>
       </section>
@@ -88,6 +95,29 @@ export default function ArchiveHomePage() {
               </li>
             ))}
           </ol>
+
+          <div className="am-home__twins">
+            {HOME.twins.items.map((item) => (
+              <figure key={item.image} className="am-home__twin">
+                <button
+                  type="button"
+                  className="am-home__twin-btn"
+                  aria-label={`${HOME.twins.viewLabel} ${item.caption}`}
+                  onClick={() => setTwin(item)}
+                >
+                  <img
+                    className="am-home__twin-img"
+                    src={item.image}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption className="am-home__twin-caption">{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
 
           {found.size > 0 && (
             <button type="button" onClick={reset} className="am-home__reset">
@@ -140,6 +170,15 @@ export default function ArchiveHomePage() {
           <Scripture verse={VERSES.luke8_17} className="am-home__scripture" />
         </div>
       </section>
+      {twin && (
+        <Lightbox
+          src={twin.image}
+          alt={twin.alt}
+          caption={twin.caption}
+          closeLabel={HOME.twins.closeLabel}
+          onClose={() => setTwin(null)}
+        />
+      )}
     </PageShell>
   )
 }

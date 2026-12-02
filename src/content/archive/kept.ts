@@ -30,7 +30,7 @@ export const keptContent: KeptContent = {
   organisation: 'The Antimeridian',
   title: 'Certificate of Membership',
   awardedTo: 'Awarded to',
-  memberNumber: 'Member No. 1204',
+  memberNumber: 'Member No. 114204',
   thanks: 'Thank you for completing the rite.',
   bound: 'You are bound.',
   receivedBy: 'Received by: L.B.',

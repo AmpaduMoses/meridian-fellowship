@@ -70,6 +70,24 @@
   --am-font-hand: "Caveat", "Bradley Hand", cursive; /* investigator */
 }
 
+/*
+ * Base typography for everything inside the archive, including portals that
+ * render their own .am-root host. Without this, text falls back to the
+ * light-side body/heading fonts from src/index.css (Inter, Cormorant).
+ * Zero-specificity extras keep single-class component rules in charge.
+ */
+.am-root {
+  font-family: var(--am-font-type);
+}
+
+.am-root :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--am-font-display);
+}
+
+.am-root :where(button, input, textarea, select) {
+  font-family: inherit;
+}
+
 /* ==========================================================================
  * Archive utilities (am- prefixed). Converted from the Lovable @utility blocks.
  * They read the --am- tokens, which inherit from .am-root.

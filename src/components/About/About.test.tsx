@@ -25,7 +25,7 @@ describe('About', () => {
   it('renders the pastor image with the expected src and alt', () => {
     render(<About />);
     const img = screen.getByAltText(aboutContent.pastorAlt);
-    expect(img).toHaveAttribute('src', '/images/pastor.png');
+    expect(img).toHaveAttribute('src', '/images/pastor.webp');
     expect(aboutContent.pastorAlt).toMatch(/Pastor Elias Wren/);
   });
 
@@ -34,12 +34,12 @@ describe('About', () => {
     const section = screen.getByRole('region', { name: aboutContent.teamHeading });
     const items = within(section).getAllByRole('listitem');
     const expected = [
-      ['Deacon Earl Whitlock', 'Pastoral Care', "Earl visits every new member at home, to make sure they're settling in.", 1981, 'team-whitlock.png'],
-      ['Brother Dmitri Volkov', 'Worship & Music', 'Dmitri leads our choir and the Friday Midnight Vigil.', 1994, 'team-volkov.png'],
-      ['Deacon Oluwatosin Akintola', 'Outreach & Missions', 'Tosin brings Meridian to those who need it most.', 1984, 'team-akintola.png'],
-      ['Brother Park Ji-hoon', 'Youth & Young Adults', 'Our twins make every young newcomer feel instantly at home.', 2020, 'team-park-jihoon.png'],
-      ['Brother Park Ji-hyun', 'Youth & Young Adults', 'Our twins make every young newcomer feel instantly at home.', 2020, 'team-park-jihyun.png'],
-      ['Sister Lucia Benedetti', 'Hospitality & Welcome', "Lucia is the first smile you'll see at Meridian.", 1998, 'team-benedetti.png'],
+      ['Deacon Earl Whitlock', 'Pastoral Care', "Earl visits every new member at home, to make sure they're settling in.", 1981, 'team-whitlock.webp'],
+      ['Brother Dmitri Volkov', 'Worship & Music', 'Dmitri leads our choir and the Friday Midnight Vigil.', 1994, 'team-volkov.webp'],
+      ['Deacon Oluwatosin Akintola', 'Outreach & Missions', 'Tosin brings Meridian to those who need it most.', 1984, 'team-akintola.webp'],
+      ['Brother Park Ji-hoon', 'Youth & Young Adults', 'Our twins make every young newcomer feel instantly at home.', 2020, 'team-park-jihoon.webp'],
+      ['Brother Park Ji-hyun', 'Youth & Young Adults', 'Our twins make every young newcomer feel instantly at home.', 2020, 'team-park-jihyun.webp'],
+      ['Sister Lucia Benedetti', 'Hospitality & Welcome', "Lucia is the first smile you'll see at Meridian.", 1998, 'team-benedetti.webp'],
     ] as const;
     expect(items).toHaveLength(6);
     expected.forEach(([name, role, bio, year, file], i) => {

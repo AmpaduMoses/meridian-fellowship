@@ -56,10 +56,23 @@ export const vigilSteps: readonly VigilStep[] = [
   { time: '\u2014', step: 'The vigil ends when the sand does. It has not ended yet.' },
 ];
 
-export const registerNames: readonly string[] = [
-  'Walter Pryce',
-  'Agnes Holloway',
-  'Henry Doyle',
+export interface RegisterRow {
+  readonly name: string;
+  readonly entered: string;
+  readonly remark: string;
+}
+
+export const registerRows: readonly RegisterRow[] = [
+  { name: 'Giuseppe Moretti', entered: '4 Jan 1931', remark: 'Received' },
+  { name: "Bridget O'Rourke", entered: '18 Jan 1931', remark: 'Baptised. Held under longer.' },
+  { name: 'Stanisław Nowak', entered: '1 Feb 1931', remark: 'Sings at the Vigil' },
+  { name: 'Hanna Lindqvist', entered: '15 Feb 1931', remark: 'Asks too many questions' },
+  { name: 'Manuel Pereira', entered: '22 Feb 1931', remark: 'Lodging alone. Suitable.' },
+  { name: 'Yusuf Haddad', entered: '1 Mar 1931', remark: 'Writes home. Letters kept.' },
+  { name: 'António Lopes', entered: '1 Mar 1931', remark: 'Would not be missed' },
+  { name: 'Walter Pryce', entered: '7 Mar 1931', remark: 'Departed' },
+  { name: 'Agnes Holloway', entered: '7 Mar 1931', remark: 'Departed' },
+  { name: 'Henry Doyle', entered: '7 Mar 1931', remark: 'Departed' },
 ];
 
 /** Page-level copy for the Rituals page (Requirement 14). */
@@ -86,10 +99,8 @@ export const ritualsPage = {
     eyebrow: 'Church register \u00B7 1931',
     title: 'Register of members',
     columns: { name: 'Name', entered: 'Entered', remark: 'Remark' },
-    entered: 'One week before',
-    remark: 'Departed',
     sentence:
-      'Three names marked \u201CDeparted\u201D. Each mark was entered one week before the date that member vanished.',
+      'Three names marked \u201CDeparted\u201D on 7 March. The Gazette reported them missing on 14 March, one week later.',
     signature: 'Rev. A. Hale',
     signedLabel: 'Signed',
   },

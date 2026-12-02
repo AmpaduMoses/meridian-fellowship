@@ -1,12 +1,22 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  AtmosphereLayer,
+  BloodDripsTop,
+  BloodEdge,
+  CornerSigil,
+  Handprint,
+  Pentagram,
+} from '../../components/archive/Atmosphere'
+import { Lightbox } from '../../components/Lightbox/Lightbox'
 import { pinPoint, knotPoint } from '../../components/archive/Exposed/wall'
-import { PaperFrame, Scripture, SigilDivider } from '../../components/archive/Ornaments'
+import { Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { Exhibit } from '../../components/archive/PageShell/Exhibit'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { useShards } from '../../components/archive/Shards/ShardsContext'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
 import {
+  CLIPPING_LIGHTBOX,
   CLIPPING_MASTHEAD,
   CLIPPINGS,
   EXPOSED_HEADING,
@@ -48,21 +58,44 @@ function Pinned({ id, children }: { id: WallPinId; children: ReactNode }) {
   )
 }
 
-function ClippingCard({ clipping }: { clipping: Clipping }) {
+function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: (clipping: Clipping) => void }) {
+  const stained = clipping.id === 'c1931' || clipping.id === 'c1984'
   return (
     <Pinned id={clipping.id}>
       <article className="am-paper am-exposed__clipping">
-        <p className="am-exposed__masthead">
-          {CLIPPING_MASTHEAD} · {clipping.date}
-        </p>
-        <h2 className="am-exposed__headline">{clipping.headline}</h2>
-        <PaperFrame className="am-exposed__picture" label={`Empty picture frame, ${clipping.date}`} />
-        {clipping.body && <p className="am-exposed__body">{clipping.body}</p>}
+        <div className="am-exposed__sr">
+          <p>
+            {CLIPPING_MASTHEAD} {'\u00B7'} {clipping.date}
+          </p>
+          <h2>{clipping.headline}</h2>
+        </div>
+        <button
+          type="button"
+          className="am-exposed__scan-btn"
+          aria-label={`${CLIPPING_LIGHTBOX.viewLabel} ${clipping.headline}, ${clipping.date}`}
+          onClick={() => onOpen(clipping)}
+        >
+          <img
+            className="am-exposed__scan"
+            src={clipping.image}
+            alt={clipping.alt}
+            width={clipping.width}
+            height={clipping.height}
+            loading="lazy"
+          />
+        </button>
+        {stained && (
+          <BloodEdge
+            className="am-atmo-hang"
+            seed={clipping.id === 'c1931' ? 41 : 43}
+            count={4}
+            opacity={0.45}
+          />
+        )}
       </article>
     </Pinned>
   )
 }
-
 function SameManCard() {
   return (
     <Pinned id="sameMan">
@@ -95,19 +128,28 @@ function ThreadKnot() {
 
 export default function ExposedPage() {
   usePageMeta(EXPOSED_HEADING.title, META_DESCRIPTION)
+  const [open, setOpen] = useState<Clipping | null>(null)
   const clipping = (id: Clipping['id']) => {
     const found = CLIPPINGS.find((item) => item.id === id)
     if (!found) throw new Error(`Unknown clipping: ${id}`)
-    return <ClippingCard clipping={found} />
+    return <ClippingCard clipping={found} onOpen={setOpen} />
   }
   return (
     <PageShell>
-      <section className="am-exposed">
+      <section className="am-exposed am-atmo-host">
+        <AtmosphereLayer>
+          <BloodDripsTop seed={23} count={9} opacity={0.4} />
+          <Pentagram className="am-atmo-bg-pentagram am-atmo-bg-pentagram--right" opacity={0.08} />
+          <CornerSigil corner="tl" opacity={0.18} />
+        </AtmosphereLayer>
         <PageHeading eyebrow={EXPOSED_HEADING.eyebrow} title={EXPOSED_HEADING.title}>
           {EXPOSED_HEADING.intro}
         </PageHeading>
 
-        <div className="am-exposed__wall">
+        <div className="am-exposed__wall am-atmo-host">
+          <AtmosphereLayer>
+            <Handprint className="am-atmo-handprint-wall" seed={5} opacity={0.35} />
+          </AtmosphereLayer>
           <svg
             className="am-exposed__threads"
             viewBox="0 0 100 100"
@@ -157,6 +199,15 @@ export default function ExposedPage() {
 
         <Scripture verse={VERSES.matthew10_26} className="am-exposed__scripture" />
       </section>
+      {open && (
+        <Lightbox
+          src={open.image}
+          alt={open.alt}
+          caption={`${open.headline}, ${open.date}`}
+          closeLabel={CLIPPING_LIGHTBOX.closeLabel}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </PageShell>
   )
 }

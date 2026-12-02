@@ -112,9 +112,31 @@
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Portrait button: covers the picture, shows a focus ring inside the frame. */
+.am-root .am-lightbearers__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.am-root .am-lightbearers__photo:focus-visible {
+  outline: 3px solid var(--am-gold-bright);
+  outline-offset: -6px;
 }
 
 .am-root .am-lightbearers__divider {
@@ -153,6 +175,7 @@
 .am-root .am-lightbearers__entry {
   font-size: 0.9375rem;
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .am-root .am-lightbearers__trigger {
@@ -179,4 +202,131 @@
 .am-root .am-lightbearers__note-text {
   margin: 0.5rem 0 0;
   font-size: 1.125rem;
+  white-space: pre-line;
+}
+
+.am-root .am-lightbearers__note-body .am-lightbearers__note-text {
+  margin-top: 0.9rem;
+}
+
+.am-root .am-lightbearers__note-list {
+  margin: 0.9rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.am-root .am-lightbearers__note-list li + li {
+  margin-top: 0.75rem;
+}
+
+.am-root .am-lightbearers__note-list--dated {
+  list-style: none;
+  padding-left: 0;
+}
+
+.am-root .am-lightbearers__note-list--dated strong {
+  font-family: var(--am-font-label);
+  color: var(--am-gold-bright);
+}
+
+/* Lamplighters: ledger, iron rings, Lore button. */
+.am-root .am-lamplighters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6rem;
+}
+
+.am-root .am-lamplighters__heading {
+  margin: 0;
+  font-family: var(--am-font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 400;
+  text-align: center;
+}
+
+.am-root .am-lamplighters__intro {
+  max-width: 36rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.am-root .am-lamplighters__ledger {
+  width: 100%;
+  max-width: 62rem;
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--am-card);
+  border: 1px solid var(--am-border);
+  border-left: 4px double var(--am-gold);
+}
+
+.am-root .am-lamplighters__table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--am-card-foreground);
+}
+
+.am-root .am-lamplighters__caption {
+  padding-bottom: 0.75rem;
+  font-family: var(--am-font-label);
+  font-size: 1.125rem;
+  text-align: left;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-lamplighters__table th,
+.am-root .am-lamplighters__table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--am-border);
+  border-right: 1px solid var(--am-border);
+}
+
+.am-root .am-lamplighters__table th:last-child,
+.am-root .am-lamplighters__table td:last-child {
+  border-right: 0;
+}
+
+.am-root .am-lamplighters__table thead th {
+  font-family: var(--am-font-label);
+  font-weight: 400;
+  color: var(--am-gold-bright);
+  border-bottom: 2px solid var(--am-gold);
+}
+
+.am-root .am-lamplighters__table tbody th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.am-root .am-lamplighters__rings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 40rem;
+  margin-top: 2.5rem;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-lamplighters__ring {
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .am-root .am-lamplighters__ring {
+    transition: opacity 0.4s ease;
+  }
 }

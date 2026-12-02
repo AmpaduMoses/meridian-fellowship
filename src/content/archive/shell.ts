@@ -31,10 +31,13 @@ export const NAV_ITEMS: readonly NavItem[] = FILES.slice(0, 7).map((f) => ({
   title: f.title,
 }))
 
-/** Footer "All rooms" navigation: The Window, then all nine files. */
+/** The Mirror Room is reachable only through the Way Out, so it is not listed. */
+const MIRROR_ROOM_HREF = '/antimeridian/mirror-room'
+
+/** Footer "All rooms" navigation: The Window, then the files except the Mirror Room. */
 export const ALL_ROOMS: readonly NavItem[] = [
   { to: ARCHIVE_HOME, title: 'The Window' },
-  ...FILES.map((f) => ({ to: f.to, title: f.title })),
+  ...FILES.filter((f) => f.to !== MIRROR_ROOM_HREF).map((f) => ({ to: f.to, title: f.title })),
 ]
 
 export const FOOTER = {
@@ -65,4 +68,12 @@ export const NOT_FOUND = {
   title: 'Page not found',
   intro: 'This record is not in the archive. It may have been removed.',
   homeLabel: 'Return to The Window',
+} as const
+
+/** One-time content note shown on the first archive page visited (Requirement 11). */
+export const CONTENT_NOTE = {
+  storageKey: 'meridian.archive.contentNote',
+  title: 'Content note',
+  text: 'Contains horror imagery: blood and occult symbols.',
+  continueLabel: 'Continue',
 } as const

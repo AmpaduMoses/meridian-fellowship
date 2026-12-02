@@ -7,10 +7,7 @@ import {
   useState,
 } from 'react';
 import type { ReactNode } from 'react';
-import {
-  DEFAULT_FULL_NAME,
-  normalizeName,
-} from '../../../features/archive/rules/member';
+import { normalizeName } from '../../../features/archive/rules/member';
 
 export interface MemberContextValue {
   fullName: string;
@@ -28,7 +25,7 @@ const MemberContext = createContext<MemberContextValue | null>(null);
 /** In-memory only. Nothing is stored or transmitted. */
 export function MemberProvider({ children, seedName }: MemberProviderProps) {
   const [fullName, setFullName] = useState<string>(
-    () => normalizeName(seedName) ?? DEFAULT_FULL_NAME,
+    () => normalizeName(seedName),
   );
   const [joinedAt, setJoinedAt] = useState<Date | null>(null);
 
@@ -40,7 +37,7 @@ export function MemberProvider({ children, seedName }: MemberProviderProps) {
 
   const issueCard = useCallback((name: string) => {
     const normalized = normalizeName(name);
-    if (normalized === null) return;
+    if (normalized === '') return;
     setFullName(normalized);
     setJoinedAt(new Date());
   }, []);

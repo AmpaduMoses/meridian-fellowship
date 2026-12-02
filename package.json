@@ -12,6 +12,9 @@
     "preview": "vite preview",
     "test": "vitest"
   },
+  "overrides": {
+    "cross-spawn": "^7.1.0"
+  },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3",
     "framer-motion": "^14.14.0",

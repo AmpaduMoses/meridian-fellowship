@@ -8,6 +8,10 @@ export interface RecordField {
   /** Fixed value. Null means the page supplies it from the member store. */
   value: string | null;
   source?: 'name' | 'admitted';
+  /** Typed text struck through and retyped as a correction. */
+  struck?: string;
+  /** Render the shared pending marker instead of a value. */
+  pending?: boolean;
 }
 
 export type ObservationEmphasis = 'plain' | 'red' | 'wavy';
@@ -25,6 +29,9 @@ export interface WritingsContent {
   formOrg: string;
   formOffice: string;
   stamp: string;
+  receivedStamp: string;
+  pendingText: string;
+  thumbprintLabel: string;
   recordTitle: string;
   fields: readonly RecordField[];
   admittedPending: string;
@@ -43,27 +50,37 @@ export interface WritingsContent {
 }
 
 export const writingsContent: WritingsContent = {
-  metaTitle: 'Subject Record 1204',
+  metaTitle: 'Subject Record 114204',
   metaDescription: 'File II. A typed initiation record from the archive of The Antimeridian.',
   eyebrow: 'File II · Writings',
   title: 'Initiation Record',
   formOrg: 'The Antimeridian',
   formOffice: 'Office of Records · Form 6-B',
   stamp: 'Not to leave the archive',
-  recordTitle: 'Subject Record 1204',
+  receivedStamp: 'RECEIVED',
+  pendingText: '[pending]',
+  thumbprintLabel: 'Red wax thumbprint beside the signature',
+  recordTitle: 'Subject Record 114204',
   fields: [
-    { label: 'Subject no.', value: '1204' },
+    { label: 'Subject no.', value: '114204' },
     { label: 'Name', value: null, source: 'name' },
     { label: 'Admitted', value: null, source: 'admitted' },
     { label: 'Sponsor', value: 'Pastor E. Wren' },
-    { label: 'Came for', value: 'One Sunday' },
+    { label: 'Referred by', value: 'A friend (Lamplighter, iron ring)' },
+    { label: 'Came for', value: 'Until further notice', struck: 'One Sunday' },
+    { label: 'Seat', value: 'Row 7, left aisle. Kept.' },
+    { label: 'Next of kin', value: 'To be informed by letter' },
+    { label: 'Blood type', value: null, pending: true },
+    { label: 'Lives alone', value: null, pending: true },
+    { label: 'Emergency contact', value: null, pending: true },
+    { label: 'Would anyone notice', value: null, pending: true },
   ],
   admittedPending: 'recording…',
   statusLabel: 'Status',
   statusStruck: 'Visitor',
   statusBound: 'Bound',
   portraitLabel: 'Empty portrait frame',
-  portraitCaption: 'Subject 1204',
+  portraitCaption: 'Photographed without consent',
   observationsLabel: 'Observations',
   observations: [
     [

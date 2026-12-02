@@ -214,8 +214,106 @@
   color: var(--am-foreground);
 }
 
+.am-root .am-membership__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.am-root .am-membership__guilloche {
+  position: absolute;
+  inset: 0.5rem;
+  width: calc(100% - 1rem);
+  height: calc(100% - 1rem);
+  color: color-mix(in oklab, var(--am-gold) 60%, transparent);
+  pointer-events: none;
+}
+
+.am-root .am-membership__corner {
+  position: absolute;
+  width: 0.55rem;
+  height: auto;
+  color: var(--am-gold);
+  pointer-events: none;
+}
+
+.am-root .am-membership__corner--tl { top: 1.1rem; left: 1.1rem; }
+.am-root .am-membership__corner--tr { top: 1.1rem; right: 1.1rem; }
+.am-root .am-membership__corner--bl { bottom: 1.1rem; left: 1.1rem; }
+.am-root .am-membership__corner--br { bottom: 1.1rem; right: 1.1rem; }
+
+.am-root .am-membership__eye {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11rem;
+  height: 11rem;
+  transform: translate(-50%, -50%);
+  color: var(--am-gold);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.am-root .am-membership__motto {
+  margin: 0 0 0.5rem;
+  font-family: var(--am-font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--am-gold);
+}
+
+.am-root .am-membership__name {
+  min-height: 1em;
+}
+
+.am-root .am-membership__caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 2px;
+  vertical-align: baseline;
+  background: var(--am-gold-bright);
+}
+
+.am-root .am-membership__seal {
+  position: absolute;
+  right: 2rem;
+  bottom: 4.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform: rotate(-8deg);
+  animation: am-membership-stamp 260ms cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+
+.am-root .am-membership__seal-text {
+  font-family: var(--am-font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--am-bone, var(--am-foreground));
+}
+
+@keyframes am-membership-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(1.6) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-8deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .am-root .am-membership__card-wrap {
     transform: none;
+  }
+
+  .am-root .am-membership__seal {
+    animation: none;
   }
 }

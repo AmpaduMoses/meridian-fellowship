@@ -12,15 +12,21 @@
 
 import React from 'react';
 import { Hero } from '../components/Hero/Hero';
+import { MemberCounter } from '../components/MemberCounter/MemberCounter';
 import { About } from '../components/About/About';
 import { Gatherings } from '../components/Gatherings/Gatherings';
+import { Shepherds } from '../components/Shepherds/Shepherds';
+import { WindowSection } from '../components/WindowSection/WindowSection';
 import { Testimonials } from '../components/Testimonials/Testimonials';
 
 export function HomePage(): React.ReactElement {
   return (
     <>
       <Hero />
+      <MemberCounter />
       <About />
+      <Shepherds />
+      <WindowSection />
       <Gatherings />
       <Testimonials />
     </>

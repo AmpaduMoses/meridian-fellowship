@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import '../../styles/antimeridian.css'
 import { ArchiveLayout } from './ArchiveLayout'
+import { RequireProgress } from './RequireProgress'
 
 const ArchiveHomePage = lazy(() => import('../../pages/archive/ArchiveHomePage'))
 const ArchivesPage = lazy(() => import('../../pages/archive/ArchivesPage'))
@@ -14,7 +15,9 @@ const ExposedPage = lazy(() => import('../../pages/archive/ExposedPage'))
 const MirrorRoomPage = lazy(() => import('../../pages/archive/MirrorRoomPage'))
 const MembershipPage = lazy(() => import('../../pages/archive/MembershipPage'))
 const WayOutPage = lazy(() => import('../../pages/archive/WayOutPage'))
-const ExaminationPage = lazy(() => import('../../pages/archive/ExaminationPage'))
+const TrialLuciaPage = lazy(() => import('../../pages/archive/TrialLuciaPage'))
+const TrialMarthaPage = lazy(() => import('../../pages/archive/TrialMarthaPage'))
+const TrialInvestigatorPage = lazy(() => import('../../pages/archive/TrialInvestigatorPage'))
 const DaylightPage = lazy(() => import('../../pages/archive/DaylightPage'))
 const KeptPage = lazy(() => import('../../pages/archive/KeptPage'))
 const ArchiveNotFoundPage = lazy(() => import('../../pages/archive/ArchiveNotFoundPage'))
@@ -32,12 +35,35 @@ export default function ArchiveRoutes() {
           <Route path="shepherds" element={<ShepherdsPage />} />
           <Route path="lightbearers" element={<LightbearersPage />} />
           <Route path="exposed" element={<ExposedPage />} />
-          <Route path="mirror-room" element={<MirrorRoomPage />} />
+          <Route
+            path="mirror-room"
+            element={
+              <RequireProgress flag="trialWon">
+                <MirrorRoomPage />
+              </RequireProgress>
+            }
+          />
           <Route path="membership" element={<MembershipPage />} />
           <Route path="way-out" element={<WayOutPage />} />
-          <Route path="examination" element={<ExaminationPage />} />
-          <Route path="daylight" element={<DaylightPage />} />
-          <Route path="kept" element={<KeptPage />} />
+          <Route path="way-out/lucia" element={<TrialLuciaPage />} />
+          <Route path="way-out/martha" element={<TrialMarthaPage />} />
+          <Route path="way-out/investigator" element={<TrialInvestigatorPage />} />
+          <Route
+            path="daylight"
+            element={
+              <RequireProgress flag="mirrorPassed">
+                <DaylightPage />
+              </RequireProgress>
+            }
+          />
+          <Route
+            path="kept"
+            element={
+              <RequireProgress flag="riteDone">
+                <KeptPage />
+              </RequireProgress>
+            }
+          />
           <Route path="*" element={<ArchiveNotFoundPage />} />
         </Route>
       </Routes>

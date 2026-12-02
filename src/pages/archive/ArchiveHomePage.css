@@ -326,3 +326,40 @@
     opacity: 1;
   }
 }
+
+.am-root .am-home__twins {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.am-root .am-home__twin {
+  margin: 0;
+}
+
+.am-root .am-home__twin-btn {
+  display: block;
+  width: 100%;
+  padding: 0.35rem;
+  border: 1px solid var(--am-gold);
+  background: var(--am-abyss);
+  cursor: zoom-in;
+}
+
+.am-root .am-home__twin-btn:focus-visible {
+  outline: 3px solid var(--am-gold-bright);
+  outline-offset: 3px;
+}
+
+.am-root .am-home__twin-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.am-root .am-home__twin-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+}

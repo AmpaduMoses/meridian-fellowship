@@ -23,10 +23,13 @@ export interface MembershipContent {
   cardLabel: string;
   cardNumber: string;
   cardReceivedBy: string;
+  cardMotto: string;
+  sealLabel: string;
+  issuedAnnouncement: string;
 }
 
 export const membershipContent: MembershipContent = {
-  metaTitle: 'Member No. 1204',
+  metaTitle: 'Member No. 114204',
   metaDescription:
     "File IX. A membership card bearing the visitor's full name and the time recorded by their own device. Leaves: never.",
   eyebrow: 'File IX · Membership',
@@ -42,6 +45,9 @@ export const membershipContent: MembershipContent = {
   ],
   cardOrg: 'The Antimeridian',
   cardLabel: 'Member',
-  cardNumber: 'Member No. 1204',
+  cardNumber: 'Member No. 114204',
   cardReceivedBy: 'Received by: L.B.',
+  cardMotto: 'Tenebrae in Luce',
+  sealLabel: 'Bound',
+  issuedAnnouncement: 'Card issued',
 };

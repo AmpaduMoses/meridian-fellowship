@@ -1,14 +1,24 @@
 import { Link } from 'react-router-dom'
+import {
+  AtmosphereLayer,
+  BloodDripsTop,
+  BloodEdge,
+  BloodSplatter,
+  CornerSigil,
+  Pentagram,
+  SigilBreak,
+} from '../../components/archive/Atmosphere'
 import { InvertedCross, Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import {
   instruments,
-  registerNames,
+  registerRows,
   ritualsPage as copy,
   vigilSteps,
 } from '../../content/archive/rituals'
 import { VERSES } from '../../content/archive/verses'
+import { setProgress } from '../../features/archive/progress'
 import { RITE_OF_DEPARTURE } from '../../features/archive/rules/mirrorRite'
 import { archivePath } from '../../features/archive/routes'
 import { usePageMeta } from '../../features/archive/usePageMeta'
@@ -18,7 +28,12 @@ export default function RitualsPage() {
   usePageMeta(copy.metaTitle, copy.metaDescription)
   return (
     <PageShell>
-      <section className="am-rituals">
+      <section className="am-rituals am-atmo-host">
+        <AtmosphereLayer>
+          <BloodDripsTop seed={7} count={7} opacity={0.4} />
+          <Pentagram className="am-atmo-bg-pentagram am-atmo-bg-pentagram--left" opacity={0.1} />
+          <CornerSigil corner="br" opacity={0.18} />
+        </AtmosphereLayer>
         <PageHeading eyebrow={copy.eyebrow} title={copy.title}>
           {copy.intro}
         </PageHeading>
@@ -79,12 +94,22 @@ export default function RitualsPage() {
               </li>
             ))}
           </ol>
-          <Link to={archivePath('kept')} className="am-btn-rite am-rituals__perform">
+          <Link
+            to={archivePath('kept')}
+            className="am-btn-rite am-rituals__perform"
+            onClick={() => setProgress('riteDone')}
+          >
             {copy.rite.performLabel}
           </Link>
         </article>
 
-        <article className="am-paper am-rituals__register">
+        <SigilBreak opacity={0.3} />
+
+        <article className="am-paper am-rituals__register am-atmo-host">
+          <AtmosphereLayer>
+            <BloodEdge seed={9} count={6} opacity={0.4} />
+            <BloodSplatter seed={21} count={3} opacity={0.3} className="am-atmo-splatter-corner" />
+          </AtmosphereLayer>
           <p className="am-rituals__register-label">{copy.register.eyebrow}</p>
           <h2 className="am-rituals__register-title am-engraved-sm">{copy.register.title}</h2>
           <table className="am-rituals__table">
@@ -96,11 +121,11 @@ export default function RitualsPage() {
               </tr>
             </thead>
             <tbody>
-              {registerNames.map((name) => (
-                <tr key={name}>
-                  <td>{name}</td>
-                  <td className="am-rituals__entered">{copy.register.entered}</td>
-                  <td className="am-rituals__remark">{copy.register.remark}</td>
+              {registerRows.map((row) => (
+                <tr key={row.name}>
+                  <td>{row.name}</td>
+                  <td className="am-rituals__entered">{row.entered}</td>
+                  <td className="am-rituals__remark">{row.remark}</td>
                 </tr>
               ))}
             </tbody>

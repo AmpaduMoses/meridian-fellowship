@@ -6,8 +6,6 @@
  * LIGHTBEARERS is intentionally absent: it is derived from aboutContent.
  */
 
-/** Sample visitor name, shown wherever the archive addresses the reader. */
-export const VISITOR = 'Sarah Collins';
 
 /** Where "To morning" goes: the church's public homepage. */
 export const CHURCH_HOME = '/';

@@ -16,6 +16,16 @@
   pointer-events: none;
 }
 
+@media (max-width: 30rem) {
+  .am-shard-counter {
+    right: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
 /* Shard trigger: no resting glow or pulse; a faint glint on hover only (150ms). */
 .am-root .am-shard-trigger {
   transition: filter 150ms ease, background-color 150ms ease;

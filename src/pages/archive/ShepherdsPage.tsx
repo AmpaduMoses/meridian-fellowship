@@ -3,12 +3,14 @@ import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
 import { SHEPHERDS } from '../../content/archive/lore'
+import { shepherdPortraits } from '../../content/shepherdsHome'
 import { shepherdFrameLabel, shepherdsContent as copy } from '../../content/archive/shepherds'
 import { VERSES } from '../../content/archive/verses'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ShepherdsPage.css'
 
 const ELIAS = 'Pastor Elias Wren'
+const portraits = shepherdPortraits
 
 export default function ShepherdsPage() {
   usePageMeta(copy.meta.title, copy.meta.description)
@@ -20,12 +22,16 @@ export default function ShepherdsPage() {
         </PageHeading>
 
         <ul className="am-shepherds__list">
-          {SHEPHERDS.map((shepherd) => (
+          {SHEPHERDS.map((shepherd, index) => (
             <li key={shepherd.name} className="am-shepherds__item">
               <EmptyFrame
                 className="am-shepherds__frame"
                 ratio="3 / 4"
                 label={shepherdFrameLabel(shepherd.name)}
+                image={portraits[index]?.image}
+                imageAlt={portraits[index]?.alt}
+                imageWidth={portraits[index]?.width}
+                imageHeight={portraits[index]?.height}
               >
                 {shepherd.name === ELIAS && (
                   <ShardTrigger

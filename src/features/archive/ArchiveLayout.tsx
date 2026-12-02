@@ -1,15 +1,33 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { SoundProvider } from './audio/SoundContext'
 import { MemberProvider } from '../../components/archive/Member/MemberContext'
 import { ShardsProvider } from '../../components/archive/Shards/ShardsContext'
 import { readPlayerName } from './playerName'
+import { ContentNote } from '../../components/archive/ContentNote/ContentNote'
+import {
+  hasSeenContentNote,
+  rememberContentNote,
+} from '../../components/archive/ContentNote/contentNoteStorage'
 
 const BODY_CLASS = 'am-body'
 
 export function ArchiveLayout() {
   const { pathname, hash } = useLocation()
   const [seedName] = useState<string | undefined>(() => readPlayerName())
+  const [noteOpen, setNoteOpen] = useState<boolean>(() => !hasSeenContentNote())
+  const pageRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page || !noteOpen) return
+    page.setAttribute('inert', '')
+    page.setAttribute('aria-hidden', 'true')
+    return () => {
+      page.removeAttribute('inert')
+      page.removeAttribute('aria-hidden')
+    }
+  }, [noteOpen])
 
   useEffect(() => {
     document.body.classList.add(BODY_CLASS)
@@ -37,7 +55,17 @@ export function ArchiveLayout() {
     <SoundProvider>
       <MemberProvider seedName={seedName}>
         <ShardsProvider>
-          <Outlet />
+          <div ref={pageRef} style={{ display: 'contents' }}>
+            <Outlet />
+          </div>
+          {noteOpen ? (
+            <ContentNote
+              onContinue={() => {
+                rememberContentNote()
+                setNoteOpen(false)
+              }}
+            />
+          ) : null}
         </ShardsProvider>
       </MemberProvider>
     </SoundProvider>

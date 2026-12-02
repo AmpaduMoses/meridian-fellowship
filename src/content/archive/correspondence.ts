@@ -21,6 +21,7 @@ export const LUCIA_NOTES: readonly LuciaNote[] = [
   },
   {
     body: 'Tonight. Everyone else will be at the Vigil. It must be the reversed sign, chest first, or the door will not open. I will be waiting on the other side.',
+    // Deliberate clue: this verse intentionally has NO scripture reference.
     verse: "'Whosoever shall lose his life shall find it.'",
   },
 ];

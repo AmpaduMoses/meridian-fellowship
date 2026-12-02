@@ -22,6 +22,8 @@ export function Footer(): React.ReactElement {
             ))}
           </address>
 
+          <p className="footer__established label-meta">{footerContent.established}</p>
+
           <p className="footer__service-times">{footerContent.serviceTimeSummary}</p>
         </div>
 

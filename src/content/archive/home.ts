@@ -24,6 +24,27 @@ export const HOME = {
   lines: ['The door you came through is gone.', 'You were expected, {fullName}.'],
   /** The closing line, fading in later. */
   seatLine: { text: 'We have kept your seat since 1906.', delay: 3 } satisfies FadingLine,
+  /** Framed dark twins shown below the doorways. */
+  twins: {
+    viewLabel: 'View full image:',
+    closeLabel: 'Close image',
+    items: [
+      {
+        image: '/images/window-dark.webp',
+        width: 2400,
+        height: 654,
+        alt: 'The six-panel window as it stands in the archive: the glass dark, the figures turned away.',
+        caption: 'The window, as it is kept here.',
+      },
+      {
+        image: '/images/congregation-dark.webp',
+        width: 1600,
+        height: 900,
+        alt: 'The congregation seated in rows, every face turned toward the viewer.',
+        caption: 'The congregation. They have kept your seat.',
+      },
+    ],
+  },
   /** Label of the button shown while at least one shard is recovered. */
   resetLabel: 'Shatter it again',
   door: {
@@ -37,7 +58,12 @@ export const HOME = {
   },
 } as const
 
-/** Replaces `{fullName}` in a home line with the visitor's name. */
+/**
+ * Replaces `{fullName}` in a home line with the visitor's name. With no name,
+ * the placeholder and its leading ", " are dropped ("You were expected.").
+ */
 export function fillName(line: string, fullName: string): string {
-  return line.replace('{fullName}', fullName)
+  const name = fullName.trim()
+  if (name === '') return line.replace(', {fullName}', '').replace('{fullName}', '')
+  return line.replace('{fullName}', name)
 }

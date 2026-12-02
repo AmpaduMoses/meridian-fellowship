@@ -17,6 +17,13 @@ describe('Footer', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the new address and Est. 1906, without the old address (Req 3)', () => {
+    render(<Footer />);
+    expect(screen.getByText('Church Street, Ashford Cross, Massachusetts')).toBeInTheDocument();
+    expect(screen.getByText('Est. 1906')).toBeInTheDocument();
+    expect(screen.queryByText(/14 Meridian Lane|AC1 4PM/)).toBeNull();
+  });
+
   it('renders the site name "The Meridian Fellowship" (Req 8.5)', () => {
     render(<Footer />);
     // The site name appears at least once (brand link + copyright line).

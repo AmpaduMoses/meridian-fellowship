@@ -95,7 +95,11 @@
     box-shadow 0.5s;
 }
 
-.am-root .am-mirror__light:hover .am-mirror__dot:not(.is-lit) {
+.am-root .am-mirror__light:disabled {
+  cursor: default;
+}
+
+.am-root .am-mirror__light:not(:disabled):hover .am-mirror__dot:not(.is-lit) {
   width: 1rem;
   height: 1rem;
 }

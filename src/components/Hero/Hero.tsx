@@ -1,5 +1,5 @@
-﻿/**
- * Hero â€” The Meridian Fellowship
+/**
+ * Hero — The Meridian Fellowship
  *
  * Full-width landing section with headline, welcome text, scripture quote,
  * a background placeholder panel, and a CTA linking to /join.
@@ -42,7 +42,7 @@ export function Hero(): React.ReactElement {
             &ldquo;{heroContent.scriptureText}&rdquo;
           </blockquote>
           <figcaption className="hero__scripture-ref label-caps">
-            <cite>â€” {heroContent.scriptureReference}</cite>
+            <cite>— {heroContent.scriptureReference}</cite>
           </figcaption>
         </figure>
 

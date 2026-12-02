@@ -16,6 +16,10 @@ export interface MirrorCameraProps {
   readonly onSequence: (touches: readonly Touch[]) => void
   /** True once four touches exist (from clicks or camera). The camera is stopped. */
   readonly complete: boolean
+  /** Touches counted so far (raw, in the order made), so the lights can show them one by one. */
+  readonly onProgress?: (touches: readonly Touch[]) => void
+  /** Called when the camera is denied, missing, unsupported or fails to load. */
+  readonly onUnavailable?: () => void
 }
 
 /** Time without a hand before the "raise your hand" hint appears. */
@@ -39,7 +43,12 @@ function failureMessage(status: CameraStatus): string {
  * Optional webcam sign of the cross. Nothing is requested until "Begin" is
  * pressed. Frames stay on this device: no recording, storage or network.
  */
-export function MirrorCamera({ onSequence, complete }: MirrorCameraProps) {
+export function MirrorCamera({
+  onSequence,
+  complete,
+  onProgress,
+  onUnavailable,
+}: MirrorCameraProps) {
   const { status, videoRef, begin, stop, onSample } = useHandTracker()
   const [noHand, setNoHand] = useState(false)
   const signRef = useRef<SignState>(INITIAL_SIGN)
@@ -47,11 +56,26 @@ export function MirrorCamera({ onSequence, complete }: MirrorCameraProps) {
   const noHandRef = useRef(false)
   const onSequenceRef = useRef(onSequence)
   const completeRef = useRef(complete)
+  const onProgressRef = useRef(onProgress)
+  const onUnavailableRef = useRef(onUnavailable)
 
   useEffect(() => {
     onSequenceRef.current = onSequence
     completeRef.current = complete
-  }, [onSequence, complete])
+    onProgressRef.current = onProgress
+    onUnavailableRef.current = onUnavailable
+  }, [onSequence, complete, onProgress, onUnavailable])
+
+  useEffect(() => {
+    if (
+      status === 'denied' ||
+      status === 'not-found' ||
+      status === 'unsupported' ||
+      status === 'load-failed'
+    ) {
+      onUnavailableRef.current?.()
+    }
+  }, [status])
 
   useEffect(() => {
     onSample((sample, nowMs) => {
@@ -63,11 +87,14 @@ export function MirrorCamera({ onSequence, complete }: MirrorCameraProps) {
         noHandRef.current = hint
         setNoHand(hint)
       }
+      const prevCount = signRef.current.touches.length
       const next = stepSign(signRef.current, sample, nowMs)
       signRef.current = next
       if (next.touches.length >= 4) {
         completeRef.current = true
         onSequenceRef.current(cameraTouches(next.touches))
+      } else if (next.touches.length !== prevCount) {
+        onProgressRef.current?.(next.touches)
       }
     })
   }, [onSample])
@@ -86,6 +113,7 @@ export function MirrorCamera({ onSequence, complete }: MirrorCameraProps) {
     lastHandRef.current = 0
     noHandRef.current = false
     setNoHand(false)
+    onProgressRef.current?.([])
     void begin()
   }
 

@@ -1,0 +1,462 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Fill every dossier in `src/content/archive/lightbearers.ts` from `docs/lore-files.md` (five headings plus Investigator's note), keeping the \"volk\" (the-wolf) and \"Not yet.\" (the-denial) trigger segments where they occur in the lore text; Elias stays almost empty": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237826485
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237838737
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237999647
+      }
+    ],
+    "1.2 Add the Lamplighters data (rank table, dossier text) to content and a \"Beneath the seven: The Lamplighters\" section to `LightbearersPage.tsx`: ledger-styled rank table, about 40 decorative iron-ring SVGs (aria-hidden), and a Lore button opening `DossierModal`": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237826711
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238007448
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238154370
+      }
+    ],
+    "1.3 Use `dark-elias`, `dark-akintola`, `dark-benedetti`, `dark-whitlock`, `dark-volkov`, `dark-park-jihoon`, `dark-park-jihyun` (.webp) as portraits with alt text, lazy-loaded, click opens the existing lightbox; remove the visible \": [Name]\" next to Lore buttons; make `EmptyFrame` drop `role=\"img\"` when it contains a button": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237826847
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238159489
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238324500
+      }
+    ],
+    "2.1 Writings: sigil in header, extra typed fields, red wax thumbprint, upside-down RECEIVED stamp, punched holes, coffee ring, struck-and-retyped correction, \"Photographed without consent\" caption, \"[pending]\" fields": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237827023
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237839857
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237999845
+      }
+    ],
+    "2.2 Replace every \"1204\" with 114204 in Writings, Membership, Kept, page titles and content files": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237827171
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238008257
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238153324
+      }
+    ],
+    "2.3 Redesign the Membership card face (Eye of Providence, inverted-cross corners, guilloche border, \"TENEBRAE IN LUCE\"), name typing then BOUND wax seal drop with thud (sound only when on; reduced motion: no drop), skip the form when a name is already stored": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237827594
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238160589
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238326646
+      }
+    ],
+    "3.1 Replace the 1931 register rows and note with the ten rows in requirement 6 (per-row Entered and Remark), keep \"Signed: Rev. A. Hale\"": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237827774
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237840719
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238000456
+      }
+    ],
+    "3.2 Change Lucia's third note verse to \"'Whosoever shall lose his life shall find it.' (Matthew 10:39)\" without correcting the misquote": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828001
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238009003
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238151773
+      }
+    ],
+    "4.1 Mirror Room camera first: lights non-clickable and `aria-disabled` by default, lit by camera touches, \"Begin\" as the main button, lights clickable only on camera denied/unavailable/failed or via a small \"I don't have a camera\" link": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828138
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237841670
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238001551
+      }
+    ],
+    "4.2 Move the Leave control to bottom centre between the sound toggle and shard counter": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828271
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238009802
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238152090
+      }
+    ],
+    "4.3 Add a progress store (sessionStorage/React state only) and route guards: Mirror Room needs Examination passed, Daylight needs Mirror Room passed, Kept needs the Rite of Departure performed; redirect to /antimeridian/way-out (or /antimeridian if the window is not whole); remove Mirror Room from footer and nav": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828413
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238161881
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238323296
+      }
+    ],
+    "5.1 Homepage hero background `congregation-light.webp` and window section `window-meridian.webp`; hero background covers the whole hero at all widths with no headline overflow on narrow screens": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828619
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237842475
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238002331
+      }
+    ],
+    "5.2 Shepherds in order (homepage and dark Shepherds page), Life at Meridian strip of four with an empty gold frame for the missing `life-earl-visit.webp`, six testimonial photos with circular crop and full-size lightbox": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828771
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238010897
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238152535
+      }
+    ],
+    "5.3 Archive home `window-dark.webp` and `congregation-dark.webp`; Exposed clippings with the five gazette images in date order; lazy-load, alt text, lightbox on click": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828873
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238162784
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238325601
+      }
+    ],
+    "5.4 Check whether the Reveal exists; if not, write `docs/reveal-notes.md` describing the cross-flip background (`dark-church-judas-kiss-statue.webp`, dimmed, slightly blurred, warm to black/red); if it exists, implement it": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237828976
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238330798
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238368337
+      }
+    ],
+    "6.1 Run `npm audit`; report the critical package and whether it is dev-only in `docs/audit-report.md`; do not run `audit fix --force`": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829106
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237843139
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238003127
+      }
+    ],
+    "6.2 Fix `npm run lint` (install `eslint-plugin-prettier` or remove it from the config, matching the existing setup, and stop it linting `lovable-reference/`)": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829231
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238011462
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238151568
+      }
+    ],
+    "6.3 Restore the International Cultic Studies Association line in the Daylight content": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829328
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238163243
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238323029
+      }
+    ],
+    "7. Checkpoint: wave 1 builds and tests pass": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829434
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238371831
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238439093
+      }
+    ],
+    "8.1 Remove \"Sarah Collins\" everywhere; no stored name gives \"You were expected.\" and Name \"[unrecorded]\"; never invent a name": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829557
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238443011
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238525708
+      }
+    ],
+    "8.2 Fonts: fix the Archives folder cards to match the reference, then audit every archive page against `lovable-reference/` for Inter fallbacks on display, label, typewriter and script text and fix them": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237829753
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238529870
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238682515
+      }
+    ],
+    "8.3 Narrow screens: archive page titles wrap or scale; archive nav scrolls horizontally when needed (check at 360px)": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237830147
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238686750
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238769273
+      }
+    ],
+    "8.4 Fix mojibake across `src/` (save as UTF-8) and add a test failing if any src file contains \"Â\" or \"â€\"": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237830271
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238779758
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796239164887
+      }
+    ],
+    "9. Final checkpoint: tests, build and report": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796237830394
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796239165425
+      },
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796239536630
+      }
+    ],
+    "3. Rituals register and Lucia's note": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238151937
+      }
+    ],
+    "6. Tooling and Daylight": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238323166
+      }
+    ],
+    "4. Mirror Room, Leave control and gating": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238323395
+      }
+    ],
+    "1. Lightbearers page: dossiers, Lamplighters, dark portraits, small fixes": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238324576
+      }
+    ],
+    "2. Writings, Membership and Kept": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238326716
+      }
+    ],
+    "5. Light side and dark images": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796238368466
+      }
+    ],
+    "8. Cross-cutting sweeps": [
+      {
+        "executionId": "183008d6-c251-48db-8324-ea5b2bea1d2b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796239164960
+      }
+    ]
+  }
+}

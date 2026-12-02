@@ -13,4 +13,6 @@ export const lightbearersPageContent = {
   dossierHeader: 'File VI \u00B7 Dossier \u00B7 Not to leave the archive',
   investigatorNoteHeading: "Investigator's note",
   closeLabel: 'Close dossier',
+  viewPhotoLabel: 'View full photo of',
+  closePhotoLabel: 'Close photo',
 } as const;

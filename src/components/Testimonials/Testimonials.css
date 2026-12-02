@@ -45,7 +45,10 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  padding: 2rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
   display: flex;
   flex-direction: column;
 }
@@ -60,8 +63,8 @@
 
 /* Quote text */
 .testimonials__quote-text.quote-italic {
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  line-height: 1.65;
+  font-size: 1.05rem;
+  line-height: 1.55;
   flex: 1;
 }
 
@@ -76,9 +79,133 @@
   font-style: normal;
 }
 
-/* ---- Desktop: three-column grid (≥ 768 px) ---- */
-@media (min-width: 768px) {
+.testimonials__detail {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-body, Inter, sans-serif);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #6B6358; /* 5.4:1 on ivory */
+}
+
+/* ---- Tablet: two columns ---- */
+@media (min-width: 640px) {
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Desktop: three columns ---- */
+@media (min-width: 1024px) {
   .testimonials__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---- Circular photo ---- */
+.testimonials__photo-btn {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: zoom-in;
+}
+.testimonials__photo-btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.testimonials__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50%;
+  border: 2px solid #B8963E;
+}
+
+/* ============================================================
+   Decoration (task 2.5) — static, aria-hidden, very low contrast.
+   Gold #B8954A is used for decoration only.
+   ============================================================ */
+.testimonials {
+  position: relative;
+  overflow: hidden;
+}
+.testimonials__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rose-window watermark behind the section */
+.testimonials__rose {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 760px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tracery dividers above and below */
+.testimonials__tracery {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+.testimonials__tracery--top {
+  top: 0;
+}
+.testimonials__tracery--bottom {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+/* Pointed-arch hairline on each card */
+.testimonials__card {
+  position: relative;
+}
+.testimonials__arch {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(100% - 8px);
+  height: 28px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Quatrefoil ornament centred in the gap below a card (not after the last row) */
+.testimonials__card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1.5rem;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 calc(0.75rem - 7px) -7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23B8954A' stroke-width='0.8'%3E%3Ccircle cx='7' cy='3.5' r='3'/%3E%3Ccircle cx='7' cy='10.5' r='3'/%3E%3Ccircle cx='3.5' cy='7' r='3'/%3E%3Ccircle cx='10.5' cy='7' r='3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .testimonials__card:nth-child(n + 5)::after {
+    content: none;
+  }
+}
+@media (min-width: 1024px) {
+  .testimonials__card:nth-child(n + 4)::after {
+    content: none;
   }
 }

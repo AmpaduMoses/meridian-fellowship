@@ -1,0 +1,29 @@
+.member-counter {
+  background: var(--color-ivory, #f8f5ee);
+  border-top: 1px solid #b8954a;
+  border-bottom: 1px solid #b8954a;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.member-counter__line {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.member-counter__number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #1f2a44; /* navy on ivory, well above 4.5:1 */
+}
+
+.member-counter__suffix {
+  /* .label-caps supplies Cinzel and antique gold (#85651F, 4.97:1) */
+  font-size: 0.8rem;
+}

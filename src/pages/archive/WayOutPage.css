@@ -1,4 +1,4 @@
-/* The Way Out hub. Uses --am-* tokens from styles/antimeridian.css. */
+/* The Way Out hub: three doors. Uses --am-* tokens from styles/antimeridian.css. */
 
 .am-root .am-wayout {
   max-width: 80rem;
@@ -14,22 +14,16 @@
 
 .am-root .am-wayout__grid {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   gap: 2.5rem;
   margin: 4rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .am-root .am-wayout__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 64rem) {
-  .am-root .am-wayout__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -38,100 +32,124 @@
 }
 
 .am-root .am-wayout__door {
-  display: block;
-  width: 100%;
-  max-width: 16rem;
-  margin: 0 auto;
-  text-align: center;
-  color: inherit;
-  text-decoration: none;
-}
-
-.am-root .am-wayout__arch {
-  padding: 0.5rem;
-  box-shadow: var(--am-shadow-deep);
-  clip-path: polygon(0 100%, 0 25%, 50% 0, 100% 25%, 100% 100%);
-}
-
-.am-root .am-wayout__arch--lit {
-  box-shadow: 0 0 50px color-mix(in oklab, var(--am-candle) 28%, transparent);
-}
-
-.am-root .am-wayout__leaf {
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  aspect-ratio: 2 / 3;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  min-height: 16rem;
   padding: 1.5rem;
-  border: 1px solid var(--am-gold);
-  transition: transform 500ms ease;
+  text-decoration: none;
+  box-shadow: var(--am-shadow-deep);
+  transition: transform 400ms ease;
 }
 
-.am-root .am-wayout__leaf--lit {
-  align-items: center;
-  background-image: radial-gradient(
-    ellipse at 50% 40%,
-    color-mix(in oklab, var(--am-candle) 48%, var(--am-paper)),
-    color-mix(in oklab, var(--am-gold) 38%, var(--am-paper-stain))
-  );
-}
-
-.am-root .am-wayout__knob {
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-bottom: 4rem;
-  border-radius: 50%;
-}
-
-.am-root .am-wayout__script {
-  margin: 0;
-  text-align: center;
-  transform: rotate(-6deg);
-}
-
-.am-root .am-wayout__number {
-  margin: 1.25rem 0 0;
-  font-family: var(--am-font-label);
-  font-size: 1rem;
-  color: var(--am-gold-bright);
-}
-
-.am-root .am-wayout__title {
-  margin: 0.5rem 0 0;
-  font-family: var(--am-font-display);
-  font-size: 2.25rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--am-foreground);
-}
-
-.am-root a.am-wayout__door:hover .am-wayout__leaf,
-.am-root a.am-wayout__door:focus-visible .am-wayout__leaf {
+.am-root .am-wayout__door:hover,
+.am-root .am-wayout__door:focus-visible {
   transform: translateY(-0.25rem);
 }
 
-.am-root .am-wayout__door--sealed {
-  cursor: not-allowed;
+.am-root .am-wayout__door:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 4px;
 }
 
-.am-root .am-wayout__door--sealed .am-wayout__arch {
-  filter: brightness(0.55) saturate(0.7);
+.am-root .am-wayout__number {
+  font-family: var(--am-font-label);
+  font-size: 0.9rem;
+  opacity: 0.75;
 }
 
-.am-root .am-wayout__sealed {
-  margin: 0.75rem 0 0;
+/* Door 1: unsigned copperplate note, cream paper, foxglove in the corner. */
+.am-root .am-wayout__door--lucia {
+  color: var(--am-ink);
+  background-color: color-mix(in oklab, var(--am-paper) 45%, oklch(0.96 0.03 92));
+  box-shadow:
+    inset 0 0 50px color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
+    var(--am-shadow-deep);
+  transform: rotate(-1.5deg);
+}
+
+.am-root .am-wayout__door--lucia:hover,
+.am-root .am-wayout__door--lucia:focus-visible {
+  transform: rotate(-1.5deg) translateY(-0.25rem);
+}
+
+.am-root .am-wayout__label--lucia {
+  font-family: var(--am-font-copper);
+  font-size: 1.9rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--am-ink) 12%, transparent);
+  -webkit-text-stroke: 0.7px var(--am-ink);
+  paint-order: stroke fill;
+}
+
+.am-root .am-wayout__foxglove {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  width: 3.5rem;
+  height: auto;
+}
+
+/* Door 2: hollowed-out hymn book, blue biro. */
+.am-root .am-wayout__door--martha {
+  color: #1f3a8a;
+  background-color: #3b2a22;
+  border: 1px solid var(--am-gold);
+}
+
+.am-root .am-wayout__hymn {
+  width: 7rem;
+  height: auto;
+}
+
+.am-root .am-wayout__label--martha {
+  padding: 0.5rem 0.75rem;
+  font-family: var(--am-font-biro);
+  font-size: 2rem;
+  line-height: 1.1;
+  background: #f6f3e8;
+  transform: rotate(1deg);
+}
+
+/* Door 3: manila folder with a typed tab. */
+.am-root .am-wayout__door--investigator {
+  margin-top: 1.25rem;
+  color: #2b2b2b;
+  background-color: #d9bf86;
+  border-radius: 0 0.25rem 0.25rem 0.25rem;
+}
+
+.am-root .am-wayout__door--investigator::before {
+  content: '';
+  position: absolute;
+  top: -1.25rem;
+  left: 0;
+  width: 45%;
+  height: 1.25rem;
+  background: #d9bf86;
+  border-radius: 0.25rem 0.75rem 0 0;
+}
+
+.am-root .am-wayout__label--investigator {
   font-family: var(--am-font-type);
-  font-size: 0.875rem;
-  color: var(--am-muted-foreground);
+  font-size: 1.3rem;
+  line-height: 1.3;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .am-root .am-wayout__leaf {
+  .am-root .am-wayout__door {
     transition: none;
   }
 
-  .am-root a.am-wayout__door:hover .am-wayout__leaf,
-  .am-root a.am-wayout__door:focus-visible .am-wayout__leaf {
+  .am-root .am-wayout__door:hover,
+  .am-root .am-wayout__door:focus-visible {
     transform: none;
+  }
+
+  .am-root .am-wayout__door--lucia:hover,
+  .am-root .am-wayout__door--lucia:focus-visible {
+    transform: rotate(-1.5deg);
   }
 }

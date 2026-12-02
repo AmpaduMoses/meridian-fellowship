@@ -205,3 +205,34 @@
 .am-root .am-exposed__scripture {
   margin-top: 6rem;
 }
+
+.am-root .am-exposed__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.am-root .am-exposed__scan-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.am-root .am-exposed__scan-btn:focus-visible {
+  outline: 3px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+.am-root .am-exposed__scan {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -1,10 +1,10 @@
 /**
- * About â€” The Meridian Fellowship
+ * About — The Meridian Fellowship
  *
  * Introduces the church and its senior pastor. Content is loaded from
  * src/content/about.ts so no copy lives in this file.
  *
- * Layout: single-column on mobile, two-column grid (copy | card) at â‰¥ 768 px.
+ * Layout: single-column on mobile, two-column grid (copy | card) at ≥ 768 px.
  *
  * Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 9.3, 9.4, 13.1
  */

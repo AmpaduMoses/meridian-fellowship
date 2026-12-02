@@ -45,6 +45,12 @@ export interface Clipping {
   readonly date: string;
   readonly headline: string;
   readonly body?: string;
+  /** Scanned clipping, from public/images. */
+  readonly image: string;
+  readonly width: number;
+  readonly height: number;
+  /** Descriptive alt text. The scan carries the visible text. */
+  readonly alt: string;
 }
 
 export const CLIPPINGS: readonly Clipping[] = [
@@ -53,30 +59,55 @@ export const CLIPPINGS: readonly Clipping[] = [
     date: '14 Mar 1931',
     headline: 'Local church linked to three disappearances',
     body: 'Rev. Augustin Hale declines comment.',
+    image: '/images/gazette-1931.webp',
+    width: 1086,
+    height: 1448,
+    alt: 'Ashford Cross Gazette clipping, 14 March 1931: Local church linked to three disappearances. Rev. Augustin Hale declines comment.',
   },
   {
     id: 'c1958',
     date: '2 Nov 1958',
     headline: 'MISSING: Eleanor Marsh, 22',
     body: 'Last seen walking to the Midnight Vigil.',
+    image: '/images/gazette-1958-eleanor.webp',
+    width: 1086,
+    height: 1448,
+    alt: 'Ashford Cross Gazette clipping, 2 November 1958: MISSING, Eleanor Marsh, 22. Last seen walking to the Midnight Vigil.',
   },
   {
     id: 'c1983',
     date: '9 Oct 1983',
     headline: 'Have you seen Ruth? Ruth Akintola, 19',
+    image: '/images/gazette-1983-ruth.webp',
+    width: 1086,
+    height: 1448,
+    alt: 'Ashford Cross Gazette clipping, 9 October 1983: Have you seen Ruth? Ruth Akintola, 19.',
   },
   {
     id: 'c1984',
     date: '21 Jun 1984',
     headline: 'Gazette reporter vanishes after Meridian investigation',
     body: 'Daniel Price\u2019s notes held photos of five pastors across seventy years, with the same eyes and the same ring.',
+    image: '/images/gazette-1984-daniel.webp',
+    width: 1046,
+    height: 1600,
+    alt: 'Ashford Cross Gazette clipping, 21 June 1984: Gazette reporter vanishes after Meridian investigation. Daniel Price\u2019s notes held photos of five pastors across seventy years, with the same eyes and the same ring.',
   },
   {
     id: 'c2009',
     date: '3 Apr 2009',
     headline: 'Former member: \u201CThey ask if anyone would miss you\u201D',
+    image: '/images/gazette-2009.webp',
+    width: 1086,
+    height: 1448,
+    alt: 'Ashford Cross Gazette clipping, 3 April 2009: Former member, \u201CThey ask if anyone would miss you\u201D.',
   },
 ];
+
+export const CLIPPING_LIGHTBOX = {
+  viewLabel: 'View full clipping:',
+  closeLabel: 'Close clipping',
+} as const;
 
 export const CLIPPING_MASTHEAD = 'The Ashford Cross Gazette';
 

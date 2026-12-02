@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { Pentagram } from '../Atmosphere'
 import { InvertedCross } from './InvertedCross'
 import './Ornaments.css'
 
@@ -17,6 +18,7 @@ export function WaxSeal({ className, style, children }: WaxSealProps) {
       aria-hidden="true"
     >
       <div className="am-wax-seal__ring">
+        <Pentagram className="am-wax-seal__penta" opacity={0.4} />
         {children ?? <InvertedCross className="am-wax-seal__cross" />}
       </div>
     </div>

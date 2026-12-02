@@ -1,71 +1,87 @@
-import { Fragment } from 'react'
-import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  AtmosphereLayer,
+  BloodDripsTop,
+  CornerSigil,
+  EyeTriangle,
+} from '../../components/archive/Atmosphere'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
-import { DOORS, WAY_OUT } from '../../content/archive/wayOut'
-import type { Door } from '../../content/archive/wayOut'
+import { TRIAL_DOORS, TRIAL_HUB_COPY } from '../../content/archive/trials'
+import type { TrialId } from '../../content/archive/trials'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { archivePath } from '../../features/archive/routes'
+import type { ArchiveRouteKey } from '../../features/archive/routes'
 import './WayOutPage.css'
 
-function handwrittenLines(text: string): ReactNode {
-  return text.split('\n').map((line, index, all) => (
-    <Fragment key={line}>
-      {line}
-      {index < all.length - 1 && <br />}
-    </Fragment>
-  ))
+const ROUTES: Record<TrialId, ArchiveRouteKey> = {
+  lucia: 'trial-lucia',
+  martha: 'trial-martha',
+  investigator: 'trial-investigator',
 }
 
-function DoorFace({ door }: { door: Door }) {
-  const lit = door.handwritten !== undefined
+function Foxglove() {
   return (
-    <>
-      <div className={`am-brass am-wayout__arch${lit ? ' am-wayout__arch--lit' : ''}`}>
-        <div className={`am-wayout__leaf${lit ? ' am-wayout__leaf--lit' : ' am-door-leaf'}`}>
-          {door.handwritten !== undefined ? (
-            <p className="am-lucia-script am-wayout__script">{handwrittenLines(door.handwritten)}</p>
-          ) : (
-            <span className="am-brass am-wayout__knob" aria-hidden="true" />
-          )}
-        </div>
-      </div>
-      <p className="am-wayout__number">{door.number}</p>
-      {door.title && <h2 className="am-wayout__title">{door.title}</h2>}
-    </>
+    <svg className="am-wayout__foxglove" viewBox="0 0 60 90" aria-hidden="true" focusable="false">
+      <path d="M30 88 C28 60 32 40 30 8" fill="none" stroke="#4a5d3a" strokeWidth="2" />
+      <path d="M30 70 C16 66 8 56 6 48 C18 50 26 58 30 70Z" fill="#5d7348" />
+      {[
+        [30, 14, 6],
+        [24, 28, 8],
+        [37, 36, 9],
+        [24, 50, 10],
+        [37, 58, 10],
+      ].map(([cx, cy, r]) => (
+        <g key={`${cx}-${cy}`}>
+          <ellipse cx={cx} cy={cy} rx={r} ry={(r ?? 0) * 1.25} fill="#a8508a" />
+          <ellipse cx={cx} cy={(cy ?? 0) + 2} rx={(r ?? 0) * 0.5} ry={(r ?? 0) * 0.6} fill="#f3dcec" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function HymnBook() {
+  return (
+    <svg className="am-wayout__hymn" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+      <rect x="4" y="6" width="112" height="68" rx="3" fill="#3b2a22" />
+      <rect x="12" y="12" width="96" height="56" fill="#efe8d4" />
+      <rect x="24" y="22" width="72" height="36" fill="#1b1411" />
+      <path d="M60 28 v24 M52 36 h16" stroke="#6e5a2e" strokeWidth="2" opacity="0.5" />
+    </svg>
   )
 }
 
 export default function WayOutPage() {
-  usePageMeta(WAY_OUT.metaTitle, WAY_OUT.metaDescription)
+  usePageMeta(TRIAL_HUB_COPY.metaTitle, TRIAL_HUB_COPY.metaDescription)
 
   return (
     <PageShell>
-      <section className="am-wayout">
-        <PageHeading eyebrow={WAY_OUT.eyebrow} title={WAY_OUT.title}>
-          {WAY_OUT.intro}
+      <section className="am-wayout am-atmo-host">
+        <AtmosphereLayer>
+          <BloodDripsTop seed={29} count={6} opacity={0.35} />
+          <CornerSigil corner="br" opacity={0.18} />
+        </AtmosphereLayer>
+        <PageHeading eyebrow={TRIAL_HUB_COPY.eyebrow} title={TRIAL_HUB_COPY.title}>
+          {TRIAL_HUB_COPY.intro}
         </PageHeading>
-        <ul className="am-wayout__grid">
-          {DOORS.map((door) =>
-            door.open ? (
-              <li key={door.number} className="am-wayout__item">
-                <Link
-                  to={archivePath(door.route, door.hash)}
-                  className="am-wayout__door"
-                >
-                  <DoorFace door={door} />
-                </Link>
-              </li>
-            ) : (
-              <li key={door.number} className="am-wayout__item">
-                <div className="am-wayout__door am-wayout__door--sealed" aria-disabled="true">
-                  <DoorFace door={door} />
-                  <p className="am-wayout__sealed">{WAY_OUT.sealed}</p>
-                </div>
-              </li>
-            ),
-          )}
+        <ul className="am-wayout__grid" aria-label={TRIAL_HUB_COPY.doorsLabel}>
+          {TRIAL_DOORS.map((door) => (
+            <li key={door.id} className="am-wayout__item">
+              <Link
+                to={archivePath(ROUTES[door.id])}
+                className={`am-wayout__door am-wayout__door--${door.id} am-atmo-host`}
+              >
+                <AtmosphereLayer>
+                  <EyeTriangle className="am-atmo-watermark am-atmo-watermark--center" opacity={0.1} />
+                </AtmosphereLayer>
+                <span className="am-wayout__number">{door.number}</span>
+                {door.id === 'lucia' && <Foxglove />}
+                {door.id === 'martha' && <HymnBook />}
+                <span className={`am-wayout__label am-wayout__label--${door.id}`}>{door.title}</span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </PageShell>

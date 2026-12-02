@@ -1,0 +1,94 @@
+# The Way Out: the three trials
+
+Source of truth for the escape. Lore comes from `docs/lore-files.md`. Every answer below is checkable in the lore files or on the site.
+
+## Flow
+
+1. Find all six shards (the-wolf, the-last-supper, the-kiss, the-denial, the-trial, peters-cross).
+2. Rebuild the window. The Way Out opens.
+3. Three doors. Each is a multiple-choice game, 5 questions, 4 options.
+   - **Door 1: unsigned, in outlined copperplate: "The secret way. Trust me."** (Lucia's game. It cannot be won.)
+   - **Door 2: a hollowed-out hymn book: "Martha's notebook."** (Clues the player can see on the site.)
+   - **Door 3: a typed file tab: "The investigator's file."** (Deeper lore from the Lore dossiers, connected across characters.)
+4. Winning Martha's or the investigator's game opens the Mirror Room (true sign of the cross on camera, click fallback).
+5. Passing the Mirror Room leads to Daylight, then "To morning".
+6. Lucia's game always ends at the Rite of Departure, and then /kept ("Thank you for completing the rite. You are bound.").
+
+The Bell and The Watchers are retired. Door 1 is never labelled "Lucia": players must recognise her handwriting (it matches "Received by: L.B." on the membership card).
+
+## Rules shared by the true games (Martha, investigator)
+
+- One wrong answer and Ji-hyun notices: "Ji-hyun has noticed you." The game restarts from question 1, with the options shuffled.
+- All five right: "The door opens." Then the Mirror Room.
+- Progress label: "Question n of 5".
+
+## Door 1: Lucia's game (unwinnable)
+
+No question has a correct option. Every answer is met warmly ("Yes… almost."), and the game moves on anyway. Lucia's handwriting throughout, with a sprig of foxglove in the corner.
+
+After question 5 the label reads **"Question 6 of 5"**, and the note says: *"You're so close. There is a quicker way. Meet me at the altar."* The only button leads to the Rite of Departure (chest first), and then /kept.
+
+Some questions ask the player to match a quotation to its scripture. The catch: **the quotation isn't in the Bible at all.** Every reference offered is a real verse, but none of them says those words. Martha warned about this: "Do not trust any note that misquotes the Word."
+
+1. Complete the verse: "The truth shall ___ you free." Options: set / lead / keep / bring. (The KJV, John 8:32, says "make". Lucia's note says "set".)
+2. Select the scripture that matches: "God helps those who help themselves." Options: Proverbs 3:5 / James 2:17 / Psalm 46:1 / Philippians 4:13. (None. It isn't in the Bible.)
+3. Which herb did I leave on your pillow to keep you safe? Options: lavender / rosemary / sage / mint. (It was foxglove, and foxglove is poison.)
+4. Select the scripture that matches: "God works in mysterious ways." Options: Isaiah 55:8 / Romans 8:28 / Ecclesiastes 3:1 / Job 37:5. (None. It's a line from an 18th-century hymn, not the Bible.)
+5. How many members have ever walked out through the front door? Options: one / two / three / four. (None.)
+
+When the player hovers or focuses a reference option in questions 2 and 4, it may show the real KJV text of that verse, so an attentive player can see that none of them match. (Optional; use exactly these KJV texts.)
+
+- Proverbs 3:5: "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
+- James 2:17: "Even so faith, if it hath not works, is dead, being alone."
+- Psalm 46:1: "God is our refuge and strength, a very present help in trouble."
+- Philippians 4:13: "I can do all things through Christ which strengtheneth me."
+- Isaiah 55:8: "For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD."
+- Romans 8:28: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose."
+- Ecclesiastes 3:1: "To every thing there is a season, and a time to every purpose under the heaven:"
+- Job 37:5: "God thundereth marvellously with his voice; great things doeth he, which we cannot comprehend."
+
+## Door 2: Martha's game (clues on the site)
+
+Martha's blue biro, shaky handwriting.
+
+1. Whose handwriting is on the escape notes AND on "Received by: L.B." on your membership card?
+   - **Sister Lucia Benedetti** ✓ / Sister Martha / Deacon Earl Whitlock / Pastor Elias Wren
+   - Where: Correspondence (the three notes) and Membership (the card).
+2. In the 1931 register, when were three members marked "Departed"?
+   - The day they vanished / **A week before they vanished** ✓ / A year after they vanished / They were never marked
+   - Where: Rituals (register, 7 March) and The Exposed (Gazette, 14 March 1931).
+3. On the old survey of the church grounds, what grows in the garden labelled "Hospitality"?
+   - **Foxglove, hemlock and oleander** ✓ / Lavender, rosemary and sage / Mint, basil and thyme / Lilies, roses and ivy
+   - Where: Archives (church grounds map).
+4. Martha saw the same mark on Thomas, on Crane, on the man who baptised her, and on Elias. What was it?
+   - A burn on the palm / **A small white scar across the left knuckle** ✓ / A missing finger / A scar on the right cheek
+   - Where: Martha's notebook, 25 September 2011.
+5. Which is the true sign of the cross, "as it was given"?
+   - Chest, forehead, right, left / **Forehead, chest, left, right** ✓ / Forehead, left, chest, right / Chest, forehead, left, right
+   - Where: Martha's last entry; Lucia's note 2 gives the false one.
+
+## Door 3: the investigator's game (deeper lore)
+
+Typewriter text on a manila file. Each question joins two parts of the story.
+
+1. Beside Ruth Akintola's name in the 1983 ledger, someone wrote "Yes. Brother. Soldier. Bring him." Who keeps that ledger?
+   - Sister Lucia / Deacon Tosin / **Deacon Earl Whitlock** ✓ / Sister Martha
+   - Where: Earl's and Tosin's Lore files; Earl is Keeper of Records.
+2. Reporter Daniel Price vanished in June 1984. It was the Shepherd's first job for whom?
+   - Earl Whitlock / **Oluwatosin Akintola** ✓ / Dmitri Volkov / Ji-hyun Park
+   - Where: Tosin's Lore file; The Exposed (21 June 1984).
+3. Lucia's brothers, Marco and Paolo, never came back from a day on the water. Where?
+   - The Arno / **Lake Como** ✓ / Lake Garda / The river at Ashford Cross
+   - Where: Lucia's Lore file. (The Arno is where Chiara was found.)
+4. Which pastor's revival tour brought Earl Whitlock north from Macon in 1981?
+   - Rev. Josiah Marlowe / Rev. Augustin Hale / **Rev. Silas Crane** ✓ / Rev. Thomas Wren
+   - Where: Earl's Lore file; The Shepherds (Crane, 1958–1984).
+5. Eleanor Marsh vanished walking to the Midnight Vigil in 1958. Who led the Vigil then?
+   - Dmitri Volkov / **The Shepherd himself** ✓ / Deacon Earl Whitlock / The Park twins
+   - Where: Dmitri's Lore file (the Shepherd led the Vigil until 1994); The Exposed (2 November 1958).
+
+## Lore checks this design relies on
+
+- Lucia's note 3 has **no scripture reference on purpose** ("Note 3 gives no reference at all"). Don't add one.
+- Elias's Lore file shows the investigator's full note (the list of places he has stood: 1906, 1918, 1931, 1958, 1967, 1983, 1984, 2003), not a single line.
+- Ji-hoon is the elder twin by four minutes.

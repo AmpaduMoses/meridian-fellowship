@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MirrorCamera } from '../../components/archive/MirrorCamera/MirrorCamera'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
@@ -9,7 +9,9 @@ import {
   MIRROR_HEADING,
   touchProgress,
 } from '../../content/archive/mirror'
+import { setProgress } from '../../features/archive/progress'
 import { archivePath } from '../../features/archive/routes'
+import type { Touch } from '../../features/archive/rules/mirrorRite'
 import { useMirrorTouches } from '../../features/archive/useMirrorTouches'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './MirrorRoomPage.css'
@@ -19,15 +21,29 @@ export default function MirrorRoomPage() {
   const navigate = useNavigate()
   // addTouch is the single entry point; a MirrorCamera appends through it too.
   const { touches, outcome, addTouch, setSequence, reset } = useMirrorTouches()
+  // Camera first: the lights are locked until the camera fails or the player opts out.
+  const [manual, setManual] = useState(false)
+  const [preview, setPreview] = useState<readonly Touch[]>([])
+  const unlock = useCallback(() => setManual(true), [])
+  const resetAll = useCallback(() => {
+    setPreview([])
+    reset()
+  }, [reset])
+  const shown = touches.length > 0 ? touches : preview
 
   useEffect(() => {
-    if (outcome === 'daylight') void navigate(archivePath('daylight'))
-    else if (outcome === 'kept') void navigate(archivePath('kept'))
+    if (outcome === 'daylight') {
+      setProgress('mirrorPassed')
+      void navigate(archivePath('daylight'))
+    } else if (outcome === 'kept') {
+      setProgress('riteDone')
+      void navigate(archivePath('kept'))
+    }
   }, [outcome, navigate])
 
   let status = ''
   if (outcome === 'nothing') status = MIRROR_COPY.nothingAnswers
-  else if (touches.length > 0 && outcome === 'unfinished') status = touchProgress(touches.length)
+  else if (shown.length > 0 && outcome === 'unfinished') status = touchProgress(shown.length)
 
   return (
     <PageShell>
@@ -42,7 +58,7 @@ export default function MirrorRoomPage() {
               <div className="am-mirror__glass" role="group" aria-label={MIRROR_COPY.groupLabel}>
                 <div className="am-mirror__sheen" aria-hidden="true" />
                 {LIGHTS.map((light, i) => {
-                  const order = touches.indexOf(light.touch)
+                  const order = shown.indexOf(light.touch)
                   const lit = order >= 0
                   return (
                     <button
@@ -50,6 +66,8 @@ export default function MirrorRoomPage() {
                       type="button"
                       className="am-mirror__light"
                       style={{ top: light.top, left: light.left }}
+                      disabled={!manual}
+                      aria-disabled={!manual}
                       aria-pressed={lit}
                       aria-label={lit ? `${light.label}, touch ${order + 1}` : light.label}
                       onClick={() => addTouch(light.touch)}
@@ -72,15 +90,27 @@ export default function MirrorRoomPage() {
         </div>
 
         <p className="am-mirror__order-hint">{MIRROR_COPY.order}</p>
-        <p className="am-mirror__no-camera">{MIRROR_COPY.noCamera}</p>
-        <MirrorCamera onSequence={setSequence} complete={touches.length >= 4} />
+        <p className="am-mirror__no-camera">
+          {manual ? MIRROR_COPY.noCamera : MIRROR_COPY.cameraFirst}
+        </p>
+        <MirrorCamera
+          onSequence={setSequence}
+          complete={touches.length >= 4}
+          onProgress={setPreview}
+          onUnavailable={unlock}
+        />
+        {!manual && (
+          <button type="button" className="am-mirror__reset" onClick={unlock}>
+            {MIRROR_COPY.noCameraLink}
+          </button>
+        )}
 
         <p className="am-mirror__status" aria-live="polite">
           {status}
         </p>
 
         {touches.length > 0 && (
-          <button type="button" className="am-mirror__reset" onClick={reset}>
+          <button type="button" className="am-mirror__reset" onClick={resetAll}>
             {MIRROR_COPY.reset}
           </button>
         )}

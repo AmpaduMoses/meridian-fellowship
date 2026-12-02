@@ -1,8 +1,8 @@
 /**
  * Copy for the Daylight page, the escape ending (Requirement 28). Strings come
- * from the reference daylight.tsx. The one deliberate change is the callout:
- * the reference named a real organisation, and this project is fiction only,
- * so the callout points to kinds of people and services instead.
+ * from the reference daylight.tsx. The callout names a real support
+ * organisation (International Cultic Studies Association) on purpose, so
+ * players have a real place to turn to (Requirement 13d).
  *
  * `CHURCH_HOME` (the "To morning" target) is exported from `./lore`.
  */
@@ -68,7 +68,7 @@ export const daylightContent: DaylightContent = {
   ],
   warningSignsHeading: 'The warning signs are usually the same',
   callout:
-    'If any of this sounds familiar, for you or someone you love, talk to someone outside the group: a friend, family member, doctor or counsellor. Counsellors and support services who specialise in high-control groups can help people who are trying to leave, and the families waiting for them.',
+    'If any of this sounds familiar, for you or someone you love, talk to someone outside the group: a friend, family member, doctor or counsellor. Organisations such as the International Cultic Studies Association help people who are trying to leave, and the families waiting for them.',
   closing:
     'And if someone you know has gone quiet, call them. Ask how they really are. Sometimes the only thing standing between a person and a place like Meridian is one person who would miss them.',
   beThatPerson: 'Be that person.',

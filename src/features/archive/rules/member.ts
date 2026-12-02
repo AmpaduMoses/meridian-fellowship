@@ -1,5 +1,5 @@
-/** The sample visitor's full name, used until the visitor issues their own card. */
-export const DEFAULT_FULL_NAME = 'Sarah Collins';
+/** Shown wherever a name would print but none has been given. */
+export const UNRECORDED_NAME = '[unrecorded]';
 
 /**
  * Format a join time in the visitor's own clock (en-GB, 24-hour),
@@ -19,9 +19,8 @@ export function formatJoinedAt(date: Date): string {
   return `${day}, ${time}`;
 }
 
-/** Returns the trimmed name, or null when the input is not a non-empty string. */
-export function normalizeName(name: unknown): string | null {
-  if (typeof name !== 'string') return null;
-  const trimmed = name.trim();
-  return trimmed === '' ? null : trimmed;
+/** Returns the trimmed name, or '' when the input is blank or not a string. */
+export function normalizeName(name: unknown): string {
+  if (typeof name !== 'string') return '';
+  return name.trim();
 }

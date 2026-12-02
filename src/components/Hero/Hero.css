@@ -14,15 +14,17 @@
   background-color: var(--color-bg);
 }
 
-/* Background placeholder — 16:9 panel, capped to viewport height */
+/* Background photo: always covers the whole hero, whatever its height */
 .hero__bg {
   position: absolute;
   inset: 0;
   background-color: rgba(44, 58, 90, 0.15);
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  max-height: 100vh;
-  margin: auto;
+  background-image:
+    linear-gradient(rgba(248, 245, 238, 0.55), rgba(248, 245, 238, 0.55)),
+    url('/images/congregation-light.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 0;
 }
 
@@ -39,6 +41,26 @@
   gap: 1.5rem;
 }
 
+/* Soft ivory glow behind headline and scripture (not a box: radial, blurred).
+   Contrast, worst case on a mid-tone photo area (~#808080):
+   overlay 0.55 -> ~#C2C1BE; glow ~0.85 at core -> ~#F0EDE6 (luminance ~0.85).
+   Navy #1A2340 ~14:1, muted #4A5568 ~6.9:1, quote #4A443C ~8.5:1,
+   accent text #85651F ~4.7:1. All >= 4.5:1. */
+.hero__content::before {
+  content: '';
+  position: absolute;
+  inset: -4% -2%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    rgba(248, 245, 238, 0.88) 0%,
+    rgba(248, 245, 238, 0.85) 45%,
+    rgba(248, 245, 238, 0) 100%
+  );
+  filter: blur(24px);
+}
+
 /* Headline — Cormorant Garamond */
 .hero__headline {
   font-family: var(--font-heading);
@@ -48,6 +70,8 @@
   color: var(--color-text);
   letter-spacing: -0.01em;
   max-width: 760px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* Welcome paragraph — Inter */

@@ -1,4 +1,13 @@
 import { Link } from 'react-router-dom'
+import {
+  AtmosphereLayer,
+  BloodDripsTop,
+  BloodEdge,
+  BloodSplatter,
+  CornerSigil,
+  EyeTriangle,
+  Pentagram,
+} from '../../components/archive/Atmosphere'
 import { ChurchGrounds } from '../../components/archive/ChurchGrounds/ChurchGrounds'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { Scripture } from '../../components/archive/Ornaments/Scripture'
@@ -10,7 +19,7 @@ import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { archivesContent as content } from '../../content/archive/archives'
 import { FILES } from '../../content/archive/lore'
 import { VERSES } from '../../content/archive/verses'
-import { formatJoinedAt } from '../../features/archive/rules/member'
+import { UNRECORDED_NAME, formatJoinedAt } from '../../features/archive/rules/member'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ArchivesPage.css'
 
@@ -25,13 +34,19 @@ export default function ArchivesPage() {
     ...ledger.lines,
     [
       joinedAt ? formatJoinedAt(joinedAt) : ledger.admittedPendingDate,
-      ledger.admittedEntry(fullName),
+      ledger.admittedEntry(fullName || UNRECORDED_NAME),
     ],
   ]
 
   return (
     <PageShell>
-      <section className="archives">
+      <section className="archives am-atmo-host">
+        <AtmosphereLayer>
+          <BloodDripsTop seed={3} count={8} opacity={0.4} />
+          <Pentagram className="am-atmo-bg-pentagram am-atmo-bg-pentagram--right" opacity={0.1} />
+          <CornerSigil corner="tl" opacity={0.18} />
+          <EyeTriangle className="am-atmo-watermark am-atmo-watermark--right" opacity={0.1} />
+        </AtmosphereLayer>
         <PageHeading eyebrow={content.eyebrow} title={content.title}>
           {content.intro}
         </PageHeading>
@@ -49,7 +64,7 @@ export default function ArchivesPage() {
                 </span>
                 <span className="am-paper archives__card">
                   <span className="archives__caption">{content.folder.caption}</span>
-                  <span className="archives__title">{file.title}</span>
+                  <span className="am-engraved-sm archives__title">{file.title}</span>
                   <span className="archives__note">{file.note}</span>
                   <span className="archives__action">{content.folder.action}</span>
                   <WaxSeal className="archives__seal" />
@@ -76,7 +91,7 @@ export default function ArchivesPage() {
           ))}
         </div>
 
-        <Exhibit label={ledger.label} title={ledger.title} className="archives__ledger">
+        <Exhibit label={ledger.label} title={ledger.title} className="archives__ledger am-atmo-host">
           <ul className="archives__rows">
             {rows.map(([date, entry], index) => (
               <li key={`${index}-${date}`}>
@@ -86,6 +101,10 @@ export default function ArchivesPage() {
             ))}
           </ul>
           <p className="archives__accent">{ledger.footnote}</p>
+          <AtmosphereLayer>
+            <BloodEdge seed={5} count={7} opacity={0.4} />
+            <BloodSplatter seed={11} count={3} opacity={0.3} className="am-atmo-splatter-corner" />
+          </AtmosphereLayer>
         </Exhibit>
 
         <div className="archives__grounds">

@@ -37,6 +37,10 @@ export const MIRROR_COPY = {
   order: 'Forehead, chest, left shoulder, right shoulder.',
   /** Shown beside the camera option so the click path is always visible. */
   noCamera: 'No camera? Touch the four lights.',
+  /** Small link that unlocks the four lights for players without a camera. */
+  noCameraLink: "I don't have a camera",
+  /** Hint shown while the lights are locked and the camera is the way in. */
+  cameraFirst: 'Press Begin. The lights answer when the camera sees your hand.',
   /** Live-region text after four touches that match neither ending. */
   nothingAnswers: 'Nothing answers. That was not a sign.',
   /** Visible label for the reset control. */

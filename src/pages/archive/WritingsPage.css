@@ -230,3 +230,78 @@
     transform: none;
   }
 }
+
+/* Task 2.1 additions. Decorative only; static, so no motion to reduce. */
+.am-root .am-writings__sigil {
+  width: 3.5rem;
+  color: var(--am-primary);
+  flex-shrink: 0;
+}
+
+.am-root .am-writings__pending {
+  color: color-mix(in oklab, var(--am-ink) 55%, transparent);
+  letter-spacing: 0.05em;
+}
+
+.am-root .am-writings__hole {
+  position: absolute;
+  left: 0.75rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--am-background);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+.am-root .am-writings__hole--top {
+  top: 22%;
+}
+
+.am-root .am-writings__hole--bottom {
+  bottom: 22%;
+}
+
+.am-root .am-writings__coffee {
+  position: absolute;
+  top: 38%;
+  right: 12%;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  border: 5px solid rgb(110 70 30 / 0.14);
+  box-shadow: inset 0 0 12px rgb(110 70 30 / 0.08);
+  pointer-events: none;
+}
+
+.am-root .am-writings__received {
+  position: absolute;
+  top: 5.5rem;
+  right: 8%;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--am-font-label);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  color: var(--am-primary);
+  border: 3px solid var(--am-primary);
+  opacity: 0.7;
+  transform: rotate(172deg);
+  pointer-events: none;
+}
+
+.am-root .am-writings__thumb {
+  width: 3.5rem;
+  height: 4.25rem;
+  border-radius: 50% 50% 45% 45%;
+  background:
+    repeating-radial-gradient(ellipse at 50% 60%, transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px),
+    var(--am-primary);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.4);
+  transform: rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-writings__received {
+    transform: rotate(172deg);
+  }
+}

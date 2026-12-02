@@ -1,0 +1,407 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Revert Lucia's third note verse in `src/content/archive/correspondence.ts` to `'Whosoever shall lose his life shall find it.'` with no reference": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606331
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240619057
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240786791
+      }
+    ],
+    "1.2 Elias's dossier: add the investigator's full note and dated list of places from `docs/lore-files.md`; other headings stay empty": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606412
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240619911
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240788849
+      }
+    ],
+    "1.3 Footer address \"Church Street, Ashford Cross, Massachusetts\" and a small \"Est. 1906\"": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606482
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240620427
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240787250
+      }
+    ],
+    "1.4 Member counter band under the hero: 114,203, or 114,204 when a player name exists": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606594
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240794002
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240915832
+      }
+    ],
+    "1.5 Switch `pastor` and `team-*` references to `.webp`, then delete `pastor.png`, `pastor8.png` and `team-*.png`": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606698
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240795223
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240916000
+      }
+    ],
+    "1.6 Apply the `cross-spawn` override, `npm install`, confirm `npm audit` is clean of the critical issue, update `docs/audit-report.md`": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606777
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240621158
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240789696
+      }
+    ],
+    "2.1 Hero overlay about 0.55, soft ivory radial glow behind headline and scripture, contrast at least 4.5:1": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606872
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240621960
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240788050
+      }
+    ],
+    "2.2 Life at Meridian labels, captions, top-aligned photos": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240606954
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240920452
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241011511
+      }
+    ],
+    "2.3 Our Window two-column section": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607030
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240622756
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240786467
+      }
+    ],
+    "2.4 Testimonials: six exact quotes, compact responsive cards": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607184
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240623313
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240786653
+      }
+    ],
+    "2.5 Testimonials decoration: arched tops, rose-window watermark, tracery dividers, quatrefoils": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607275
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240795604
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240915699
+      }
+    ],
+    "3.1 Content: all questions, options, correct answers and strings from `docs/escape-games.md` in `src/content/archive/trials.ts`": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607356
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240796241
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240915432
+      }
+    ],
+    "3.2 Rules module (pure): Martha/investigator game with restart and shuffle, Lucia's never-winning game, with unit and property tests": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607444
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240920814
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241010714
+      }
+    ],
+    "3.3 Way Out page with three doors and the three game pages in their owners' fonts": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607533
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241016075
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241160148
+      }
+    ],
+    "3.4 Routes, progress flags and gating; remove Bell, Watchers and the old Examination": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607618
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241164549
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241282300
+      }
+    ],
+    "3.5 Martha's 14 November 1998 entry in Correspondence": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607699
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241165268
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241282912
+      }
+    ],
+    "3.6 Tests: route guards, wrong answer restarts, Lucia never wins": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607782
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241286776
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241427295
+      }
+    ],
+    "4.1 Decorative ornaments: blood drips, splatters, handprint, pentagram, eye in triangle, sigils": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607880
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241432506
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241577249
+      }
+    ],
+    "4.2 Apply them to archive pages with the exclusions": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240607972
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241584023
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242260626
+      }
+    ],
+    "4.3 One-time horror content note with Continue, remembered in sessionStorage": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240608067
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241584720
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242260778
+      }
+    ],
+    "5. Checkpoint: tests, lint and types pass": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240608164
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242264555
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242321366
+      }
+    ],
+    "6. Final checkpoint: tests, build and report": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240608330
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242321879
+      },
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242500097
+      }
+    ],
+    "1. Corrections": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796240916089
+      }
+    ],
+    "2. Light-side polish": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241011647
+      }
+    ],
+    "3. The three trials": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796241427373
+      }
+    ],
+    "4. Dark-side atmosphere": [
+      {
+        "executionId": "72ddf9aa-59c3-40d3-a68b-5a6521d0b974",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796242260883
+      }
+    ]
+  }
+}
