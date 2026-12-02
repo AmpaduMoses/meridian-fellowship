@@ -18,28 +18,31 @@ export interface WallPin {
 }
 
 export const PINS: readonly WallPin[] = [
-  { id: 'c1931', l: 1, t: 1, w: 27, tilt: -2 },
-  { id: 'c1958', l: 36.5, t: 0, w: 27, tilt: 1 },
-  { id: 'c1983', l: 72, t: 2, w: 27, tilt: -1 }, // Ruth
-  { id: 'sameMan', l: 36, t: 39, w: 28, tilt: -1 },
-  { id: 'c1984', l: 3, t: 56, w: 29, tilt: 2 }, // Daniel Price
-  { id: 'c2009', l: 68, t: 58, w: 29, tilt: -2 },
+  { id: 'c1931', l: 2, t: 1, w: 24, tilt: -2 }, // top left
+  { id: 'c1958', l: 74, t: 1, w: 24, tilt: 1 }, // top right
+  { id: 'c1983', l: 2, t: 34, w: 24, tilt: -1 }, // Ruth, left
+  { id: 'sameMan', l: 36, t: 36, w: 28, tilt: -1 }, // the hub, centre
+  { id: 'c1984', l: 66, t: 58, w: 24, tilt: 2 }, // Daniel Price, lower right
+  { id: 'c2009', l: 34, t: 68, w: 24, tilt: -2 }, // bottom
 ];
+
+/** Approximate rendered height of the hub card, percent of the wall box. */
+export const HUB_HEIGHT = 14;
 
 export interface WallThread {
-  readonly from: WallPinId;
-  readonly to: WallPinId;
+  readonly from: Exclude<WallPinId, 'sameMan'>;
+  /** Every thread ends at the centre of the hub card. */
+  readonly to: 'sameMan';
 }
 
-/** Exactly five threads, pin to pin, in date order. The Thread_Knot sits on the last one. */
+/** Exactly five threads, one per clipping, all running to the hub. */
 export const THREADS: readonly WallThread[] = [
-  { from: 'c1931', to: 'c1958' },
-  { from: 'c1958', to: 'c1983' },
+  { from: 'c1931', to: 'sameMan' },
+  { from: 'c1958', to: 'sameMan' },
   { from: 'c1983', to: 'sameMan' },
-  { from: 'sameMan', to: 'c1984' },
-  { from: 'c1984', to: 'c2009' },
+  { from: 'c1984', to: 'sameMan' },
+  { from: 'c2009', to: 'sameMan' },
 ];
-
 export interface Clipping {
   readonly id: Exclude<WallPinId, 'sameMan'>;
   readonly date: string;

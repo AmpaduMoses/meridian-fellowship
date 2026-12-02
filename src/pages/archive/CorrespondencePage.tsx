@@ -183,7 +183,8 @@ export default function CorrespondencePage() {
                     label={shardLabels.brassSeal}
                     className="am-brass am-corr__brass-seal"
                   >
-                    <Sigil inverted className="am-corr__seal-sigil" />
+                    {/* The seal button is rotated 180deg in CSS, so the sigil inside is drawn upright to read inverted overall. */}
+                    <Sigil inverted={false} className="am-corr__seal-sigil" />
                   </ShardTrigger>
                 </div>
                 <p className="am-corr__ps">{WREN_LETTER.postscript}</p>

@@ -5,7 +5,7 @@ import { A11Y_LABELS, ALL_ROOMS, FOOTER, NAV_ITEMS } from '../../../content/arch
 import { DiamondRule, GoldRule } from '../Ornaments'
 import { ShardCounter } from '../Shards/ShardCounter'
 import { Brand } from './Brand'
-import { LeaveControl } from './LeaveControl'
+import { EscapeControl } from './EscapeControl'
 import { Scene } from './Scene'
 import { SoundToggle } from './SoundToggle'
 import './PageShell.css'
@@ -125,7 +125,7 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
       )}
 
       <SoundToggle />
-      <LeaveControl />
+      <EscapeControl />
     </div>
   )
 }

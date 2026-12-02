@@ -9,6 +9,7 @@ import {
   ZONES,
   type SignState,
 } from '../../../features/archive/rules/signOfCross'
+import { PentagramLoader } from '../PentagramLoader'
 import './MirrorCamera.css'
 
 export interface MirrorCameraProps {
@@ -51,6 +52,7 @@ export function MirrorCamera({
 }: MirrorCameraProps) {
   const { status, videoRef, begin, stop, onSample } = useHandTracker()
   const [noHand, setNoHand] = useState(false)
+  const [loaderSettled, setLoaderSettled] = useState(false)
   const signRef = useRef<SignState>(INITIAL_SIGN)
   const lastHandRef = useRef(0)
   const noHandRef = useRef(false)
@@ -113,6 +115,7 @@ export function MirrorCamera({
     lastHandRef.current = 0
     noHandRef.current = false
     setNoHand(false)
+    setLoaderSettled(false)
     onProgressRef.current?.([])
     void begin()
   }
@@ -148,6 +151,16 @@ export function MirrorCamera({
           })}
         </div>
       </div>
+
+      {(status === 'loading' || (running && !loaderSettled)) && (
+        <PentagramLoader
+          className="am-camera__loader"
+          size={72}
+          label={CAMERA_COPY.loading}
+          done={running}
+          onSettled={() => setLoaderSettled(true)}
+        />
+      )}
 
       {running && (
         <>

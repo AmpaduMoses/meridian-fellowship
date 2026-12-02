@@ -49,6 +49,8 @@ export default function ShepherdsPage() {
           ))}
         </ul>
 
+        <p className="am-shepherds__caption">{copy.portraitCaption}</p>
+
         <SigilDivider className="am-shepherds__divider" />
 
         <p tabIndex={0} className="am-shepherds__hidden-line">

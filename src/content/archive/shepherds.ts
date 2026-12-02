@@ -13,6 +13,7 @@ export const shepherdsContent = {
   eyebrow: 'File V \u00B7 The portrait hall',
   title: 'The Shepherds',
   intro: 'Five pastors have led the church since 6 June 1906. Their portraits hang in a row.',
+  portraitCaption: 'Five names. One man. Look at the eyes, and the ring.',
   hiddenLine: 'One shepherd. Many names.',
   shardAriaLabel: 'Shadow in the portrait frame',
   frameLabelPrefix: 'Empty portrait frame: ',

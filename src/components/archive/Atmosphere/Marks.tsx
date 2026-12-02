@@ -32,6 +32,33 @@ export function Handprint({ className, opacity, seed = 1 }: AtmosphereProps & { 
   )
 }
 
+/** A small smeared fingerprint: broken concentric arcs with a dragged smudge. */
+export function Fingerprint({ className, opacity, seed = 1 }: AtmosphereProps & { seed?: number }) {
+  const rnd = seededRandom(seed)
+  const rings = Array.from({ length: 6 }, (_, i) => {
+    const rx = 4 + i * 3.2
+    const ry = 5 + i * 3.8
+    const gap = +(rnd() * 8).toFixed(1)
+    return { rx, ry, dash: `${(rx * 4 - gap).toFixed(1)} ${gap + 2}` }
+  })
+  return (
+    <svg
+      className={cx('am-atmo', 'am-atmo-fingerprint', className)}
+      viewBox="0 0 40 50"
+      style={{ opacity: opacity ?? 0.4 }}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="none" stroke={DRIED[1]} strokeWidth="1" strokeLinecap="round">
+        {rings.map((r) => (
+          <ellipse key={r.rx} cx="20" cy="24" rx={r.rx} ry={r.ry} strokeDasharray={r.dash} />
+        ))}
+      </g>
+      <path d="M8 40Q20 46 34 38" stroke={DRIED[0]} strokeWidth="3" strokeLinecap="round" fill="none" />
+    </svg>
+  )
+}
+
 /** Inverted pentagram, scratched look, faint. For page backgrounds or wax seals. */
 export function Pentagram({ className, opacity, seed = 1 }: AtmosphereProps & { seed?: number }) {
   const rnd = seededRandom(seed)

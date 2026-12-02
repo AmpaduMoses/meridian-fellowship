@@ -8,8 +8,6 @@ export interface RecordField {
   /** Fixed value. Null means the page supplies it from the member store. */
   value: string | null;
   source?: 'name' | 'admitted';
-  /** Typed text struck through and retyped as a correction. */
-  struck?: string;
   /** Render the shared pending marker instead of a value. */
   pending?: boolean;
 }
@@ -29,9 +27,7 @@ export interface WritingsContent {
   formOrg: string;
   formOffice: string;
   stamp: string;
-  receivedStamp: string;
   pendingText: string;
-  thumbprintLabel: string;
   recordTitle: string;
   fields: readonly RecordField[];
   admittedPending: string;
@@ -57,9 +53,7 @@ export const writingsContent: WritingsContent = {
   formOrg: 'The Antimeridian',
   formOffice: 'Office of Records · Form 6-B',
   stamp: 'Not to leave the archive',
-  receivedStamp: 'RECEIVED',
   pendingText: '[pending]',
-  thumbprintLabel: 'Red wax thumbprint beside the signature',
   recordTitle: 'Subject Record 114204',
   fields: [
     { label: 'Subject no.', value: '114204' },
@@ -67,7 +61,7 @@ export const writingsContent: WritingsContent = {
     { label: 'Admitted', value: null, source: 'admitted' },
     { label: 'Sponsor', value: 'Pastor E. Wren' },
     { label: 'Referred by', value: 'A friend (Lamplighter, iron ring)' },
-    { label: 'Came for', value: 'Until further notice', struck: 'One Sunday' },
+    { label: 'Came for', value: 'Until further notice' },
     { label: 'Seat', value: 'Row 7, left aisle. Kept.' },
     { label: 'Next of kin', value: 'To be informed by letter' },
     { label: 'Blood type', value: null, pending: true },

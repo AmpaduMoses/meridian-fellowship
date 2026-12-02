@@ -9,8 +9,17 @@ import { FILES } from './lore'
 /** The archive home ("The Window"). Matches `archivePath('home')`. */
 export const ARCHIVE_HOME = '/antimeridian' as const
 
-/** Where the Leave_Control goes: the Light_Side homepage. */
-export const LEAVE_HREF = '/' as const
+/** Where the Escape control goes on Daylight and in judge mode (?demo=1): the Light_Side homepage. */
+export const ESCAPE_HREF = '/' as const
+
+/** Copy for the Escape control's "the door is gone" panel. */
+export const ESCAPE_BLOCKED = {
+  title: 'The door you came through is gone.',
+  text: 'Find the six pieces.',
+  /** Shown beside the shard count: "N of 6". */
+  countLabel: 'Shards recovered',
+  closeLabel: 'Close',
+} as const
 
 export const BRAND = {
   name: 'The Antimeridian',
@@ -55,8 +64,8 @@ export const A11Y_LABELS = {
   soundOn: 'Sound: on',
   soundOff: 'Sound: off',
   soundToggleAction: 'Toggle sound',
-  leave: 'Leave the archive',
-  leaveVisible: 'Leave',
+  escape: 'Escape the archive',
+  escapeVisible: 'Escape',
   shardCounter: 'Shards recovered',
 } as const
 

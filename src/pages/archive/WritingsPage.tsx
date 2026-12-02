@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
   AtmosphereLayer,
-  BloodEdge,
   BloodSplatter,
   CornerSigil,
   Pentagram,
@@ -31,23 +30,17 @@ export default function WritingsPage() {
   return (
     <PageShell>
       <section className="am-writings am-atmo-host">
+        {/* Blood and marks sit on the page margins only; the sheet below is opaque and covers them. */}
         <AtmosphereLayer>
           <Pentagram className="am-atmo-bg-pentagram am-atmo-bg-pentagram--right" opacity={0.1} />
           <CornerSigil corner="bl" opacity={0.18} />
+          <BloodSplatter seed={31} count={3} opacity={0.28} className="am-atmo-splatter-corner" />
         </AtmosphereLayer>
         <PageHeading eyebrow={c.eyebrow} title={c.title} />
-        <article className="am-paper am-writings__form am-atmo-host">
-          <AtmosphereLayer>
-            <BloodEdge seed={13} count={6} opacity={0.4} />
-            <BloodSplatter seed={31} count={3} opacity={0.28} className="am-atmo-splatter-corner" />
-          </AtmosphereLayer>
-          <span className="am-writings__hole am-writings__hole--top" aria-hidden="true" />
-          <span className="am-writings__hole am-writings__hole--bottom" aria-hidden="true" />
-          <span className="am-writings__coffee" aria-hidden="true" />
-          <span className="am-writings__received" aria-hidden="true">{c.receivedStamp}</span>
+        <article className="am-paper am-writings__form">
           <header className="am-writings__header">
             <Sigil className="am-writings__sigil" />
-            <div>
+            <div className="am-writings__headtext">
               <p className="am-writings__org">{c.formOrg}</p>
               <p className="am-writings__office">{c.formOffice}</p>
             </div>
@@ -62,10 +55,6 @@ export default function WritingsPage() {
                   <dd>
                     {field.pending ? (
                       <span className="am-writings__pending">{c.pendingText}</span>
-                    ) : field.struck ? (
-                      <>
-                        <span className="am-writings__struck">{field.struck}</span> {valueFor(field)}
-                      </>
                     ) : (
                       valueFor(field)
                     )}
@@ -106,7 +95,6 @@ export default function WritingsPage() {
               <p className="am-writings__recorded">{c.recordedBy}</p>
               <p className="am-writings__witness">{c.witnessedBy}</p>
             </div>
-            <span className="am-writings__thumb" role="img" aria-label={c.thumbprintLabel} />
             <div className="am-brass am-writings__seal" role="img" aria-label={c.sealLabel}>
               <span>{c.sealText}</span>
             </div>

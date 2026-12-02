@@ -1,0 +1,336 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Restore the cleaner Writings sheet; keep answer-filled fields and read-back lines; blood only in empty margins": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213576
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251230650
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251367932
+      }
+    ],
+    "2.1 Shattered window image with six positioned shards, crossfade to window-light, Way Out door reveal, remove lost-shards panel, keep counter": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213662
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251230855
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251368193
+      }
+    ],
+    "2.2 Home layout: remove File cards, motto slot, four intro lines, member line, one link, small framed congregation photo": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213762
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252750779
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253151865
+      }
+    ],
+    "2.3 Self-host Pirata One and add its licence note": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213830
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251231545
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251368752
+      }
+    ],
+    "2.4 Motto component with hands image, blood streaks, worn-edge filter, English on hover/focus; replace TENEBRAE IN LUCE in archive home and membership card": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213896
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253161455
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253339120
+      }
+    ],
+    "3.1 Membership card: bigger BOUND seal in upper right, tighter spacing, no default name": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251213960
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252750945
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253151731
+      }
+    ],
+    "3.2 Orientation audit of the whole site and fixes": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214045
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253371164
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253545778
+      }
+    ],
+    "4.1 Lore dossier spacing": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214130
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251232095
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251369306
+      }
+    ],
+    "4.2 Shepherds line under the portraits": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214194
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251232626
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251372177
+      }
+    ],
+    "4.3 Exposed hub layout with five threads and the knot": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214260
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251372325
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252743432
+      }
+    ],
+    "4.4 Blood on the Lucia, investigator and Martha-excluded trial sheets": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214338
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252751388
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253153538
+      }
+    ],
+    "4.5 Life at Meridian uses life-baptism.webp": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214397
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251372498
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252657965
+      }
+    ],
+    "5.1 Loader component and reduced-motion static version": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214461
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251372640
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252658102
+      }
+    ],
+    "5.2 Use it while MediaPipe loads in the Mirror Room; note Reveal use in docs/reveal-notes.md": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214529
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252752171
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253152675
+      }
+    ],
+    "6.1 Rename Leave to Escape with the new rules and shard message": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214596
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252752785
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253151477
+      }
+    ],
+    "6.2 Favicon swap by route": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214662
+      },
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251372966
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796252658343
+      }
+    ],
+    "7. Final checkpoint: tests, lint, build and report": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251214731
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253552205
+      },
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253941773
+      }
+    ],
+    "1. Initiation record": [
+      {
+        "executionId": "10bb2029-02c4-48b3-8c84-b546cb50645b",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796251368060
+      }
+    ],
+    "6. Escape button and favicon": [
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253151614
+      }
+    ],
+    "5. Pentagram loader": [
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253152760
+      }
+    ],
+    "4. Page fixes": [
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253153612
+      }
+    ],
+    "2. Archive home": [
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253339208
+      }
+    ],
+    "3. Orientation and card": [
+      {
+        "executionId": "0ce76401-144b-48e7-bb3f-c3c7a464cadb",
+        "chatSessionId": "sess_94412a68-0d4b-4d0a-98c4-5ceaac5b0415",
+        "timestamp": 1796253545942
+      }
+    ]
+  }
+}

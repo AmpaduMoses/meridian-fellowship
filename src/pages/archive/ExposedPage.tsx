@@ -8,7 +8,7 @@ import {
   Pentagram,
 } from '../../components/archive/Atmosphere'
 import { Lightbox } from '../../components/Lightbox/Lightbox'
-import { pinPoint, knotPoint } from '../../components/archive/Exposed/wall'
+import { hubPoint, pinPoint, knotPoint } from '../../components/archive/Exposed/wall'
 import { Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { Exhibit } from '../../components/archive/PageShell/Exhibit'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
@@ -51,7 +51,7 @@ function Pinned({ id, children }: { id: WallPinId; children: ReactNode }) {
     '--tilt': `${pin.tilt}deg`,
   } as CSSProperties
   return (
-    <li className="am-exposed__pinned" style={style}>
+    <li className={id === 'sameMan' ? 'am-exposed__pinned am-exposed__pinned--hub' : 'am-exposed__pinned'} style={style}>
       <span className="am-exposed__pin" aria-hidden="true" />
       {children}
     </li>
@@ -110,9 +110,7 @@ function SameManCard() {
 
 function ThreadKnot() {
   const { found } = useShards()
-  const from = findPin('c1984')
-  const to = findPin('c2009')
-  const point = knotPoint(from, to)
+  const point = knotPoint(findPin('sameMan'), findPin('c1984'), findPin('c2009'))
   const label = found.has(THREAD_KNOT.panelId) ? THREAD_KNOT.labelRecovered : THREAD_KNOT.label
   const style = { '--kx': `${point.x}%`, '--ky': `${point.y}%` } as CSSProperties
   return (
@@ -158,7 +156,7 @@ export default function ExposedPage() {
           >
             {THREADS.map((thread) => {
               const a = pinPoint(findPin(thread.from))
-              const b = pinPoint(findPin(thread.to))
+              const b = hubPoint(findPin(thread.to))
               return (
                 <line
                   key={`${thread.from}-${thread.to}`}

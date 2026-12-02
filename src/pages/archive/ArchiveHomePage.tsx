@@ -4,11 +4,10 @@ import { BloodDripsBottom } from '../../components/archive/Atmosphere'
 import { Lightbox } from '../../components/Lightbox/Lightbox'
 import { SigilDivider, Scripture } from '../../components/archive/Ornaments'
 import { useMember } from '../../components/archive/Member/MemberContext'
-import { PageHeading } from '../../components/archive/PageShell/PageHeading'
+import { Motto } from '../../components/archive/Motto'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { useShards } from '../../components/archive/Shards/ShardsContext'
 import { StainedWindow } from '../../components/archive/StainedWindow/StainedWindow'
-import { FILES } from '../../content/archive/lore'
 import { HOME, fillName } from '../../content/archive/home'
 import { VERSES } from '../../content/archive/verses'
 import { cx } from '../../features/archive/cx'
@@ -16,8 +15,6 @@ import { windowProgress } from '../../features/archive/rules/shatteredWindow'
 import { archivePath } from '../../features/archive/routes'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ArchiveHomePage.css'
-
-const ROOMS = FILES.slice(0, 7)
 
 type Twin = (typeof HOME.twins.items)[number]
 
@@ -43,7 +40,6 @@ export default function ArchiveHomePage() {
           className={cx('am-light-flood am-home__hero-light', restored && 'am-home__lit')}
         />
         <div className="am-home__window-wrap">
-          <div className="am-stone-floor am-home__floor" aria-hidden="true" />
           <StainedWindow found={found} restored={restored} className="am-home__window" />
           <BloodDripsBottom seed={19} count={10} opacity={0.4} />
           <div className="am-fog am-home__fog" aria-hidden="true" />
@@ -55,7 +51,9 @@ export default function ArchiveHomePage() {
           <p className="am-home__intro">{HOME.intro}</p>
 
           <div className="am-fade-line am-home__title-block" style={delay(HOME.titleDelay)}>
-            <PageHeading eyebrow="" title={HOME.title} className="am-home__heading" />
+            <section className="am-home__motto">
+              <Motto />
+            </section>
             <div className="am-home__lines">
               {HOME.lines.map((line) => (
                 <p key={line}>{fillName(line, fullName)}</p>
@@ -66,35 +64,12 @@ export default function ArchiveHomePage() {
             {HOME.seatLine.text}
           </p>
 
-          <SigilDivider />
+          <p className="am-home__members">{HOME.memberLine}</p>
+          <Link to={archivePath('archives')} className="am-btn-rite am-home__desk">
+            {HOME.deskLink}
+          </Link>
 
-          <ol className="am-home__rooms">
-            {ROOMS.map((room) => (
-              <li key={room.to} className="am-home__room">
-                <Link to={room.to} className="am-home__room-link">
-                  <svg viewBox="0 0 40 64" className="am-home__arch" aria-hidden="true">
-                    <path
-                      d="M3 62V34A34 34 0 0 1 20 4.6A34 34 0 0 1 37 34V62Z"
-                      fill="var(--am-abyss)"
-                      stroke="var(--am-gold)"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M7.5 62V34.5A29 29 0 0 1 20 10.5A29 29 0 0 1 32.5 34.5V62"
-                      fill="none"
-                      stroke="var(--am-gold)"
-                      strokeOpacity="0.6"
-                      strokeWidth="0.6"
-                    />
-                    <circle cx="29" cy="42" r="1.1" fill="var(--am-gold-bright)" />
-                  </svg>
-                  <span className="am-home__room-file">File {room.file}</span>
-                  <span className="am-home__room-title">{room.title}</span>
-                  <span className="am-home__room-note">{room.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <SigilDivider />
 
           <div className="am-home__twins">
             {HOME.twins.items.map((item) => (

@@ -37,6 +37,10 @@
   border-radius: 50%;
 }
 
+.am-root .am-camera__loader {
+  margin-top: 0.75rem;
+}
+
 .am-root .am-camera__guide,
 .am-root .am-camera__status,
 .am-root .am-camera__message {

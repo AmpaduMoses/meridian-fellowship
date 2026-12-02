@@ -70,6 +70,14 @@
   font-size: 0.875rem;
 }
 
+.am-root .am-shepherds__caption {
+  margin: 3rem 0 0;
+  text-align: center;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: var(--am-foreground);
+}
+
 .am-root .am-shepherds__divider {
   margin-top: 6rem;
 }

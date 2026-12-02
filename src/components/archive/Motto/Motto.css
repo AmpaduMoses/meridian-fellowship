@@ -1,0 +1,99 @@
+.am-root .am-motto {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18rem;
+  padding: 3.5rem 1rem;
+  background: #0b0708;
+}
+
+.am-root .am-motto__img {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dims the photo so bone text keeps well over 4.5:1 contrast. */
+.am-root .am-motto__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 7, 8, 0.88) 0%,
+    rgba(11, 7, 8, 0.78) 50%,
+    rgba(11, 7, 8, 0.92) 100%
+  );
+}
+
+.am-root .am-motto__streaks {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.am-root .am-motto__drips {
+  z-index: -2;
+}
+
+.am-root .am-motto__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.am-root .am-motto__text {
+  max-width: 56rem;
+  text-align: center;
+  outline-offset: 0.75rem;
+  cursor: default;
+}
+
+.am-root .am-motto__text:focus-visible {
+  outline: 2px solid var(--am-gold-bright, #c9a64d);
+}
+
+.am-root .am-motto__latin {
+  margin: 0;
+  font-family: var(--am-font-motto);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1rem + 4.2vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #e8e0d0;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+.am-root .am-motto__english {
+  margin: 1.25rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #e8e0d0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.am-root .am-motto__text:hover .am-motto__english,
+.am-root .am-motto__text:focus .am-motto__english,
+.am-root .am-motto__text:focus-within .am-motto__english {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-motto__english {
+    transition: none;
+  }
+}

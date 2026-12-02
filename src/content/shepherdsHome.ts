@@ -75,10 +75,10 @@ export const lifePhotos: readonly LifePhoto[] = [
     label: 'Summer baptisms',
     caption:
       'Calloway Pond, June. Eleven new members went into the water this year. Pastor Elias says the pond has never once been too cold.',
-    image: '/images/shepherd-1958-crane.webp',
-    alt: 'A baptism at the river, with Rev. Silas Crane',
-    width: 1122,
-    height: 1402,
+    image: '/images/life-baptism.webp',
+    alt: 'Members of the fellowship being baptised in Calloway Pond in summer',
+    width: 1536,
+    height: 1024,
   },
   {
     label: 'Founding Day',

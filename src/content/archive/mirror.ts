@@ -66,6 +66,8 @@ export const CAMERA_COPY = {
   guide: 'Make the sign of the cross, slowly, in front of the mirror.',
   /** Status text while the camera runs. */
   status: 'Camera on. Nothing is recorded or sent.',
+  /** Label of the pentagram loader while the hand tracker loads. */
+  loading: 'Loading the mirror',
   /** Accessible label of the video preview. */
   previewLabel: 'Live camera preview, shown only on this device',
   /** Polite live-region messages for each failure. Each points back to the four lights. */

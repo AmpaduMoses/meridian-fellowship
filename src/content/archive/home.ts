@@ -11,31 +11,27 @@ export interface FadingLine {
 }
 
 export const HOME = {
-  metaTitle: 'Tenebrae in Luce',
+  metaTitle: 'Et tenebrae in luce lucent',
   metaDescription:
     'The door you came through is gone. A shattered six-panel window, and six shards hidden in the rooms of the archive.',
   /** Rendered above the title. */
   intro:
     "Shattered outward, from the inside, in 2003. The window on the church's public site is a replica.",
-  title: 'TENEBRAE IN LUCE',
   /** Delay (seconds) of the block holding the title and the first two lines. */
   titleDelay: 0.2,
   /** Lines fading in with the title. `{fullName}` is replaced by the visitor's name. */
   lines: ['The door you came through is gone.', 'You were expected, {fullName}.'],
   /** The closing line, fading in later. */
   seatLine: { text: 'We have kept your seat since 1906.', delay: 3 } satisfies FadingLine,
-  /** Framed dark twins shown below the doorways. */
+  /** Member count line shown under the intro lines. */
+  memberLine: '114,204 souls bound. None released.',
+  /** The one link from the home to the Archives page. */
+  deskLink: "Begin at the archivist's desk →",
+  /** Framed photo shown below the intro lines. */
   twins: {
     viewLabel: 'View full image:',
     closeLabel: 'Close image',
     items: [
-      {
-        image: '/images/window-dark.webp',
-        width: 2400,
-        height: 654,
-        alt: 'The six-panel window as it stands in the archive: the glass dark, the figures turned away.',
-        caption: 'The window, as it is kept here.',
-      },
       {
         image: '/images/congregation-dark.webp',
         width: 1600,

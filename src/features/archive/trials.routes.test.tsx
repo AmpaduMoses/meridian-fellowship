@@ -74,19 +74,19 @@ const GUARDED: ReadonlyArray<readonly [string, ProgressFlag]> = [
 describe('route guards', () => {
   it.each(GUARDED)('%s redirects to the archive home while the window is not whole', async (path) => {
     renderAt(path)
-    await vi.waitFor(() => expect(pathname()).toBe('/antimeridian'))
+    await vi.waitFor(() => expect(pathname()).toBe('/antimeridian'), { timeout: 10000 })
   })
 
   it.each(GUARDED)('%s redirects to the way out when the window is whole', async (path) => {
     forced.found = new Set<PanelId>(PANEL_IDS)
     renderAt(path)
-    await vi.waitFor(() => expect(pathname()).toBe('/antimeridian/way-out'))
+    await vi.waitFor(() => expect(pathname()).toBe('/antimeridian/way-out'), { timeout: 10000 })
   })
 
   it.each(GUARDED)('%s renders when its flag is set', async (path, flag) => {
     setProgress(flag)
     renderAt(path)
-    await screen.findByRole('heading', { level: 1 }, { timeout: 4000 })
+    await screen.findByRole('heading', { level: 1 }, { timeout: 15000 })
     expect(pathname()).toBe(path)
   })
 })

@@ -136,20 +136,56 @@
   bottom: 1rem;
 }
 
-.am-root .am-leave {
+.am-root .am-escape {
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
 }
 
-.am-root .am-leave:focus-visible {
+.am-root .am-escape:focus-visible,
+.am-root .am-escape-panel__close:focus-visible {
   outline: 2px solid var(--am-gold-bright);
   outline-offset: 2px;
 }
 
+.am-root .am-escape-panel {
+  position: fixed;
+  bottom: 4.5rem;
+  left: 50%;
+  z-index: 40;
+  width: min(22rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  padding: 1rem;
+  text-align: center;
+  color: var(--am-foreground);
+  border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
+  border-radius: 2px;
+  background-color: color-mix(in oklab, var(--am-abyss) 96%, transparent);
+}
+
+.am-root .am-escape-panel p {
+  margin: 0 0 0.5rem;
+}
+
+.am-root .am-escape-panel__count {
+  font-family: var(--am-font-type);
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-escape-panel__close {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  font-family: var(--am-font-type);
+  color: var(--am-foreground);
+  cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
+  border-radius: 2px;
+  background: transparent;
+}
+
 @media (max-width: 30rem) {
-  .am-root .am-leave {
+  .am-root .am-escape {
     padding: 0.5rem 0.5rem;
     font-size: 0.75rem;
   }

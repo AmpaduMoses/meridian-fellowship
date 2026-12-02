@@ -1,0 +1,112 @@
+.am-pentagram-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--am-primary);
+}
+
+.am-pentagram-loader__stage {
+  position: relative;
+  width: var(--pl-size, 160px);
+  height: var(--pl-size, 160px);
+}
+
+.am-pentagram-loader__star,
+.am-pentagram-loader__sigil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.am-pentagram-loader__star {
+  transition: opacity var(--pl-settle, 700ms) ease-in-out;
+}
+
+.am-pentagram-loader__sigil {
+  inset: 25% 0 auto;
+  height: auto;
+  color: var(--am-foreground);
+  opacity: 0;
+  transition: opacity var(--pl-settle, 700ms) ease-in-out;
+}
+
+.am-pentagram-loader__stroke {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: am-pentagram-draw 400ms ease-in-out forwards;
+}
+
+.am-pentagram-loader__point {
+  fill: var(--am-foreground);
+  font-family: var(--am-font-label);
+  font-size: 4.2px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: am-pentagram-label 800ms ease-out forwards;
+}
+
+.am-pentagram-loader__text {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--am-muted-foreground);
+}
+
+.am-pentagram-loader[data-done='true'] .am-pentagram-loader__star {
+  opacity: 0;
+}
+
+.am-pentagram-loader[data-done='true'] .am-pentagram-loader__sigil {
+  opacity: 1;
+}
+
+@keyframes am-pentagram-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes am-pentagram-label {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* Reduced motion: a fully drawn, static star and an instant settle. */
+@media (prefers-reduced-motion: reduce) {
+  .am-pentagram-loader__stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .am-pentagram-loader__point {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .am-pentagram-loader__star,
+  .am-pentagram-loader__sigil {
+    transition: none;
+  }
+}
+
+.am-pentagram-loader[data-reduced='true'] .am-pentagram-loader__stroke {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+.am-pentagram-loader[data-reduced='true'] .am-pentagram-loader__point {
+  animation: none;
+  opacity: 0.4;
+}
+
+.am-pentagram-loader[data-reduced='true'] .am-pentagram-loader__star,
+.am-pentagram-loader[data-reduced='true'] .am-pentagram-loader__sigil {
+  transition: none;
+}

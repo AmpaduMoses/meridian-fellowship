@@ -33,17 +33,12 @@
   position: relative;
 }
 
-.am-root .am-home__floor {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 18.6%;
-}
-
 .am-root .am-home__window {
   position: relative;
   display: block;
   margin: 0 auto;
-  width: min(96vw, 118svh);
+  width: 100%;
+  max-width: 120rem;
 }
 
 .am-root .am-home__fog {
@@ -83,10 +78,6 @@
   margin: 0;
 }
 
-.am-root .am-home__heading .am-heading__eyebrow {
-  display: none;
-}
-
 .am-root .am-home__lines {
   margin-top: 2rem;
   font-family: var(--am-font-type);
@@ -104,66 +95,20 @@
   font-size: 1.4rem;
 }
 
-.am-root .am-home__rooms {
-  list-style: none;
-  padding: 0;
-  margin: 3rem 0 0;
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 3rem 1.5rem;
+.am-root .am-home__motto {
+  margin: 0;
 }
 
-.am-root .am-home__room {
-  width: 10rem;
-}
-
-.am-root .am-home__room-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
-
-.am-root .am-home__arch {
-  height: 10rem;
-  width: auto;
-  overflow: visible;
-  transition: transform 300ms ease;
-}
-
-.am-root .am-home__room-link:hover .am-home__arch,
-.am-root .am-home__room-link:focus-visible .am-home__arch {
-  transform: translateY(-4px);
-}
-
-.am-root .am-home__room-file {
-  margin-top: 1rem;
-  font-size: 0.875rem;
-  color: var(--am-gold-bright);
-}
-
-.am-root .am-home__room-title {
-  margin-top: 0.25rem;
-  font-size: 1.9rem;
-  line-height: 1.15;
-  transition: color 200ms ease;
-}
-
-.am-root .am-home__room-link:hover .am-home__room-title,
-.am-root .am-home__room-link:focus-visible .am-home__room-title {
-  color: var(--am-gold-bright);
-}
-
-.am-root .am-home__room-note {
-  margin-top: 0.75rem;
+.am-root .am-home__members {
+  margin: 2rem 0 0;
   font-family: var(--am-font-type);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
   color: var(--am-muted-foreground);
+}
+
+.am-root .am-home__desk {
+  margin-top: 1.5rem;
 }
 
 .am-root .am-home__reset {
@@ -301,8 +246,7 @@
 @media (prefers-reduced-motion: reduce) {
   .am-root .am-home__hero-light,
   .am-root .am-home__door-light,
-  .am-root .am-home__leaf,
-  .am-root .am-home__arch {
+  .am-root .am-home__leaf {
     transition: none;
     transition-delay: 0s;
   }
@@ -330,7 +274,9 @@
 .am-root .am-home__twins {
   display: grid;
   gap: 2rem;
-  margin-top: 3rem;
+  margin: 3rem auto 0;
+  width: 100%;
+  max-width: 420px;
 }
 
 .am-root .am-home__twin {

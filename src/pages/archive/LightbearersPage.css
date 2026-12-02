@@ -168,8 +168,13 @@
 }
 
 .am-root .am-lightbearers__heading {
+  margin-top: 1.6em;
   font-family: var(--am-font-label);
   color: var(--am-gold-bright);
+}
+
+.am-root .am-lightbearers__entries > div:first-child > .am-lightbearers__heading {
+  margin-top: 0;
 }
 
 .am-root .am-lightbearers__entry {
@@ -192,7 +197,7 @@
 }
 
 .am-root .am-lightbearers__note-heading {
-  margin: 0;
+  margin: 1.6em 0 0;
   font-family: var(--am-font-label);
   font-size: 1rem;
   text-decoration: underline;
@@ -200,23 +205,27 @@
 }
 
 .am-root .am-lightbearers__note-text {
-  margin: 0.5rem 0 0;
+  margin: 1.1em 0 0;
   font-size: 1.125rem;
   white-space: pre-line;
 }
 
 .am-root .am-lightbearers__note-body .am-lightbearers__note-text {
-  margin-top: 0.9rem;
+  margin-top: 1.1em;
 }
 
 .am-root .am-lightbearers__note-list {
-  margin: 0.9rem 0 0;
+  margin: 1.1em 0 0;
   padding-left: 1.25rem;
   font-size: 1.125rem;
 }
 
 .am-root .am-lightbearers__note-list li + li {
-  margin-top: 0.75rem;
+  margin-top: 1.1em;
+}
+
+.am-root .am-lightbearers__note > :first-child {
+  margin-top: 0;
 }
 
 .am-root .am-lightbearers__note-list--dated {

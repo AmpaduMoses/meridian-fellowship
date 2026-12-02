@@ -39,6 +39,11 @@
   height: auto;
 }
 
+.am-atmo-fingerprint {
+  width: 1.75rem;
+  height: auto;
+}
+
 .am-atmo-pentagram {
   width: 100%;
   height: 100%;

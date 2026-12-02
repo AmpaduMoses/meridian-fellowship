@@ -161,6 +161,34 @@
   color: #7a1010;
 }
 
+/* Atmosphere: confined to the sheet's padding (edges and corners), never in the text column. */
+.am-root .am-trial-drips {
+  top: 0;
+  height: 1.6rem;
+}
+.am-root .am-trial--lucia .am-trial-drips {
+  height: 2rem;
+}
+.am-root .am-trial-splat {
+  inset: auto;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.am-root .am-trial-splat--tr {
+  top: 0;
+  right: 0;
+}
+.am-root .am-trial-splat--bl {
+  bottom: 0;
+  left: 0;
+}
+.am-root .am-trial-print {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  width: 1.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .am-root .am-trial__option {
     transition: none;

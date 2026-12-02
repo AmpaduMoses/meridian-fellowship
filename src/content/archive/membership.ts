@@ -3,6 +3,8 @@
  * run (e.g. "not required.") in red. The only input is a made-up full name.
  */
 
+import { MOTTO } from './motto'
+
 export interface MembershipListLine {
   text: string;
   /** Optional trailing run shown in red. */
@@ -47,7 +49,7 @@ export const membershipContent: MembershipContent = {
   cardLabel: 'Member',
   cardNumber: 'Member No. 114204',
   cardReceivedBy: 'Received by: L.B.',
-  cardMotto: 'Tenebrae in Luce',
+  cardMotto: MOTTO.cardLine,
   sealLabel: 'Bound',
   issuedAnnouncement: 'Card issued',
 };

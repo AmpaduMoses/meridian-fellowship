@@ -10,9 +10,12 @@ import {
   rememberContentNote,
 } from '../../components/archive/ContentNote/contentNoteStorage'
 
+import { useFavicon } from './useFavicon'
+
 const BODY_CLASS = 'am-body'
 
 export function ArchiveLayout() {
+  useFavicon()
   const { pathname, hash } = useLocation()
   const [seedName] = useState<string | undefined>(() => readPlayerName())
   const [noteOpen, setNoteOpen] = useState<boolean>(() => !hasSeenContentNote())

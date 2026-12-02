@@ -79,7 +79,7 @@
   margin: 0.75rem 0 0;
 }
 
-/* SAME_MAN card: paper only. No glass, glow, shard or control. */
+/* SAME_MAN card (the hub): paper only. No glass, glow, shard or control. */
 .am-root .am-exposed__same-man {
   padding: 2rem 1.25rem 1.25rem;
   border-radius: 2px;
@@ -142,7 +142,7 @@
 
 @media (min-width: 1024px) {
   .am-root .am-exposed__wall {
-    aspect-ratio: 16 / 15;
+    aspect-ratio: 4 / 5;
   }
 
   .am-root .am-exposed__threads {
@@ -235,4 +235,11 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 1024px) {
+  /* The hub sits above the threads so they run beneath it to its centre. */
+  .am-root .am-exposed__pinned--hub {
+    z-index: 25;
+  }
 }
