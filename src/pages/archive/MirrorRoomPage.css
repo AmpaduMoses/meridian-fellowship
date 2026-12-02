@@ -1,0 +1,186 @@
+.am-root .am-mirror {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+  text-align: center;
+}
+
+.am-root .am-mirror__frame {
+  position: relative;
+  width: 18rem;
+  margin-top: 4rem;
+  padding: 1.25rem;
+  border-radius: 50%;
+  box-shadow: var(--am-shadow-deep);
+}
+
+.am-root .am-mirror__inner {
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--am-abyss);
+}
+
+.am-root .am-mirror__rim {
+  padding: 0.25rem;
+  border-radius: 50%;
+}
+
+.am-root .am-mirror__glass {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 35% 25%,
+    color-mix(in oklab, var(--am-foreground) 22%, var(--am-abyss)),
+    color-mix(in oklab, var(--am-primary) 10%, var(--am-abyss)) 55%,
+    var(--am-abyss)
+  );
+  box-shadow: inset 0 0 60px var(--am-abyss);
+}
+
+.am-root .am-mirror__sheen {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  width: 50%;
+  height: 100%;
+  transform: rotate(12deg);
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--am-foreground) 10%, transparent),
+    transparent
+  );
+}
+
+.am-root .am-mirror__light {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--am-foreground);
+  cursor: pointer;
+}
+
+.am-root .am-mirror__light:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+.am-root .am-mirror__dot {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--am-foreground);
+  box-shadow:
+    0 0 10px 3px var(--am-foreground),
+    0 0 38px 14px color-mix(in oklab, var(--am-candle) 65%, transparent);
+  transition:
+    width 0.5s,
+    height 0.5s,
+    background-color 0.5s,
+    box-shadow 0.5s;
+}
+
+.am-root .am-mirror__light:hover .am-mirror__dot:not(.is-lit) {
+  width: 1rem;
+  height: 1rem;
+}
+
+.am-root .am-mirror__dot.is-lit {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--am-candle);
+  box-shadow:
+    0 0 14px 5px var(--am-candle),
+    0 0 46px 18px color-mix(in oklab, var(--am-candle) 70%, transparent);
+}
+
+.am-root .am-mirror__light-label {
+  margin-top: 0.5rem;
+  font-family: var(--am-font-type);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
+}
+
+.am-root .am-mirror__order {
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-mirror__order-hint {
+  max-width: 36rem;
+  margin-top: 3.5rem;
+  font-family: var(--am-font-type);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--am-foreground) 90%, transparent);
+}
+
+.am-root .am-mirror__no-camera {
+  margin-top: 1.5rem;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-mirror__status {
+  min-height: 1.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-blood-text);
+}
+
+.am-root .am-mirror__reset {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  font-family: var(--am-font-type);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--am-muted-foreground);
+  cursor: pointer;
+  text-underline-offset: 4px;
+  transition: color 0.18s;
+}
+
+.am-root .am-mirror__reset:hover {
+  color: var(--am-gold-bright);
+  text-decoration: underline;
+}
+
+.am-root .am-mirror__reset:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-mirror__frame {
+    width: 24rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-mirror__dot,
+  .am-root .am-mirror__reset {
+    transition: none;
+  }
+}

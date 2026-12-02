@@ -1,0 +1,416 @@
+/* Brand */
+.am-root .am-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  color: var(--am-foreground);
+  text-decoration: none;
+}
+
+.am-root .am-brand__sigil {
+  height: 2.5rem;
+  width: auto;
+  flex-shrink: 0;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-brand__divider {
+  width: 1px;
+  height: 3rem;
+  flex-shrink: 0;
+  background-color: var(--am-gold);
+}
+
+.am-root .am-brand__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.am-root .am-brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--am-font-display);
+  font-size: 1.875rem;
+  line-height: 1;
+  color: var(--am-foreground);
+}
+
+.am-root .am-brand__tagline {
+  margin-top: 0.375rem;
+  font-family: var(--am-font-label);
+  font-size: 0.875rem;
+  color: var(--am-gold-bright);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-brand__name {
+    font-size: 2.25rem;
+  }
+
+  .am-root .am-brand__tagline {
+    font-size: 1rem;
+  }
+}
+
+/* Scene */
+.am-root .am-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.am-root .am-scene--top {
+  top: 0;
+  height: min(100svh, 64rem);
+}
+
+.am-root .am-scene--rise {
+  bottom: 0;
+  height: min(85svh, 52rem);
+}
+
+.am-root .am-scene__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.am-root .am-scene__img--mirror {
+  transform: scaleX(-1);
+}
+
+.am-root .am-scene__placeholder {
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    color-mix(in oklab, var(--am-primary) 22%, var(--am-abyss)),
+    var(--am-abyss) 80%
+  );
+}
+
+.am-root .am-scene--rise .am-scene__placeholder {
+  background-image: radial-gradient(
+    ellipse 90% 70% at 50% 100%,
+    color-mix(in oklab, var(--am-primary) 22%, var(--am-abyss)),
+    var(--am-abyss) 80%
+  );
+}
+
+.am-root .am-scene__calm {
+  position: absolute;
+  inset: 0;
+}
+
+/* Fixed controls: Sound_Toggle and Leave_Control (the Shard_Counter holds the bottom-right). */
+.am-root .am-float {
+  position: fixed;
+  left: 1rem;
+  z-index: 30;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  font-family: var(--am-font-type);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  color: var(--am-foreground);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
+  border-radius: 2px;
+  background-color: color-mix(in oklab, var(--am-abyss) 88%, transparent);
+}
+
+.am-root .am-float:hover {
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-sound-toggle {
+  bottom: 1rem;
+}
+
+.am-root .am-leave {
+  bottom: 4rem;
+}
+
+/* Shell */
+.am-root.am-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow-x: clip;
+  background-color: var(--am-background);
+  color: var(--am-foreground);
+  font-family: var(--am-font-sans);
+}
+
+.am-root .am-skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  transform: translateY(-120%);
+  background-color: var(--am-abyss);
+  color: var(--am-foreground);
+  border: 1px solid var(--am-gold-bright);
+  font-family: var(--am-font-type);
+  text-decoration: none;
+}
+
+.am-root .am-skip-link:focus {
+  transform: translateY(0.5rem);
+}
+
+/* Header */
+.am-root .am-header {
+  position: relative;
+  z-index: 20;
+  background-color: color-mix(in oklab, var(--am-background) 75%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.am-root .am-header__inner {
+  display: flex;
+  max-width: 80rem;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.am-root .am-header__rule {
+  margin: 0 1rem;
+}
+
+.am-root .am-nav {
+  display: flex;
+  width: 100%;
+  gap: 1.75rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--am-font-type);
+  font-size: 15px;
+}
+
+.am-root .am-nav__link,
+.am-root .am-footer__link {
+  color: color-mix(in oklab, var(--am-foreground) 90%, transparent);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  transition: color 150ms ease;
+}
+
+.am-root .am-nav__link:hover,
+.am-root .am-nav__link--active,
+.am-root .am-footer__link:hover,
+.am-root .am-footer__link--active {
+  color: var(--am-gold-bright);
+}
+
+@media (min-width: 1280px) {
+  .am-root .am-nav {
+    width: auto;
+    gap: 2rem;
+  }
+}
+
+/* Main */
+.am-root .am-main {
+  position: relative;
+  isolation: isolate;
+  z-index: 10;
+  flex: 1;
+}
+
+/* Atmosphere overlays */
+.am-root .am-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.am-root .am-overlay--clip {
+  overflow: hidden;
+}
+
+.am-root .am-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--am-candle) 70%, transparent);
+}
+
+/* Footer */
+.am-root .am-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--am-border);
+  background-color: var(--am-abyss);
+}
+
+.am-root .am-footer__inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.am-root .am-footer__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-footer__grid {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .am-root .am-footer__disclaimer {
+    justify-self: end;
+  }
+}
+
+.am-root .am-footer__address,
+.am-root .am-footer__schedule,
+.am-root .am-footer__disclaimer,
+.am-root .am-footer__copyright {
+  font-family: var(--am-font-type);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.am-root .am-footer__address {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
+}
+
+.am-root .am-footer__schedule {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-footer__rooms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2.5rem;
+  align-self: start;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+}
+
+.am-root .am-footer__link {
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-footer__disclaimer {
+  max-width: 28rem;
+  font-size: 0.875rem;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-footer__rule {
+  margin-top: 3rem;
+  width: 100%;
+}
+
+.am-root .am-footer__copyright {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--am-muted-foreground);
+}
+
+/* PageHeading */
+.am-root .am-heading {
+  display: flex;
+  max-width: 48rem;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.am-root .am-heading__eyebrow {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-heading__title {
+  margin: 1rem 0 0;
+  font-family: var(--am-font-display);
+  font-weight: 400;
+  font-size: 3.75rem;
+  line-height: 1.05;
+}
+
+.am-root .am-heading__intro {
+  max-width: 42rem;
+  margin: 1.75rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-heading__title {
+    font-size: 4.5rem;
+  }
+
+  .am-root .am-heading__intro {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-heading__title {
+    font-size: 6rem;
+  }
+}
+
+/* Exhibit (the card surface comes from .am-exhibit in antimeridian.css) */
+.am-root .am-exhibit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.am-root .am-exhibit-card__label {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 0.875rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-exhibit-card__title {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-display);
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.am-root .am-exhibit-card__body {
+  margin-top: 0.75rem;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-exhibit-card__body > * + * {
+  margin-top: 0.75rem;
+}

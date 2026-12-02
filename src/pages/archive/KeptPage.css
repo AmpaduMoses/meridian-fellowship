@@ -1,0 +1,97 @@
+﻿.am-root .am-kept {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.am-root .am-kept__paper {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  padding: 0.75rem;
+  border-radius: 2px;
+  transform: rotate(-0.5deg);
+}
+.am-root .am-kept__border {
+  border: 4px double color-mix(in oklch, var(--am-ink) 70%, transparent);
+  padding: 3rem 1.5rem;
+  color: var(--am-ink);
+}
+@media (min-width: 640px) {
+  .am-root .am-kept__border {
+    padding: 4rem 3.5rem;
+  }
+}
+.am-root .am-kept__sigil {
+  display: block;
+  height: 3rem;
+  margin: 0 auto;
+  color: var(--am-primary);
+}
+.am-root .am-kept__label {
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: color-mix(in oklch, var(--am-ink) 80%, transparent);
+  margin: 0;
+}
+.am-root .am-kept__org { margin-top: 1.5rem; }
+.am-root .am-kept__title {
+  font-family: var(--am-font-display);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  margin: 1rem 0 0;
+}
+.am-root .am-kept__rule { max-width: 24rem; margin: 2rem auto 0; }
+.am-root .am-kept__awarded { margin-top: 2rem; }
+.am-root .am-kept__name {
+  font-family: var(--am-font-display);
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1;
+  color: var(--am-primary);
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+.am-root .am-kept__number { margin-top: 0.75rem; }
+.am-root .am-kept__thanks {
+  font-family: var(--am-font-type);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: 28rem;
+  margin: 2.5rem auto 0;
+}
+.am-root .am-kept__bound { color: var(--am-primary); }
+.am-root .am-kept__joined {
+  display: block;
+  margin-top: 1.5rem;
+  font-family: var(--am-font-type);
+  font-size: 1rem;
+}
+.am-root .am-kept__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in oklch, var(--am-ink) 40%, transparent);
+  text-align: left;
+}
+.am-root .am-kept__seal {
+  width: 7rem;
+  height: 7rem;
+  transform: rotate(-12deg);
+}
+@media (min-width: 640px) {
+  .am-root .am-kept__seal { width: 8rem; height: 8rem; }
+}
+.am-root .am-kept__seal-text {
+  font-family: var(--am-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.am-root .am-kept__return { margin-top: 3.5rem; }

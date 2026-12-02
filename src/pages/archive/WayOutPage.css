@@ -1,0 +1,137 @@
+/* The Way Out hub. Uses --am-* tokens from styles/antimeridian.css. */
+
+.am-root .am-wayout {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+
+@media (min-width: 64rem) {
+  .am-root .am-wayout {
+    padding: 6rem 2.5rem;
+  }
+}
+
+.am-root .am-wayout__grid {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .am-root .am-wayout__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .am-root .am-wayout__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.am-root .am-wayout__item {
+  margin: 0;
+}
+
+.am-root .am-wayout__door {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  margin: 0 auto;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.am-root .am-wayout__arch {
+  padding: 0.5rem;
+  box-shadow: var(--am-shadow-deep);
+  clip-path: polygon(0 100%, 0 25%, 50% 0, 100% 25%, 100% 100%);
+}
+
+.am-root .am-wayout__arch--lit {
+  box-shadow: 0 0 50px color-mix(in oklab, var(--am-candle) 28%, transparent);
+}
+
+.am-root .am-wayout__leaf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 1.5rem;
+  border: 1px solid var(--am-gold);
+  transition: transform 500ms ease;
+}
+
+.am-root .am-wayout__leaf--lit {
+  align-items: center;
+  background-image: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in oklab, var(--am-candle) 48%, var(--am-paper)),
+    color-mix(in oklab, var(--am-gold) 38%, var(--am-paper-stain))
+  );
+}
+
+.am-root .am-wayout__knob {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-bottom: 4rem;
+  border-radius: 50%;
+}
+
+.am-root .am-wayout__script {
+  margin: 0;
+  text-align: center;
+  transform: rotate(-6deg);
+}
+
+.am-root .am-wayout__number {
+  margin: 1.25rem 0 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-wayout__title {
+  margin: 0.5rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--am-foreground);
+}
+
+.am-root a.am-wayout__door:hover .am-wayout__leaf,
+.am-root a.am-wayout__door:focus-visible .am-wayout__leaf {
+  transform: translateY(-0.25rem);
+}
+
+.am-root .am-wayout__door--sealed {
+  cursor: not-allowed;
+}
+
+.am-root .am-wayout__door--sealed .am-wayout__arch {
+  filter: brightness(0.55) saturate(0.7);
+}
+
+.am-root .am-wayout__sealed {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-wayout__leaf {
+    transition: none;
+  }
+
+  .am-root a.am-wayout__door:hover .am-wayout__leaf,
+  .am-root a.am-wayout__door:focus-visible .am-wayout__leaf {
+    transform: none;
+  }
+}

@@ -1,0 +1,108 @@
+.am-root .am-shepherds {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.am-root .am-shepherds__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3.5rem 1.5rem;
+  margin: 5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-shepherds__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-shepherds__list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.am-root .am-shepherds__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.am-root .am-shepherds__frame {
+  width: 100%;
+  max-width: 14rem;
+}
+
+.am-root .am-shepherds__shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 33.333%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.am-root .am-shepherds__plaque {
+  position: relative;
+  width: 92%;
+  margin-top: -0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 2px;
+}
+
+.am-root .am-shepherds__name {
+  margin: 0;
+  font-family: var(--am-font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.am-root .am-shepherds__years {
+  margin: 0.125rem 0 0;
+  font-family: var(--am-font-label);
+  font-size: 0.875rem;
+}
+
+.am-root .am-shepherds__divider {
+  margin-top: 6rem;
+}
+
+.am-root .am-shepherds__hidden-line {
+  width: fit-content;
+  margin: 3rem auto 0;
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+  cursor: default;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-blood-text);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.am-root .am-shepherds__hidden-line:hover,
+.am-root .am-shepherds__hidden-line:focus-visible {
+  opacity: 1;
+}
+
+.am-root .am-shepherds__hidden-line:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-shepherds__hidden-line {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.am-root .am-shepherds__scripture {
+  margin-top: 3rem;
+}

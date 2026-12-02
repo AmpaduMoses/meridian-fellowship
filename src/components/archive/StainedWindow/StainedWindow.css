@@ -1,0 +1,82 @@
+.am-sw {
+  display: block;
+  overflow: visible;
+}
+
+.am-sw .am-sw-jags {
+  filter: drop-shadow(0 0 5px var(--am-blood));
+}
+
+/* Slow fades. Recovered parts wait briefly so the shard's arrival registers first. */
+.am-sw .am-sw-fade {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transition-delay: 0s;
+}
+
+.am-sw .am-sw-fade[data-on='true'] {
+  opacity: 1;
+  transition-delay: 0.95s;
+}
+
+.am-sw .am-sw-fade--bloom[data-on='true'] {
+  opacity: 0.85;
+}
+
+.am-sw .am-sw-fade--oculus {
+  transition-duration: 1.6s;
+  filter: drop-shadow(0 0 14px var(--am-glass-amber));
+}
+
+.am-sw .am-sw-fade--oculus[data-on='true'] {
+  transition-delay: 1.6s;
+}
+
+.am-sw .am-sw-fade--broken {
+  transition-duration: 0.8s;
+}
+
+/* Broken glass is visible by default and leaves when the panel is recovered. */
+.am-sw .am-sw-fade--broken[data-on='true'] {
+  transition-delay: 0s;
+}
+
+.am-sw .am-sw-fade--broken[data-on='false'] {
+  transition-delay: 0.95s;
+}
+
+.am-sw .am-sw-fade--glass {
+  transition-duration: 1.2s;
+}
+
+.am-sw .am-sw-fade--beam {
+  transition-duration: 1.6s;
+  mix-blend-mode: screen;
+}
+
+.am-sw .am-sw-fade--beam[data-on='true'] {
+  transition-delay: 1.1s;
+}
+
+/* Dust is dim until the window is restored. */
+.am-sw .am-sw-fade--dust {
+  opacity: 0.45;
+  transition-duration: 2s;
+}
+
+.am-sw .am-sw-fade--dust[data-on='true'] {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-sw .am-sw-fade,
+  .am-sw .am-sw-fade[data-on='true'] {
+    transition: none;
+  }
+
+  .am-sw .am-shard,
+  .am-sw .am-dust {
+    animation: none;
+  }
+}

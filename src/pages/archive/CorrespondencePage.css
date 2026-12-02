@@ -1,0 +1,469 @@
+.am-root .am-corr {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.am-root .am-corr__label {
+  margin: 0 0 1rem;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-corr__caption {
+  margin: 1.5rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-corr__right {
+  text-align: right;
+}
+
+.am-root .am-corr__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 4rem 2.5rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-corr__top {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+.am-root .am-corr__stack {
+  display: grid;
+  gap: 4rem;
+}
+
+/* Ruth's letter */
+.am-root .am-corr__ruth {
+  padding: 2.35rem 1.5rem;
+  font-family: var(--am-font-ruth);
+  font-size: 1.15rem;
+  line-height: 2.35rem;
+  transform: rotate(-0.6deg);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-corr__ruth {
+    padding-inline: 2.5rem;
+  }
+}
+
+.am-root .am-corr__ruth p {
+  margin: 0;
+}
+
+.am-root .am-corr__gap {
+  margin-top: 2.35rem;
+}
+
+.am-root .am-corr__indent {
+  text-indent: 2rem;
+}
+
+.am-root .am-corr__ruth-scripture {
+  margin-top: 2.5rem;
+}
+
+/* Earl's ledger */
+.am-root .am-corr__ledger {
+  padding: 1.75rem 1.25rem;
+  font-family: var(--am-font-type);
+  border-radius: 0.125rem;
+  transform: rotate(0.5deg);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-corr__ledger {
+    padding-inline: 1.75rem;
+  }
+}
+
+.am-root .am-corr__ledger-title {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-corr__scroll {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.am-root .am-corr__table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.am-root .am-corr__table th {
+  padding: 0.5rem 0.5rem;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  font-weight: 400;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+  border-top: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+  border-bottom: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+}
+
+.am-root .am-corr__table td {
+  padding: 0.75rem 0.5rem;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in oklab, var(--am-ink) 30%, transparent);
+}
+
+.am-root .am-corr__table th:first-child,
+.am-root .am-corr__table td:first-child {
+  padding-left: 0;
+}
+
+.am-root .am-corr__name,
+.am-root .am-corr__missed {
+  font-weight: 700;
+}
+
+.am-root .am-corr__missed {
+  color: var(--am-primary);
+}
+
+.am-root .am-corr__blot {
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--am-ink) 45%, transparent);
+  filter: blur(1.5px);
+}
+
+.am-root .am-corr__blot--wide {
+  width: 80%;
+}
+
+.am-root .am-corr__blot--narrow {
+  width: 60%;
+}
+
+/* Wren's letter */
+.am-root .am-corr__wren {
+  position: relative;
+  padding: 2.25rem 1.75rem;
+  font-family: var(--am-font-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  border-radius: 0.125rem;
+  transform: rotate(-0.4deg);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-corr__wren {
+    padding-inline: 2.5rem;
+  }
+}
+
+.am-root .am-corr__letterhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid color-mix(in oklab, var(--am-ink) 40%, transparent);
+}
+
+.am-root .am-corr__letter-sigil {
+  height: 2.25rem;
+  color: var(--am-ink);
+}
+
+.am-root .am-corr__church {
+  margin: 0.5rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 1.875rem;
+  line-height: 1.15;
+}
+
+.am-root .am-corr__address {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: color-mix(in oklab, var(--am-ink) 75%, transparent);
+}
+
+.am-root .am-corr__wren-body {
+  margin-top: 1.5rem;
+  font-style: italic;
+}
+
+.am-root .am-corr__wren-body p {
+  margin: 0 0 1rem;
+}
+
+.am-root .am-corr__sign-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.am-root .am-corr__signature {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  font-family: var(--am-font-script);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--am-ink);
+}
+
+.am-root .am-corr__flourish {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.75rem;
+  overflow: visible;
+}
+
+.am-root .am-corr__brass-seal {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: rotate(180deg);
+  box-shadow: var(--am-shadow-deep);
+}
+
+.am-root .am-corr__seal-sigil {
+  height: 2rem;
+  color: var(--am-ink);
+}
+
+.am-root .am-corr__ps {
+  margin: 1.25rem 0 0;
+  font-style: italic;
+}
+
+/* Sections */
+.am-root .am-corr__section {
+  margin-top: 5rem;
+}
+
+.am-root .am-corr__cover {
+  padding: 1rem;
+  background: color-mix(in oklab, var(--am-primary) 45%, var(--am-abyss));
+  border-radius: 0.25rem;
+  box-shadow: var(--am-shadow-deep);
+}
+
+.am-root .am-corr__edge {
+  padding: 0.75rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--am-paper) 0 2px,
+    var(--am-paper-stain) 2px 3px
+  );
+  box-shadow: inset 0 0 30px rgb(0 0 0 / 0.8);
+}
+
+.am-root .am-corr__binding {
+  background: var(--am-abyss);
+  border: 6px solid var(--am-abyss);
+  border-radius: 0.25rem;
+}
+
+.am-root .am-corr__notebook {
+  columns: 1;
+  column-gap: 3rem;
+  padding: 2rem 1.5rem;
+  font-family: var(--am-font-biro);
+  font-size: 1.7rem;
+  line-height: 1.25;
+  color: var(--am-biro);
+  border-radius: 0.125rem;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-corr__cover {
+    padding: 2rem;
+  }
+
+  .am-root .am-corr__edge {
+    padding: 1.5rem;
+  }
+
+  .am-root .am-corr__notebook {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-corr__notebook {
+    columns: 2;
+  }
+}
+
+.am-root .am-corr__entry {
+  margin-bottom: 2.25rem;
+  break-inside: avoid;
+}
+
+.am-root .am-corr__entry p {
+  margin: 0;
+}
+
+.am-root .am-corr__date {
+  display: inline-block;
+  margin-bottom: 0.5rem !important;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.am-root .am-corr__verse {
+  margin: 0 0 2rem;
+  padding-left: 1.25rem;
+  font-style: italic;
+  break-inside: avoid;
+}
+
+.am-root .am-corr__nowrap {
+  white-space: nowrap;
+}
+
+/* One place more: looks like the surrounding handwriting at rest. */
+.am-root .am-corr__inline-trigger {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.am-root .am-corr__divider {
+  margin-top: 6rem;
+}
+
+/* Minutes and table */
+.am-root .am-corr__bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-corr__bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+.am-root .am-corr__minutes {
+  padding: 2.5rem 2rem;
+  font-family: var(--am-font-type);
+  font-size: 0.9375rem;
+  line-height: 2;
+  border-radius: 0.25rem;
+  transform: rotate(-0.4deg);
+}
+
+.am-root .am-corr__minutes-title {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.am-root .am-corr__minutes-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.am-root .am-corr__minutes-list li + li {
+  margin-top: 1rem;
+}
+
+.am-root .am-corr__struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--am-primary);
+  text-decoration-thickness: 2px;
+}
+
+.am-root .am-corr__stamp-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.am-root .am-corr__stamp {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--am-primary);
+  border: 2px solid var(--am-primary);
+  transform: rotate(-2deg);
+}
+
+.am-root .am-corr__wax {
+  flex-shrink: 0;
+  width: 5rem;
+  height: 5rem;
+  transform: rotate(12deg);
+}
+
+.am-root .am-corr__wax-sigil {
+  height: 2rem;
+  color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
+}
+
+.am-root .am-corr__table-title {
+  margin: 0;
+  font-family: var(--am-font-display);
+  font-size: 3rem;
+  font-weight: 400;
+}
+
+.am-root .am-corr__objects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-corr__objects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.am-root .am-corr__accent {
+  color: var(--am-blood-text);
+}

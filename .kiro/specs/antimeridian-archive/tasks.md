@@ -126,112 +126,112 @@ Build the dark-side archive as a lazily loaded `antimeridian/*` route group insi
   - [ ]* 13.2 Write unit tests: `Sigil` flips with `inverted`, `EmptyFrame` falls back to the void placeholder on image error, `Scripture` renders the reference verse and attribution format
     - _Requirements: 5.2, 5.6, 5.8_
 
-- [-] 14. Checkpoint — shards, member, sound and ornaments
+- [x] 14. Checkpoint — shards, member, sound and ornaments
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. StainedWindow component
-  - [~] 15.1 Create `src/components/archive/StainedWindow/geometry.ts` with the pure geometry builders ported from the reference (`buildGeometry`, `quarries`, `remnants`, `SPLINTERS`, `DUST`, `CANDLES`)
+- [x] 15. StainedWindow component
+  - [x] 15.1 Create `src/components/archive/StainedWindow/geometry.ts` with the pure geometry builders ported from the reference (`buildGeometry`, `quarries`, `remnants`, `SPLINTERS`, `DUST`, `CANDLES`)
     - _Requirements: 8.1_
-  - [~] 15.2 Create `src/components/archive/StainedWindow/StainedWindow.tsx` and `StainedWindow.css` drawing the SVG from the geometry, fading in recovered panels and oculi, with the reduced-motion rule
+  - [x] 15.2 Create `src/components/archive/StainedWindow/StainedWindow.tsx` and `StainedWindow.css` drawing the SVG from the geometry, fading in recovered panels and oculi, with the reduced-motion rule
     - _Requirements: 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8_
   - [ ]* 15.3 Write a unit test asserting the `aria-label` lists all six panel names and the restored count
 
-- [ ] 16. ChurchGrounds component
-  - [~] 16.1 Create `src/content/archive/grounds.ts` with the title, caption, map labels, aria-label and paragraph copy
+- [x] 16. ChurchGrounds component
+  - [x] 16.1 Create `src/content/archive/grounds.ts` with the title, caption, map labels, aria-label and paragraph copy
     - _Requirements: 29.3, 29.4, 31.1_
-  - [~] 16.2 Create `src/components/archive/ChurchGrounds/ChurchGrounds.tsx` and `.css` drawing the 400×300 map from that content
+  - [x] 16.2 Create `src/components/archive/ChurchGrounds/ChurchGrounds.tsx` and `.css` drawing the 400×300 map from that content
     - _Requirements: 29.1, 29.2_
 
-- [ ] 17. PageShell chrome
-  - [~] 17.1 Create `src/content/archive/shell.ts` with `BRAND`, `NAV_ITEMS`, `FOOTER`, `A11Y_LABELS`
+- [x] 17. PageShell chrome
+  - [x] 17.1 Create `src/content/archive/shell.ts` with `BRAND`, `NAV_ITEMS`, `FOOTER`, `A11Y_LABELS`
     - _Requirements: 4.1, 4.2, 4.5, 4.9, 4.10, 31.1_
-  - [~] 17.2 Create `src/components/archive/PageShell/Brand.tsx`, `Scene.tsx`, `SoundToggle.tsx`, `LeaveControl.tsx`
+  - [x] 17.2 Create `src/components/archive/PageShell/Brand.tsx`, `Scene.tsx`, `SoundToggle.tsx`, `LeaveControl.tsx`
     - _Requirements: 4.1, 4.9, 4.10, 4.13, 4.14_
-  - [~] 17.3 Create `src/components/archive/PageShell/PageShell.tsx` assembling header, nav with `aria-current`, DiamondRule, main, footer, candle-glow/smoke/dust layers, `ShardCounter`, `SoundToggle`, `LeaveControl`, and the `morning` branch that omits chrome per Requirement 4.8
+  - [x] 17.3 Create `src/components/archive/PageShell/PageShell.tsx` assembling header, nav with `aria-current`, DiamondRule, main, footer, candle-glow/smoke/dust layers, `ShardCounter`, `SoundToggle`, `LeaveControl`, and the `morning` branch that omits chrome per Requirement 4.8
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.11, 35.6, 35.7_
-  - [~] 17.4 Create `src/components/archive/PageShell/PageHeading.tsx` and `Exhibit.tsx`
+  - [x] 17.4 Create `src/components/archive/PageShell/PageHeading.tsx` and `Exhibit.tsx`
     - _Requirements: 4.12_
-  - [~] 17.5 Create `src/features/archive/usePageMeta.ts`
+  - [x] 17.5 Create `src/features/archive/usePageMeta.ts`
     - _Requirements: 1.8_
   - [ ]* 17.6 Write unit tests: nav link gets `aria-current="page"` on match, `morning` mode omits header/footer/candle-glow but keeps SoundToggle and LeaveControl, `LeaveControl` navigates to `/`
     - _Requirements: 4.3, 4.8, 4.11, 35.4, 35.5_
 
-- [ ] 18. Archive layout and router
-  - [~] 18.1 Create `src/features/archive/ArchiveLayout.tsx`: mounts `SoundProvider > MemberProvider > ShardsProvider`, adds/removes `am-body` on `document.body`, seeds `MemberProvider` from `readPlayerName()`, scrolls to top or to the URL hash on route change, renders `<Outlet />`
+- [x] 18. Archive layout and router
+  - [x] 18.1 Create `src/features/archive/ArchiveLayout.tsx`: mounts `SoundProvider > MemberProvider > ShardsProvider`, adds/removes `am-body` on `document.body`, seeds `MemberProvider` from `readPlayerName()`, scrolls to top or to the URL hash on route change, renders `<Outlet />`
     - _Requirements: 1.2, 1.6, 2.6, 9.2, 35.5_
-  - [~] 18.2 Create `src/pages/archive/ArchiveNotFoundPage.tsx` (archive-styled, link to `/antimeridian`)
+  - [x] 18.2 Create `src/pages/archive/ArchiveNotFoundPage.tsx` (archive-styled, link to `/antimeridian`)
     - _Requirements: 1.4_
-  - [~] 18.3 Create `src/features/archive/ArchiveRoutes.tsx` importing `antimeridian.css` once and declaring the 14 core lazy page routes (the Bell and Watchers routes are added only by optional tasks 39.2 and 40.2) plus the not-found route, wrapped in `ArchiveLayout`
+  - [x] 18.3 Create `src/features/archive/ArchiveRoutes.tsx` importing `antimeridian.css` once and declaring the 14 core lazy page routes (the Bell and Watchers routes are added only by optional tasks 39.2 and 40.2) plus the not-found route, wrapped in `ArchiveLayout`
     - _Requirements: 1.1, 1.3, 2.9_
-  - [~] 18.4 Edit `src/App.tsx` to add one lazy `Route path="antimeridian/*"` sibling to the existing light-side layout route, inside a `Suspense`
+  - [x] 18.4 Edit `src/App.tsx` to add one lazy `Route path="antimeridian/*"` sibling to the existing light-side layout route, inside a `Suspense`
     - _Requirements: 1.2, 1.3, 1.5_
   - [ ]* 18.5 Write `src/features/archive/ArchiveRoutes.test.tsx` rendering each of the 14 core paths in a `MemoryRouter` and asserting a heading renders and the not-found heading does not; add a 15th case for an unknown path asserting the not-found heading does render (the `the-bell` and `the-watchers` paths are included only WHERE those pages are built)
     - **Validates: Requirements 1.1, 1.4, 36.3**
 
-- [~] 19. Checkpoint — archive mounts and routes without touching the light side
+- [x] 19. Checkpoint — archive mounts and routes without touching the light side
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 20. Home page (the shattered window)
-  - [~] 20.1 Create `src/content/archive/home.ts` with the intro sentence, title, fading lines, door copy, reset label and sealed text
+- [x] 20. Home page (the shattered window)
+  - [x] 20.1 Create `src/content/archive/home.ts` with the intro sentence, title, fading lines, door copy, reset label and sealed text
     - _Requirements: 11.2, 11.3, 11.7, 31.1_
-  - [~] 20.2 Create `src/pages/archive/ArchiveHomePage.tsx` and `.css`: stone-wall hero with `StainedWindow`, fading title block, `SigilDivider`, seven doorways from `FILES.slice(0, 7)`, "Shatter it again" button, the gated Way Out door with the softened light flood, and the closing `Scripture` for Luke 8:17
+  - [x] 20.2 Create `src/pages/archive/ArchiveHomePage.tsx` and `.css`: stone-wall hero with `StainedWindow`, fading title block, `SigilDivider`, seven doorways from `FILES.slice(0, 7)`, "Shatter it again" button, the gated Way Out door with the softened light flood, and the closing `Scripture` for Luke 8:17
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10_
   - [ ]* 20.3 Write unit tests: door is sealed and link-less while `restored` is false, door opens and links to Way Out once all six kebab-case Panel ids are in `found`, reduced-motion renders the final door/flood state with no transition
     - _Requirements: 11.7, 11.8, 11.10_
 
-- [ ] 21. Archives page (File I)
-  - [~] 21.1 Create `src/content/archive/archives.ts` with the heading copy, four object Exhibits, six ledger lines and the admitted-row template
+- [x] 21. Archives page (File I)
+  - [x] 21.1 Create `src/content/archive/archives.ts` with the heading copy, four object Exhibits, six ledger lines and the admitted-row template
     - _Requirements: 12.1, 12.3, 12.4, 31.1_
-  - [~] 21.2 Create `src/pages/archive/ArchivesPage.tsx` and `.css`: eight tilted folder cards from `FILES.slice(1)`, the four Exhibits, the "Files issued" ledger Exhibit with the live `fullName`/`joinedAt` row, `ChurchGrounds`, and `Scripture` for 1 Corinthians 13:12
+  - [x] 21.2 Create `src/pages/archive/ArchivesPage.tsx` and `.css`: eight tilted folder cards from `FILES.slice(1)`, the four Exhibits, the "Files issued" ledger Exhibit with the live `fullName`/`joinedAt` row, `ChurchGrounds`, and `Scripture` for 1 Corinthians 13:12
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
 
-- [ ] 22. Writings page (File II)
-  - [~] 22.1 Create `src/content/archive/writings.ts` with the record fields, labels and the three Observations paragraphs
+- [x] 22. Writings page (File II)
+  - [x] 22.1 Create `src/content/archive/writings.ts` with the record fields, labels and the three Observations paragraphs
     - _Requirements: 13.2, 13.3, 13.5, 31.1_
-  - [~] 22.2 Create `src/pages/archive/WritingsPage.tsx` and `.css`: the typed form with the stamp, the definition list reading `fullName`/`joinedAt` from `useMember()`, the empty portrait `PaperFrame`, the Observations paragraphs, the "BOUND" seal and the "Collect your card →" link
+  - [x] 22.2 Create `src/pages/archive/WritingsPage.tsx` and `.css`: the typed form with the stamp, the definition list reading `fullName`/`joinedAt` from `useMember()`, the empty portrait `PaperFrame`, the Observations paragraphs, the "BOUND" seal and the "Collect your card →" link
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7_
 
-- [ ] 23. Rituals page (File III)
-  - [~] 23.1 Create `src/content/archive/rituals.ts` with the four instruments (`image: string | null`), the five vigil steps, and the three 1931 register names
+- [x] 23. Rituals page (File III)
+  - [x] 23.1 Create `src/content/archive/rituals.ts` with the four instruments (`image: string | null`), the five vigil steps, and the three 1931 register names
     - _Requirements: 14.2, 14.3, 14.6, 31.1_
-  - [~] 23.2 Create `src/pages/archive/RitualsPage.tsx` and `.css`: four instrument cards (image or Placeholder), the Order of the Midnight Vigil, the `#rite-of-departure` article with `InvertedCross`, the four `RITE_OF_DEPARTURE` touches and the "Perform the rite" link to Kept, the 1931 register table, and `Scripture` for Psalm 139:12
+  - [x] 23.2 Create `src/pages/archive/RitualsPage.tsx` and `.css`: four instrument cards (image or Placeholder), the Order of the Midnight Vigil, the `#rite-of-departure` article with `InvertedCross`, the four `RITE_OF_DEPARTURE` touches and the "Perform the rite" link to Kept, the 1931 register table, and `Scripture` for Psalm 139:12
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8_
 
-- [~] 24. Checkpoint — Files I to III render end to end
+- [x] 24. Checkpoint — Files I to III render end to end
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 25. Lucia's notes component (user-specified typography)
-  - [~] 25.1 Add `LUCIA_NOTES` to `src/content/archive/correspondence.ts` with the three notes' paragraphs and scripture lines copied verbatim from the reference `NOTES` array
+- [x] 25. Lucia's notes component (user-specified typography)
+  - [x] 25.1 Add `LUCIA_NOTES` to `src/content/archive/correspondence.ts` with the three notes' paragraphs and scripture lines copied verbatim from the reference `NOTES` array
     - _Requirements: 16.9, 31.1_
-  - [~] 25.2 Create `src/components/archive/LuciaNotes/LuciaNotes.tsx` and `.css` implementing the single-column 600px-max-width cards with the exact padding, font-size, line-height, letter-spacing and paragraph/scripture/inter-note gaps from Requirement 16, keeping the per-note tilt as a static transform
+  - [x] 25.2 Create `src/components/archive/LuciaNotes/LuciaNotes.tsx` and `.css` implementing the single-column 600px-max-width cards with the exact padding, font-size, line-height, letter-spacing and paragraph/scripture/inter-note gaps from Requirement 16, keeping the per-note tilt as a static transform
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8, 16.10, 16.11_
-  - [~] 25.3 Confirm the shared `am-lucia-script` utility (22px, used for "Received by: L.B." and Door 4) is unchanged and add a separate `am-lucia-note` class for the note typography so the two never collide
+  - [x] 25.3 Confirm the shared `am-lucia-script` utility (22px, used for "Received by: L.B." and Door 4) is unchanged and add a separate `am-lucia-note` class for the note typography so the two never collide
     - _Requirements: 16.12_
   - [ ]* 25.4 Write a unit test asserting the three notes' paragraph and scripture text equal the reference strings character for character
     - **Validates: Requirements 16.9, 36.4**
 
-- [ ] 26. Correspondence page (File IV)
-  - [~] 26.1 Add Ruth's letter, Earl's ledger rows, the Wren letter, Martha's 15 notebook entries and the minutes/table-objects copy to `src/content/archive/correspondence.ts`
+- [x] 26. Correspondence page (File IV)
+  - [x] 26.1 Add Ruth's letter, Earl's ledger rows, the Wren letter, Martha's 15 notebook entries and the minutes/table-objects copy to `src/content/archive/correspondence.ts`
     - _Requirements: 15.2, 15.3, 15.4, 15.6, 15.7, 15.8, 15.9, 31.1_
-  - [~] 26.2 Create `src/pages/archive/CorrespondencePage.tsx` and `.css`: the heading, Ruth's airmail letter in `--am-font-ruth`, Earl's ledger table with blotted empty cells, Thomas Wren's letter to Lucia (Miss Benedetti) on cream paper with the `the-kiss` (The Kiss) `ShardTrigger` on the upside-down brass seal (accessible name "Brass seal"), the `LuciaNotes` component with pressed-herb ornaments, Martha's two-column `cream` notebook with the `the-last-supper` (The Last Supper) `ShardTrigger` on "one place more" in the Wednesday supper line (accessible name "one place more") and the exact-KJV verse entries, the minutes paper, the "Left on the table" Exhibits, and the Ruth 1:16-17 `Scripture` block placed after Ruth's letter caption; neither trigger has a resting highlight
+  - [x] 26.2 Create `src/pages/archive/CorrespondencePage.tsx` and `.css`: the heading, Ruth's airmail letter in `--am-font-ruth`, Earl's ledger table with blotted empty cells, Thomas Wren's letter to Lucia (Miss Benedetti) on cream paper with the `the-kiss` (The Kiss) `ShardTrigger` on the upside-down brass seal (accessible name "Brass seal"), the `LuciaNotes` component with pressed-herb ornaments, Martha's two-column `cream` notebook with the `the-last-supper` (The Last Supper) `ShardTrigger` on "one place more" in the Wednesday supper line (accessible name "one place more") and the exact-KJV verse entries, the minutes paper, the "Left on the table" Exhibits, and the Ruth 1:16-17 `Scripture` block placed after Ruth's letter caption; neither trigger has a resting highlight
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12_
   - [ ]* 26.3 Write a unit test asserting the `the-kiss` and `the-last-supper` shard triggers call `recover` with their kebab-case panel ids, are keyboard activatable, have no "shard" in their accessible names, and that Martha's notebook renders Matthew 7:15, 2 Corinthians 11:14, Hebrews 13:8, 1 John 4:1 and John 8:32 with their exact KJV text
     - _Requirements: 15.6, 15.7, 32.1, 32.4_
 
-- [~] 27. Checkpoint — Correspondence and Lucia's notes
+- [x] 27. Checkpoint — Correspondence and Lucia's notes
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 28. Shepherds page (File V)
-  - [~] 28.1 Add the Shepherds page copy (eyebrow, intro, "One shepherd. Many names." line) to `src/content/archive/shepherds.ts`
+- [x] 28. Shepherds page (File V)
+  - [x] 28.1 Add the Shepherds page copy (eyebrow, intro, "One shepherd. Many names." line) to `src/content/archive/shepherds.ts`
     - _Requirements: 19.1, 19.5, 31.1_
-  - [~] 28.2 Create `src/pages/archive/ShepherdsPage.tsx` and `.css`: five `EmptyFrame`s with brass plaques from `SHEPHERDS`, the `peters-cross` (Peter's Cross) `ShardTrigger` (accessible name "Shadow in the portrait frame", no resting highlight) over Elias's shadow in the lower third of the Pastor Elias Wren frame, the hover/focus-revealed hidden line, and `Scripture` for John 10:11
+  - [x] 28.2 Create `src/pages/archive/ShepherdsPage.tsx` and `.css`: five `EmptyFrame`s with brass plaques from `SHEPHERDS`, the `peters-cross` (Peter's Cross) `ShardTrigger` (accessible name "Shadow in the portrait frame", no resting highlight) over Elias's shadow in the lower third of the Pastor Elias Wren frame, the hover/focus-revealed hidden line, and `Scripture` for John 10:11
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6_
   - [ ]* 28.3 Write unit tests: the hidden line is present in the DOM but visually hidden until focus, and visible under reduced motion; the `peters-cross` trigger calls `recover('peters-cross')` and is keyboard activatable
 
-- [ ] 29. Lightbearers data and dossier modal
-  - [~] 29.1 Create `src/content/archive/lightbearers.ts` with `LightbearerRecord`, `buildLightbearers(about)` and the `ORDER` mapping table from the design (seven Lightbearers: Pastor Elias Wren plus the six `aboutContent.team` members, no one else), including the pastor's "High Lightbearer" title and the dossier copy: Elias's Lore file deliberately almost empty (header, name, role and the investigator note "Nobody has anything on him.", no headings), and for the other six the five headings' placeholder text, the two filled-in entries for Dmitri's "Known for" and Oluwatosin's "The story", and "[ Note to be written in. ]"
+- [x] 29. Lightbearers data and dossier modal
+  - [x] 29.1 Create `src/content/archive/lightbearers.ts` with `LightbearerRecord`, `buildLightbearers(about)` and the `ORDER` mapping table from the design (seven Lightbearers: Pastor Elias Wren plus the six `aboutContent.team` members, no one else), including the pastor's "High Lightbearer" title and the dossier copy: Elias's Lore file deliberately almost empty (header, name, role and the investigator note "Nobody has anything on him.", no headings), and for the other six the five headings' placeholder text, the two filled-in entries for Dmitri's "Known for" and Oluwatosin's "The story", and "[ Note to be written in. ]"
     - _Requirements: 20.3, 20.4, 20.8, 20.9, 20.15, 31.1_
-  - [~] 29.2 Create `src/components/archive/DossierModal/DossierModal.tsx` and `.css` following the `Lightbox` focus-trap pattern (portal, `role="dialog"`, focus in on open, Tab trapped, Escape and close button close it, scroll lock, focus returned on close)
+  - [x] 29.2 Create `src/components/archive/DossierModal/DossierModal.tsx` and `.css` following the `Lightbox` focus-trap pattern (portal, `role="dialog"`, focus in on open, Tab trapped, Escape and close button close it, scroll lock, focus returned on close)
     - _Requirements: 20.7_
   - [ ]* 29.3 Write unit tests: focus moves to the close control on open, Tab stays inside the dialog, Escape closes it, focus returns to the opener on close
     - **Validates: Requirements 20.7, 36.7**
@@ -239,39 +239,39 @@ Build the dark-side archive as a lazily loaded `antimeridian/*` route group insi
     - **Property 11: Lightbearer roles always mirror `revealedRole`, and a missing member always throws**
     - **Validates: Requirements 20.3, 20.4, 20.15**
 
-- [ ] 30. Lightbearers page (File VI)
-  - [~] 30.1 Create `src/pages/archive/LightbearersPage.tsx` and `.css`: Elias alone on the top row, centred and larger (about 1.4 times the others' portrait width), the six others in a 3-column grid, each `Bearer` with a dark `EmptyFrame` portrait, a brass plaque, a "Lore" button opening `DossierModal`, with the `the-wolf` (The Wolf) `ShardTrigger` on "volk" in Dmitri's "Known for" entry (accessible name "volk") and the `the-denial` (The Denial) `ShardTrigger` on "Not yet." in Oluwatosin's "The story" entry (accessible name "Not yet."), neither with a resting highlight, and `Scripture` for John 1:5
+- [x] 30. Lightbearers page (File VI)
+  - [x] 30.1 Create `src/pages/archive/LightbearersPage.tsx` and `.css`: Elias alone on the top row, centred and larger (about 1.4 times the others' portrait width), the six others in a 3-column grid, each `Bearer` with a dark `EmptyFrame` portrait, a brass plaque, a "Lore" button opening `DossierModal`, with the `the-wolf` (The Wolf) `ShardTrigger` on "volk" in Dmitri's "Known for" entry (accessible name "volk") and the `the-denial` (The Denial) `ShardTrigger` on "Not yet." in Oluwatosin's "The story" entry (accessible name "Not yet."), neither with a resting highlight, and `Scripture` for John 1:5
     - _Requirements: 20.1, 20.2, 20.5, 20.6, 20.10, 20.11, 20.13, 20.14_
   - [ ]* 30.2 Write unit tests: each of the six members' rendered role text equals its `aboutContent.team[i].revealedRole` (Whitlock: Keeper of Records; Volkov: Choirmaster of the Vigil; Akintola: The Hand of the Shepherd; Ji-hoon: Keeper of the Way In; Ji-hyun: Keeper of the Way Out; Benedetti: Intake); exactly seven portraits render with Elias alone on the top row; Elias's dossier shows only the header, his name and role, and "Nobody has anything on him."; the two shard triggers call `recover` with `the-wolf` and `the-denial`; and run the existing `About.test.tsx` suite unmodified to confirm the light side still hides every `revealedRole`
     - **Validates: Requirements 20.3, 20.12, 36.5**
 
-- [~] 31. Checkpoint — Files V and VI
+- [x] 31. Checkpoint — Files V and VI
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 32. The Exposed page and the SAME MAN card
-  - [~] 32.1 Add `PINS`, `THREADS` (exactly five pin-to-pin threads in date order: 1931 to 1958, 1958 to 1983, 1983 to SAME MAN, SAME MAN to 1984, 1984 to 2009), `CLIPPINGS`, `SAME_MAN` (headline "HE IS THE SAME MAN", body "Five pastors. The same eyes. The same ring.", hint "SOMETHING GLINTS WHERE THE THREADS MEET"; no shard fields) and `THREAD_KNOT` (labels "A knot in the red thread" and "A knot in the red thread. Shard recovered.", panel id `the-trial`) to `src/content/archive/exposed.ts` per the design's data model
+- [x] 32. The Exposed page and the SAME MAN card
+  - [x] 32.1 Add `PINS`, `THREADS` (exactly five pin-to-pin threads in date order: 1931 to 1958, 1958 to 1983, 1983 to SAME MAN, SAME MAN to 1984, 1984 to 2009), `CLIPPINGS`, `SAME_MAN` (headline "HE IS THE SAME MAN", body "Five pastors. The same eyes. The same ring.", hint "SOMETHING GLINTS WHERE THE THREADS MEET"; no shard fields) and `THREAD_KNOT` (labels "A knot in the red thread" and "A knot in the red thread. Shard recovered.", panel id `the-trial`) to `src/content/archive/exposed.ts` per the design's data model
     - _Requirements: 17.2, 17.3, 17.5, 17.8, 17.10, 18.2, 18.3, 18.4, 18.8, 31.1_
-  - [~] 32.2 Create `src/components/archive/Exposed/wall.ts` with the pure helpers `pinPoint(pin)` and `knotPoint(from, to)` (midpoint of the 1984 to 2009 thread), so the Thread_Knot position is computed from the pins and not hard-coded
+  - [x] 32.2 Create `src/components/archive/Exposed/wall.ts` with the pure helpers `pinPoint(pin)` and `knotPoint(from, to)` (midpoint of the 1984 to 2009 thread), so the Thread_Knot position is computed from the pins and not hard-coded
     - _Requirements: 17.5, 17.6_
-  - [~] 32.3 Create `src/pages/archive/ExposedPage.tsx` and `.css`: the five pinned Gazette clippings in reading order, the `SAME_MAN_Card` between the 1983 (Ruth) and 1984 (Daniel Price) clippings using the shared `am-paper` class with the headline/body/hint styling and no shard, no glass graphic, no glow and no interactive control, the red-thread SVG overlay drawing exactly five threads from `THREADS`, the Thread_Knot (the `the-trial` (The Trial) `ShardTrigger`, accessible name "A knot in the red thread", no resting highlight, at most a faint hover glint, static under reduced motion) at the midpoint of the 1984 to 2009 thread and reachable by keyboard, the narrow-screen stacked fallback that keeps the knot as its own control between 1984 and 2009, the three table Exhibits, and `Scripture` for Matthew 10:26
+  - [x] 32.3 Create `src/pages/archive/ExposedPage.tsx` and `.css`: the five pinned Gazette clippings in reading order, the `SAME_MAN_Card` between the 1983 (Ruth) and 1984 (Daniel Price) clippings using the shared `am-paper` class with the headline/body/hint styling and no shard, no glass graphic, no glow and no interactive control, the red-thread SVG overlay drawing exactly five threads from `THREADS`, the Thread_Knot (the `the-trial` (The Trial) `ShardTrigger`, accessible name "A knot in the red thread", no resting highlight, at most a faint hover glint, static under reduced motion) at the midpoint of the 1984 to 2009 thread and reachable by keyboard, the narrow-screen stacked fallback that keeps the knot as its own control between 1984 and 2009, the three table Exhibits, and `Scripture` for Matthew 10:26
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.10, 17.11, 17.12, 17.13, 18.1, 18.5, 18.6, 18.7_
   - [ ]* 32.4 Write unit tests: the SAME_MAN_Card headline/body/hint render the Requirement 18 text exactly and the card contains no `button` and no `[data-shard-target]`; it sits between the 1983 and 1984 clippings in DOM order; `THREADS` has exactly five entries and the wall SVG renders five threads; the knot (`data-shard-target="the-trial"`) sits between the 1984 and 2009 clippings, is reachable by Tab, activates with Enter and Space, calls `recover('the-trial')` and updates the counter label, and a second activation does not double-count
     - **Validates: Requirements 17.5, 17.6, 17.8, 17.9, 17.10, 18.2, 18.3, 18.4, 18.5, 36.4**
 
-- [ ] 33. Membership page (File IX)
-  - [~] 33.1 Add the Membership page copy and helper text to `src/content/archive/membership.ts`
+- [x] 33. Membership page (File IX)
+  - [x] 33.1 Add the Membership page copy and helper text to `src/content/archive/membership.ts`
     - _Requirements: 22.1, 22.4, 22.6, 31.1_
-  - [~] 33.2 Create `src/pages/archive/MembershipPage.tsx` and `.css`: the "Full name" form calling `issueCard`, the three list lines, the black-and-gold card with the Sigil, `fullName`, "Member No. 1204", `JoinedLine` and "Received by: L.B." in the `am-lucia-script` class, and the "kept in this tab only" helper text
+  - [x] 33.2 Create `src/pages/archive/MembershipPage.tsx` and `.css`: the "Full name" form calling `issueCard`, the three list lines, the black-and-gold card with the Sigil, `fullName`, "Member No. 1204", `JoinedLine` and "Received by: L.B." in the `am-lucia-script` class, and the "kept in this tab only" helper text
     - _Requirements: 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.7_
 
-- [ ] 34. Mirror Room page (File VIII): click fallback first, then the webcam sign of the cross
-  - [~] 34.1 Add the Mirror Room copy (including "No camera? Touch the four lights.") and the four `LIGHTS` positions to `src/content/archive/mirror.ts`
+- [x] 34. Mirror Room page (File VIII): click fallback first, then the webcam sign of the cross
+  - [x] 34.1 Add the Mirror Room copy (including "No camera? Touch the four lights.") and the four `LIGHTS` positions to `src/content/archive/mirror.ts`
     - _Requirements: 21.1, 21.2, 21.4, 31.1_
-  - [~] 34.2 Create `src/pages/archive/MirrorRoomPage.tsx` and `.css` (the click fallback, built first and always present): the oval brass mirror with the four light buttons, the touch sequence with order numbers, the live region text, navigation to Daylight/Kept via `riteOutcome`, the "Nothing answers." message, and "Lower your hand and begin again"
+  - [x] 34.2 Create `src/pages/archive/MirrorRoomPage.tsx` and `.css` (the click fallback, built first and always present): the oval brass mirror with the four light buttons, the touch sequence with order numbers, the live region text, navigation to Daylight/Kept via `riteOutcome`, the "Nothing answers." message, and "Lower your hand and begin again"
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.16_
   - [ ]* 34.3 Write unit tests for the three outcomes (true sign navigates to Daylight, Rite of Departure navigates to Kept, any other four touches shows "Nothing answers." and stays) using `MemoryRouter`
     - **Validates: Requirements 21.6, 21.7, 21.8, 36.3**
-  - [~] 34.4 Create the pure camera rule module `src/features/archive/rules/signOfCross.ts` (no React, DOM or MediaPipe imports): `HandSample`, `Zone`, `ZONES` (ellipses centred on the four `LIGHTS`, `rx` 0.12, `ry` 0.16), `DWELL_MS` (400), `IDLE_RESET_MS` (10000), `SignState`, `INITIAL_SIGN`, `zoneAt`, `stepSign` (dwell counting, no immediate repeat of the same zone, stops at four touches, idle reset) and `cameraTouches` (forehead, chest, right, left is rewritten to `TRUE_SIGN`; every other sequence unchanged)
+  - [x] 34.4 Create the pure camera rule module `src/features/archive/rules/signOfCross.ts` (no React, DOM or MediaPipe imports): `HandSample`, `Zone`, `ZONES` (ellipses centred on the four `LIGHTS`, `rx` 0.12, `ry` 0.16), `DWELL_MS` (400), `IDLE_RESET_MS` (10000), `SignState`, `INITIAL_SIGN`, `zoneAt`, `stepSign` (dwell counting, no immediate repeat of the same zone, stops at four touches, idle reset) and `cameraTouches` (forehead, chest, right, left is rewritten to `TRUE_SIGN`; every other sequence unchanged)
     - _Requirements: 37.7, 37.8, 37.9, 37.10, 37.11, 37.12, 37.19_
   - [ ]* 34.5 Write unit tests for `signOfCross`: zone centres equal the `LIGHTS` positions, both accepted orderings give `TRUE_SIGN`, the Rite of Departure stays "kept" through `riteOutcome`, a 399ms dwell does not count and a 400ms dwell does, the idle reset clears after 10 seconds, and `cameraTouches` leaves click-style sequences unchanged
     - _Requirements: 37.8, 37.9, 37.10, 37.11, 37.12_
@@ -284,34 +284,34 @@ Build the dark-side archive as a lazily loaded `antimeridian/*` route group insi
   - [ ]* 34.8 Write property test for dwell and sequence invariants
     - **Property 14: Brief passes never count and the sequence stays well formed**
     - **Validates: Requirements 37.8, 37.9, 37.12, 37.13**
-  - [~] 34.9 Add the camera dependency and self-hosted assets: add `@mediapipe/tasks-vision` to `package.json`; add `scripts/copy-mediapipe-wasm.mjs` that copies `node_modules/@mediapipe/tasks-vision/wasm/` to `public/mediapipe/wasm/` and run it from `postinstall` and `prebuild`; git-ignore `public/mediapipe/wasm/`; place the Hand Landmarker model at `public/mediapipe/hand_landmarker.task`; append `MEDIAPIPE_WASM_PATH`, `MEDIAPIPE_MODEL_PATH` and `CAMERA_COPY` (Begin, Stop camera, guide line, "Camera on. Nothing is recorded or sent.", and the four fallback messages) to `src/content/archive/mirror.ts`
+  - [x] 34.9 Add the camera dependency and self-hosted assets: add `@mediapipe/tasks-vision` to `package.json`; add `scripts/copy-mediapipe-wasm.mjs` that copies `node_modules/@mediapipe/tasks-vision/wasm/` to `public/mediapipe/wasm/` and run it from `postinstall` and `prebuild`; git-ignore `public/mediapipe/wasm/`; place the Hand Landmarker model at `public/mediapipe/hand_landmarker.task`; append `MEDIAPIPE_WASM_PATH`, `MEDIAPIPE_MODEL_PATH` and `CAMERA_COPY` (Begin, Stop camera, guide line, "Camera on. Nothing is recorded or sent.", and the four fallback messages) to `src/content/archive/mirror.ts`
     - _Requirements: 37.4, 37.6, 37.14, 37.18, 31.1_
-  - [~] 34.10 Create `src/features/archive/camera/useHandTracker.ts`: `CameraStatus`, `begin()` (the only place that calls `getUserMedia`, video only and `audio: false`; maps `NotAllowedError` and `SecurityError` to `denied`, `NotFoundError` and `OverconstrainedError` to `not-found`, a missing `mediaDevices` to `unsupported`), a dynamic `import('@mediapipe/tasks-vision')` after permission, `FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH)` and `HandLandmarker` (`numHands` 1, `runningMode` VIDEO, GPU delegate with a CPU retry, model from `MEDIAPIPE_MODEL_PATH`), a frame loop of about 15 fps that turns landmarks 0, 5, 9 and 17 into one mirrored `HandSample` per frame and keeps no frame, and an idempotent `stop()` that stops every track, cancels the loop, closes the landmarker and clears `srcObject`, also run on unmount, `pagehide` and hidden `visibilitychange`; any load failure stops the stream and sets `load-failed`
+  - [x] 34.10 Create `src/features/archive/camera/useHandTracker.ts`: `CameraStatus`, `begin()` (the only place that calls `getUserMedia`, video only and `audio: false`; maps `NotAllowedError` and `SecurityError` to `denied`, `NotFoundError` and `OverconstrainedError` to `not-found`, a missing `mediaDevices` to `unsupported`), a dynamic `import('@mediapipe/tasks-vision')` after permission, `FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH)` and `HandLandmarker` (`numHands` 1, `runningMode` VIDEO, GPU delegate with a CPU retry, model from `MEDIAPIPE_MODEL_PATH`), a frame loop of about 15 fps that turns landmarks 0, 5, 9 and 17 into one mirrored `HandSample` per frame and keeps no frame, and an idempotent `stop()` that stops every track, cancels the loop, closes the landmarker and clears `srcObject`, also run on unmount, `pagehide` and hidden `visibilitychange`; any load failure stops the stream and sets `load-failed`
     - _Requirements: 37.2, 37.3, 37.4, 37.5, 37.6, 37.7, 37.14, 37.16_
-  - [~] 34.11 Create `src/components/archive/MirrorCamera/MirrorCamera.tsx` and `.css` and wire it into `MirrorRoomPage.tsx`: a keyboard-operable "Begin" button (no permission request before it is activated), a mirrored muted `playsInline` preview with an `aria-label` and the four guide zones, a text status, a polite live region for the denied / not-found / load-failed / unsupported messages from `CAMERA_COPY`, a "Stop camera" button while running, camera touches appended through `stepSign` and `cameraTouches` to the same `touches` state as the clicks so `riteOutcome` decides Daylight, Kept or "Nothing answers.", the camera stopped when four touches are complete, and the four lights always working
+  - [x] 34.11 Create `src/components/archive/MirrorCamera/MirrorCamera.tsx` and `.css` and wire it into `MirrorRoomPage.tsx`: a keyboard-operable "Begin" button (no permission request before it is activated), a mirrored muted `playsInline` preview with an `aria-label` and the four guide zones, a text status, a polite live region for the denied / not-found / load-failed / unsupported messages from `CAMERA_COPY`, a "Stop camera" button while running, camera touches appended through `stepSign` and `cameraTouches` to the same `touches` state as the clicks so `riteOutcome` decides Daylight, Kept or "Nothing answers.", the camera stopped when four touches are complete, and the four lights always working
     - _Requirements: 37.1, 37.2, 37.3, 37.13, 37.14, 37.15, 37.16, 37.17, 37.18, 35.1, 21.16_
   - [ ]* 34.12 Write a camera privacy and cleanup test with mocked `getUserMedia` and a mocked `@mediapipe/tasks-vision`: no `getUserMedia` call before "Begin"; denied, not-found and load-failed show their messages and leave the four lights working; every mocked track is stopped on "Stop camera", on unmount and after the fourth touch; spies on `fetch`, `navigator.sendBeacon`, `WebSocket`, `MediaRecorder` and canvas export record zero calls carrying video or landmarks
     - **Validates: Requirements 37.2, 37.6, 37.14, 37.16, 34.1, 34.5**
 
-- [ ] 35. Kept page (the binding ending)
-  - [~] 35.1 Add the Kept page copy to `src/content/archive/kept.ts`
+- [x] 35. Kept page (the binding ending)
+  - [x] 35.1 Add the Kept page copy to `src/content/archive/kept.ts`
     - _Requirements: 23.1, 31.1_
-  - [~] 35.2 Create `src/pages/archive/KeptPage.tsx` and `.css`: the certificate with the double border, `fullName` in red, `JoinedLine`, "Received by: L.B.", the "BOUND" `WaxSeal`, and "Return to your seat" linking to the Archive home
+  - [x] 35.2 Create `src/pages/archive/KeptPage.tsx` and `.css`: the certificate with the double border, `fullName` in red, `JoinedLine`, "Received by: L.B.", the "BOUND" `WaxSeal`, and "Return to your seat" linking to the Archive home
     - _Requirements: 23.1, 23.2, 23.3, 23.4_
 
-- [~] 36. Checkpoint: Files VII to IX, the Mirror Room (click fallback and webcam check) and the Kept ending
+- [x] 36. Checkpoint: Files VII to IX, the Mirror Room (click fallback and webcam check) and the Kept ending
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 37. The Way Out hub
-  - [~] 37.1 Add the Way Out page copy and the four `DOORS` definitions (`open: true` for Door 1 and Door 4, `open: false` for Door 2 and Door 3 until their optional pages are built; sealed text "Not yet open.") to `src/content/archive/wayOut.ts`
+- [x] 37. The Way Out hub
+  - [x] 37.1 Add the Way Out page copy and the four `DOORS` definitions (`open: true` for Door 1 and Door 4, `open: false` for Door 2 and Door 3 until their optional pages are built; sealed text "Not yet open.") to `src/content/archive/wayOut.ts`
     - _Requirements: 24.1, 24.2, 24.3, 24.6, 24.8, 31.1_
-  - [~] 37.2 Create `src/pages/archive/WayOutPage.tsx` and `.css`: the four gothic-arch brass doors; Door 1 links to Examination; Door 4 is in `am-lucia-script` and links to Rituals with the `rite-of-departure` hash; a door with `open: false` renders sealed with "Not yet open.", no link, no tab stop and `aria-disabled="true"`; reachable regardless of shard count, and the Examination door alone or Door 4 alone must still reach the Mirror Room, Daylight and Kept
+  - [x] 37.2 Create `src/pages/archive/WayOutPage.tsx` and `.css`: the four gothic-arch brass doors; Door 1 links to Examination; Door 4 is in `am-lucia-script` and links to Rituals with the `rite-of-departure` hash; a door with `open: false` renders sealed with "Not yet open.", no link, no tab stop and `aria-disabled="true"`; reachable regardless of shard count, and the Examination door alone or Door 4 alone must still reach the Mirror Room, Daylight and Kept
     - _Requirements: 24.1, 24.2, 24.3, 24.4, 24.5, 24.6, 24.7_
 
-- [ ] 38. Examination page (Door 1)
-  - [~] 38.1 Add `EXAMINATION` (three questions, four answers each, correct indices 0/1/2, exact KJV wording) to `src/content/archive/wayOut.ts`
+- [x] 38. Examination page (Door 1)
+  - [x] 38.1 Add `EXAMINATION` (three questions, four answers each, correct indices 0/1/2, exact KJV wording) to `src/content/archive/wayOut.ts`
     - _Requirements: 25.2, 25.8, 31.1_
-  - [~] 38.2 Create `src/pages/archive/ExaminationPage.tsx` and `.css`: the question/answer UI calling `answerExamination`, the "Ji-hyun has noticed you." assertive live region, and navigation to Mirror Room on `passed`
+  - [x] 38.2 Create `src/pages/archive/ExaminationPage.tsx` and `.css`: the question/answer UI calling `answerExamination`, the "Ji-hyun has noticed you." assertive live region, and navigation to Mirror Room on `passed`
     - _Requirements: 25.1, 25.2, 25.3, 25.4, 25.5, 25.6, 25.7_
 
 - [ ]* 39. Bell page (Door 2, deferred)
@@ -326,18 +326,18 @@ Build the dark-side archive as a lazily loaded `antimeridian/*` route group insi
   - [ ]* 40.2 Register the lazy `the-watchers` route in `src/features/archive/ArchiveRoutes.tsx` and set Door 3 to `open: true` in `src/content/archive/wayOut.ts`; add the Watchers path to the routing test
     - _Requirements: 1.1, 24.2, 24.6, 24.8, 27.15_
 
-- [~] 41. Checkpoint: the Way Out hub and the Examination door (the Bell and Watchers doors only if their optional tasks were run)
+- [x] 41. Checkpoint: the Way Out hub and the Examination door (the Bell and Watchers doors only if their optional tasks were run)
   - Ensure all tests pass and that, with the Bell and Watchers pages unbuilt, Doors 2 and 3 show "Not yet open." while the Examination door and Door 4 still reach the Mirror Room, Daylight and Kept. Ask the user if questions arise.
 
-- [ ] 42. Daylight page (the escape ending)
-  - [~] 42.1 Add the Daylight essay paragraphs, five warning signs and callout copy to `src/content/archive/daylight.ts`
+- [x] 42. Daylight page (the escape ending)
+  - [x] 42.1 Add the Daylight essay paragraphs, five warning signs and callout copy to `src/content/archive/daylight.ts`
     - _Requirements: 28.3, 31.1_
-  - [~] 42.2 Create `src/pages/archive/DaylightPage.tsx` and `.css`: `PageShell morning`, the `Reveal` intersection-observer blocks, the dark-to-ivory cover cross-fade on mount, the "To morning" button fading to white over 1500ms before navigating to `CHURCH_HOME`, and the reduced-motion bypass of both fades
+  - [x] 42.2 Create `src/pages/archive/DaylightPage.tsx` and `.css`: `PageShell morning`, the `Reveal` intersection-observer blocks, the dark-to-ivory cover cross-fade on mount, the "To morning" button fading to white over 1500ms before navigating to `CHURCH_HOME`, and the reduced-motion bypass of both fades
     - _Requirements: 28.1, 28.2, 28.3, 28.4, 28.5, 28.6, 28.7, 28.8, 28.9, 28.10, 28.11, 28.12_
   - [ ]* 42.3 Write a unit test asserting reduced motion shows every block immediately and skips both fades before navigating
     - _Requirements: 28.5, 28.9_
 
-- [~] 43. Checkpoint — both endings complete
+- [x] 43. Checkpoint — both endings complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 44. Cross-cutting test suites
@@ -348,7 +348,7 @@ Build the dark-side archive as a lazily loaded `antimeridian/*` route group insi
   - [ ]* 44.3 Write a keyboard-access test asserting every `ShardTrigger`, the four mirror lights, the camera Begin and Stop buttons, the Sound_Toggle and the Leave_Control are reachable by Tab and activatable by Enter/Space
     - **Validates: Requirements 35.1**
 
-- [~] 45. Final checkpoint
+- [x] 45. Final checkpoint
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

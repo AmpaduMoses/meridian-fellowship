@@ -1,0 +1,232 @@
+/* File II, Writings. Uses --am-* tokens from styles/antimeridian.css. */
+
+.am-root .am-writings {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+
+.am-root .am-writings__form {
+  position: relative;
+  max-width: 56rem;
+  margin: 3.5rem auto 0;
+  padding: 2.5rem 1.75rem;
+  border-radius: 0.125rem;
+  font-family: var(--am-font-type);
+  transform: rotate(-0.4deg);
+}
+
+.am-root .am-writings__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+}
+
+.am-root .am-writings__org,
+.am-root .am-writings__office,
+.am-root .am-writings__stamp,
+.am-root .am-writings__row dt,
+.am-root .am-writings__obs-label,
+.am-root .am-writings__portrait figcaption,
+.am-root .am-writings__link a {
+  font-family: var(--am-font-label);
+}
+
+.am-root .am-writings__org {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.am-root .am-writings__office {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-writings__stamp {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--am-primary);
+  border: 2px solid var(--am-primary);
+  transform: rotate(-2deg);
+}
+
+.am-root .am-writings__title {
+  margin: 2.25rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 500;
+}
+
+.am-root .am-writings__body {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2.25rem;
+  grid-template-columns: 1fr;
+}
+
+.am-root .am-writings__fields {
+  margin: 0;
+  font-size: 15px;
+}
+
+.am-root .am-writings__row {
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px dotted color-mix(in oklab, var(--am-ink) 40%, transparent);
+}
+
+.am-root .am-writings__row dt {
+  width: 8rem;
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-writings__row dd {
+  margin: 0;
+}
+
+.am-root .am-writings__struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--am-primary);
+  text-decoration-thickness: 2px;
+}
+
+.am-root .am-writings__bound {
+  color: var(--am-primary);
+}
+
+.am-root .am-writings__portrait {
+  width: 9rem;
+  margin: 0;
+  justify-self: start;
+}
+
+.am-root .am-writings__frame {
+  aspect-ratio: 3 / 4;
+}
+
+.am-root .am-writings__portrait figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-writings__observations {
+  margin-top: 2.5rem;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.am-root .am-writings__observations p {
+  margin: 0 0 1.25rem;
+}
+
+.am-root .am-writings__obs-label {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-writings__red {
+  color: var(--am-primary);
+}
+
+.am-root .am-writings__wavy {
+  text-decoration: underline wavy var(--am-primary);
+  text-underline-offset: 4px;
+}
+
+.am-root .am-writings__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in oklab, var(--am-ink) 40%, transparent);
+}
+
+.am-root .am-writings__recorded {
+  margin: 0;
+  font-family: var(--am-font-script);
+  font-size: 2rem;
+  line-height: 1.6;
+  color: var(--am-ink);
+}
+
+.am-root .am-writings__witness {
+  margin: 0.5rem 0 0;
+  font-size: 13px;
+  color: color-mix(in oklab, var(--am-ink) 80%, transparent);
+}
+
+.am-root .am-writings__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  box-shadow: var(--am-shadow-deep);
+  transform: rotate(180deg);
+}
+
+.am-root .am-writings__seal span {
+  font-family: var(--am-font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--am-ink);
+}
+
+.am-root .am-writings__link {
+  margin: 2.5rem 0 0;
+  text-align: center;
+}
+
+.am-root .am-writings__link a {
+  font-size: 1rem;
+  color: var(--am-gold-bright);
+  text-underline-offset: 8px;
+  text-decoration: none;
+}
+
+.am-root .am-writings__link a:hover,
+.am-root .am-writings__link a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 40rem) {
+  .am-root .am-writings__form {
+    padding: 3.5rem;
+  }
+  .am-root .am-writings__body {
+    grid-template-columns: 1fr auto;
+  }
+  .am-root .am-writings__portrait {
+    justify-self: end;
+  }
+  .am-root .am-writings__seal {
+    width: 10rem;
+    height: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-root .am-writings__form,
+  .am-root .am-writings__stamp {
+    transform: none;
+  }
+}

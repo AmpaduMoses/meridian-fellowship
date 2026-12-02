@@ -1,0 +1,268 @@
+.am-root .am-rituals {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.am-root .am-rituals__instruments {
+  display: grid;
+  gap: 1.5rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-rituals__instruments {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .am-root .am-rituals__instruments {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.am-root .am-rituals__instrument {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+}
+
+.am-root .am-rituals__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.am-root .am-rituals__instrument-body {
+  padding: 1rem;
+  text-align: center;
+}
+
+.am-root .am-rituals__label {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 0.875rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-rituals__instrument-name {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.am-root .am-rituals__note {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--am-muted-foreground);
+}
+
+.am-root .am-rituals__divider {
+  margin-top: 6rem;
+}
+
+.am-root .am-rituals__vigil {
+  max-width: 56rem;
+  margin: 3.5rem auto 0;
+}
+
+.am-root .am-rituals__heading {
+  margin: 0;
+  text-align: center;
+  font-family: var(--am-font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.am-root .am-rituals__steps {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--am-border);
+  border-bottom: 1px solid var(--am-border);
+}
+
+.am-root .am-rituals__step {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+}
+
+.am-root .am-rituals__step + .am-rituals__step {
+  border-top: 1px solid var(--am-border);
+}
+
+.am-root .am-rituals__step-text {
+  font-family: var(--am-font-type);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.am-root .am-rituals__step-time {
+  flex-shrink: 0;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-gold-bright);
+}
+
+.am-root .am-rituals__members {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-family: var(--am-font-type);
+  font-size: 0.875rem;
+  color: var(--am-blood-text);
+}
+
+.am-root .am-rituals__rite {
+  max-width: 48rem;
+  margin: 3.5rem auto 0;
+  padding: 2rem;
+  text-align: center;
+  scroll-margin-top: 6rem;
+}
+
+.am-root .am-rituals__rite-eyebrow {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  color: var(--am-blood-text);
+}
+
+.am-root .am-rituals__rite .am-rituals__heading {
+  margin-top: 1rem;
+  font-size: 3rem;
+}
+
+.am-root .am-rituals__cross {
+  display: block;
+  height: 6rem;
+  margin: 2rem auto 0;
+  color: var(--am-blood);
+}
+
+.am-root .am-rituals__rite-text {
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  font-family: var(--am-font-type);
+  line-height: 1.6;
+}
+
+.am-root .am-rituals__touches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .am-root .am-rituals__touches {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.am-root .am-rituals__touch {
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--am-border);
+}
+
+.am-root .am-rituals__touch-name {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--am-font-display);
+  font-size: 1.875rem;
+  text-transform: capitalize;
+}
+
+.am-root .am-rituals__perform {
+  margin-top: 2.5rem;
+}
+
+.am-root .am-rituals__register {
+  max-width: 48rem;
+  margin: 4rem auto 0;
+  padding: 2.25rem 1.75rem;
+  transform: rotate(-0.5deg);
+  font-family: var(--am-font-type);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-rituals__register {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.am-root .am-rituals__register-label {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+.am-root .am-rituals__register-title {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.am-root .am-rituals__table {
+  width: 100%;
+  margin-top: 1.75rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.am-root .am-rituals__table th {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  font-family: var(--am-font-label);
+  font-size: 1rem;
+  font-weight: 400;
+  border-top: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+  border-bottom: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+}
+
+.am-root .am-rituals__table td {
+  padding: 1rem 0.75rem 1rem 0;
+  border-bottom: 1px dotted color-mix(in oklab, var(--am-ink) 50%, transparent);
+}
+
+.am-root .am-rituals__entered {
+  opacity: 0.8;
+}
+
+.am-root .am-rituals__remark {
+  font-weight: 700;
+  color: var(--am-primary);
+}
+
+.am-root .am-rituals__register-sentence {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.am-root .am-rituals__signature {
+  margin: 2rem 0 0;
+  font-family: var(--am-font-script);
+  font-size: 2.25rem;
+}
+
+.am-root .am-rituals__scripture {
+  margin-top: 6rem;
+}

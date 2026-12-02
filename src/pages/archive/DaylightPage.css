@@ -1,0 +1,150 @@
+/* Daylight page (Requirement 28). Colours come from the Morning_Scope tokens. */
+.am-daylight {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 5rem;
+  color: var(--am-foreground);
+}
+
+.am-daylight__eyebrow {
+  font-family: var(--am-font-label);
+  font-size: 1.125rem;
+  letter-spacing: 0.12em;
+  color: var(--am-muted-foreground);
+}
+
+.am-daylight__title {
+  margin-top: 1.5rem;
+  font-family: var(--am-font-daylight);
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.am-daylight__body {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.75rem;
+  font-family: var(--am-font-sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.am-daylight__heading {
+  font-family: var(--am-font-daylight);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.am-daylight__signs {
+  display: grid;
+  gap: 1rem;
+}
+
+.am-daylight__sign {
+  border: 1px solid var(--am-border);
+  background: var(--am-card);
+  padding: 1.25rem;
+}
+
+.am-daylight__sign h3 {
+  font-family: var(--am-font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.am-daylight__sign p {
+  margin-top: 0.25rem;
+}
+
+.am-daylight__callout {
+  border-left: 4px solid var(--am-gold);
+  background: var(--am-card);
+  padding: 1.25rem 1.5rem;
+}
+
+.am-daylight__be {
+  padding-top: 2rem;
+  text-align: center;
+  font-family: var(--am-font-daylight);
+  font-size: 2.25rem;
+  font-weight: 500;
+}
+
+.am-daylight__actions {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.am-daylight__button {
+  cursor: pointer;
+  border: 1px solid var(--am-gold-bright);
+  background: transparent;
+  color: var(--am-foreground);
+  padding: 1rem 2.5rem;
+  font-family: var(--am-font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 200ms ease;
+}
+
+.am-daylight__button:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--am-gold) 15%, transparent);
+}
+
+.am-daylight__reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+
+.am-daylight__reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dark-to-ivory cover: one slow, gradual cross-fade, no flashing. */
+.am-daylight__cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: oklch(0.135 0.008 359.9);
+  opacity: 1;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.am-daylight__cover[data-entered='true'] {
+  opacity: 0;
+}
+
+/* Ivory to white, 1500ms. The brightness step is small and never flashes. */
+.am-daylight__white {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: oklch(1 0 0);
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.am-daylight__white[data-on='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-daylight__reveal,
+  .am-daylight__button {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

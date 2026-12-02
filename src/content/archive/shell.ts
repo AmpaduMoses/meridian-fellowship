@@ -1,0 +1,68 @@
+/**
+ * Archive_Shell chrome copy: brand strings, navigation, footer lines and
+ * accessible labels. Derived from the Reference PageShell and Requirement 4.
+ * Paths are literal strings (as in lore.ts) so this module has no dependency
+ * on the routes module.
+ */
+import { FILES } from './lore'
+
+/** The archive home ("The Window"). Matches `archivePath('home')`. */
+export const ARCHIVE_HOME = '/antimeridian' as const
+
+/** Where the Leave_Control goes: the Light_Side homepage. */
+export const LEAVE_HREF = '/' as const
+
+export const BRAND = {
+  name: 'The Antimeridian',
+  tagline: 'The Hidden Archive',
+  /** Brand shown in the Morning_Scope (daylight ending). */
+  morningName: 'The Meridian Fellowship',
+  home: ARCHIVE_HOME,
+} as const
+
+export interface NavItem {
+  readonly to: string
+  readonly title: string
+}
+
+/** Main navigation: the first seven files (Archives to The Exposed). */
+export const NAV_ITEMS: readonly NavItem[] = FILES.slice(0, 7).map((f) => ({
+  to: f.to,
+  title: f.title,
+}))
+
+/** Footer "All rooms" navigation: The Window, then all nine files. */
+export const ALL_ROOMS: readonly NavItem[] = [
+  { to: ARCHIVE_HOME, title: 'The Window' },
+  ...FILES.map((f) => ({ to: f.to, title: f.title })),
+]
+
+export const FOOTER = {
+  addressLines: ['Beneath Church Street', 'Ashford Cross, Massachusetts'],
+  schedule: 'Fridays 00:00 · Fridays 00:00 · Fridays 00:00 (members)',
+  disclaimer:
+    'The Antimeridian and The Meridian Fellowship are fictional organisations created for creative purposes. No real church, person, or event is represented.',
+  copyright: '© 2026 The Antimeridian. All members reserved.',
+} as const
+
+export const A11Y_LABELS = {
+  mainNav: 'Main',
+  allRoomsNav: 'All rooms',
+  skipLink: 'Skip to main content',
+  soundOn: 'Sound: on',
+  soundOff: 'Sound: off',
+  soundToggleAction: 'Toggle sound',
+  leave: 'Leave the archive',
+  leaveVisible: 'Leave',
+  shardCounter: 'Shards recovered',
+} as const
+
+/** Archive-styled "Page not found" screen (Requirement 1.4). */
+export const NOT_FOUND = {
+  metaTitle: 'Page not found | The Antimeridian',
+  metaDescription: 'This record is not in the archive.',
+  eyebrow: 'Record 404',
+  title: 'Page not found',
+  intro: 'This record is not in the archive. It may have been removed.',
+  homeLabel: 'Return to The Window',
+} as const

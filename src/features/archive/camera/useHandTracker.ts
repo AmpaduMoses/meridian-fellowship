@@ -1,0 +1,258 @@
+/**
+ * Webcam hand tracking for the Mirror Room (Requirement 37).
+ *
+ * `begin()` is the only place that calls getUserMedia. MediaPipe is loaded with
+ * a dynamic import after permission is granted, and its wasm and model are
+ * self-hosted (paths from src/content/archive/mirror.ts). Each frame becomes at
+ * most one HandSample. No frame is copied, stored or sent anywhere.
+ */
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import type { HandLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision'
+import { MEDIAPIPE_MODEL_PATH, MEDIAPIPE_WASM_PATH } from '../../../content/archive/mirror'
+import type { HandSample } from '../rules/signOfCross'
+
+export type CameraStatus =
+  | 'idle'
+  | 'requesting'
+  | 'loading'
+  | 'running'
+  | 'stopped'
+  | 'denied'
+  | 'not-found'
+  | 'load-failed'
+  | 'unsupported'
+
+export type SampleCallback = (sample: HandSample | null, nowMs: number) => void
+
+export interface HandTracker {
+  status: CameraStatus
+  videoRef: RefObject<HTMLVideoElement | null>
+  /** The only place that calls getUserMedia. */
+  begin: () => Promise<void>
+  /** Idempotent. */
+  stop: () => void
+  /** Registers the (single) per-frame callback. */
+  onSample: (cb: SampleCallback) => void
+}
+
+/** About 15 frames per second. */
+const FRAME_INTERVAL_MS = 1000 / 15
+
+/** Wrist and the three knuckles: steadier than a fingertip. */
+const HAND_POINTS: readonly number[] = [0, 5, 9, 17]
+
+/** Mean of landmarks 0, 5, 9, 17, with x mirrored to match the mirrored preview. */
+export function handSampleFromLandmarks(
+  landmarks: readonly NormalizedLandmark[],
+): HandSample | null {
+  let sx = 0
+  let sy = 0
+  for (const i of HAND_POINTS) {
+    const p = landmarks[i]
+    if (!p) return null
+    sx += p.x
+    sy += p.y
+  }
+  const n = HAND_POINTS.length
+  return { x: 1 - sx / n, y: sy / n }
+}
+
+function errorName(err: unknown): string {
+  return err instanceof Error || err instanceof DOMException ? err.name : ''
+}
+
+export function useHandTracker(): HandTracker {
+  const [status, setStatus] = useState<CameraStatus>('idle')
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const streamRef = useRef<MediaStream | null>(null)
+  const landmarkerRef = useRef<HandLandmarker | null>(null)
+  const callbackRef = useRef<SampleCallback | null>(null)
+  const frameHandleRef = useRef<number | null>(null)
+  const frameKindRef = useRef<'video' | 'raf' | null>(null)
+  /** Bumped by every stop() so an in-flight begin() knows it was cancelled. */
+  const sessionRef = useRef(0)
+  const activeRef = useRef(false)
+
+  const cancelFrame = useCallback((): void => {
+    const handle = frameHandleRef.current
+    if (handle !== null) {
+      const video = videoRef.current
+      if (frameKindRef.current === 'video' && video && 'cancelVideoFrameCallback' in video) {
+        video.cancelVideoFrameCallback(handle)
+      } else {
+        cancelAnimationFrame(handle)
+      }
+    }
+    frameHandleRef.current = null
+    frameKindRef.current = null
+  }, [])
+
+  const release = useCallback((): void => {
+    cancelFrame()
+    const stream = streamRef.current
+    streamRef.current = null
+    if (stream) {
+      for (const track of stream.getTracks()) track.stop()
+    }
+    const landmarker = landmarkerRef.current
+    landmarkerRef.current = null
+    if (landmarker) {
+      try {
+        landmarker.close()
+      } catch {
+        // Already closed.
+      }
+    }
+    const video = videoRef.current
+    if (video) {
+      video.pause()
+      video.srcObject = null
+    }
+  }, [cancelFrame])
+
+  const stop = useCallback((): void => {
+    sessionRef.current += 1
+    const wasActive = activeRef.current
+    activeRef.current = false
+    release()
+    if (wasActive) setStatus('stopped')
+  }, [release])
+
+  const onSample = useCallback((cb: SampleCallback): void => {
+    callbackRef.current = cb
+  }, [])
+
+  const begin = useCallback(async (): Promise<void> => {
+    if (activeRef.current) return
+    const mediaDevices: MediaDevices | undefined =
+      typeof navigator === 'undefined' ? undefined : navigator.mediaDevices
+    if (!mediaDevices || typeof mediaDevices.getUserMedia !== 'function') {
+      setStatus('unsupported')
+      return
+    }
+
+    sessionRef.current += 1
+    const session = sessionRef.current
+    activeRef.current = true
+    const cancelled = (): boolean => sessionRef.current !== session
+
+    const fail = (next: CameraStatus): void => {
+      if (cancelled()) return
+      activeRef.current = false
+      sessionRef.current += 1
+      release()
+      setStatus(next)
+    }
+
+    setStatus('requesting')
+    let stream: MediaStream
+    try {
+      stream = await mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: 640, height: 480 },
+        audio: false,
+      })
+    } catch (err) {
+      const name = errorName(err)
+      if (name === 'NotAllowedError' || name === 'SecurityError') fail('denied')
+      else if (name === 'NotFoundError' || name === 'OverconstrainedError') fail('not-found')
+      else fail('load-failed')
+      return
+    }
+    if (cancelled()) {
+      for (const track of stream.getTracks()) track.stop()
+      return
+    }
+    streamRef.current = stream
+    setStatus('loading')
+
+    try {
+      const video = videoRef.current
+      if (!video) throw new Error('No video element')
+      video.srcObject = stream
+      await video.play()
+      if (cancelled()) return
+
+      const vision = await import('@mediapipe/tasks-vision')
+      if (cancelled()) return
+      const fileset = await vision.FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_PATH)
+      if (cancelled()) return
+
+      const create = (delegate: 'GPU' | 'CPU'): Promise<HandLandmarker> =>
+        vision.HandLandmarker.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: MEDIAPIPE_MODEL_PATH, delegate },
+          numHands: 1,
+          runningMode: 'VIDEO',
+        })
+      let landmarker: HandLandmarker
+      try {
+        landmarker = await create('GPU')
+      } catch {
+        if (cancelled()) return
+        landmarker = await create('CPU')
+      }
+      if (cancelled()) {
+        landmarker.close()
+        return
+      }
+      landmarkerRef.current = landmarker
+    } catch {
+      fail('load-failed')
+      return
+    }
+
+    // Frame loop.
+    let lastRun = 0
+    let lastVideoTime = -1
+    let lastStamp = 0
+    const tick = (): void => {
+      if (cancelled()) return
+      const video = videoRef.current
+      const landmarker = landmarkerRef.current
+      if (!video || !landmarker) return
+      const now = performance.now()
+      if (now - lastRun >= FRAME_INTERVAL_MS && video.currentTime !== lastVideoTime) {
+        lastRun = now
+        lastVideoTime = video.currentTime
+        const stamp = Math.max(now, lastStamp + 1)
+        lastStamp = stamp
+        try {
+          const result = landmarker.detectForVideo(video, stamp)
+          const first = result.landmarks[0]
+          callbackRef.current?.(first ? handSampleFromLandmarks(first) : null, now)
+        } catch {
+          fail('load-failed')
+          return
+        }
+        if (cancelled()) return
+      }
+      schedule()
+    }
+    const schedule = (): void => {
+      const video = videoRef.current
+      if (video && 'requestVideoFrameCallback' in video) {
+        frameKindRef.current = 'video'
+        frameHandleRef.current = video.requestVideoFrameCallback(tick)
+      } else {
+        frameKindRef.current = 'raf'
+        frameHandleRef.current = requestAnimationFrame(tick)
+      }
+    }
+    setStatus('running')
+    schedule()
+  }, [release])
+
+  useEffect(() => {
+    const onHidden = (): void => {
+      if (document.visibilityState === 'hidden') stop()
+    }
+    window.addEventListener('pagehide', stop)
+    document.addEventListener('visibilitychange', onHidden)
+    return () => {
+      window.removeEventListener('pagehide', stop)
+      document.removeEventListener('visibilitychange', onHidden)
+      stop()
+    }
+  }, [stop])
+
+  return { status, videoRef, begin, stop, onSample }
+}

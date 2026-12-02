@@ -1,0 +1,60 @@
+.am-root .am-grounds {
+  padding: 2.25rem 1.75rem;
+  border-radius: 2px;
+  font-family: var(--am-font-type);
+  transform: rotate(0.6deg);
+}
+
+@media (min-width: 640px) {
+  .am-root .am-grounds {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.am-root .am-grounds__caption {
+  margin: 0;
+  font-family: var(--am-font-label);
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+}
+
+.am-root .am-grounds__title {
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.am-root .am-grounds__map {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  font-family: var(--am-font-type);
+}
+
+.am-root .am-grounds__line {
+  stroke: var(--am-ink);
+}
+
+.am-root .am-grounds__faint {
+  stroke-opacity: 0.32;
+}
+
+.am-root .am-grounds__fill {
+  fill: var(--am-ink);
+}
+
+.am-root .am-grounds__red {
+  fill: var(--am-primary);
+}
+
+.am-root .am-grounds__church {
+  fill: color-mix(in oklab, var(--am-ink) 14%, transparent);
+}
+
+.am-root .am-grounds__text {
+  margin: 1.25rem 0 0;
+  font-size: 15px;
+  line-height: 1.625;
+}

@@ -1,0 +1,89 @@
+/**
+ * Copy for File II, Writings (the initiation record). No JSX: components map
+ * `ObservationSegment.emphasis` to the red or wavy-underline styling.
+ */
+
+export interface RecordField {
+  label: string;
+  /** Fixed value. Null means the page supplies it from the member store. */
+  value: string | null;
+  source?: 'name' | 'admitted';
+}
+
+export type ObservationEmphasis = 'plain' | 'red' | 'wavy';
+
+export interface ObservationSegment {
+  text: string;
+  emphasis: ObservationEmphasis;
+}
+
+export interface WritingsContent {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  formOrg: string;
+  formOffice: string;
+  stamp: string;
+  recordTitle: string;
+  fields: readonly RecordField[];
+  admittedPending: string;
+  statusLabel: string;
+  statusStruck: string;
+  statusBound: string;
+  portraitLabel: string;
+  portraitCaption: string;
+  observationsLabel: string;
+  observations: readonly (readonly ObservationSegment[])[];
+  recordedBy: string;
+  witnessedBy: string;
+  sealText: string;
+  sealLabel: string;
+  cardLink: string;
+}
+
+export const writingsContent: WritingsContent = {
+  metaTitle: 'Subject Record 1204',
+  metaDescription: 'File II. A typed initiation record from the archive of The Antimeridian.',
+  eyebrow: 'File II · Writings',
+  title: 'Initiation Record',
+  formOrg: 'The Antimeridian',
+  formOffice: 'Office of Records · Form 6-B',
+  stamp: 'Not to leave the archive',
+  recordTitle: 'Subject Record 1204',
+  fields: [
+    { label: 'Subject no.', value: '1204' },
+    { label: 'Name', value: null, source: 'name' },
+    { label: 'Admitted', value: null, source: 'admitted' },
+    { label: 'Sponsor', value: 'Pastor E. Wren' },
+    { label: 'Came for', value: 'One Sunday' },
+  ],
+  admittedPending: 'recording…',
+  statusLabel: 'Status',
+  statusStruck: 'Visitor',
+  statusBound: 'Bound',
+  portraitLabel: 'Empty portrait frame',
+  portraitCaption: 'Subject 1204',
+  observationsLabel: 'Observations',
+  observations: [
+    [
+      {
+        text: 'Subject arrived alone and stayed after the others had gone. Asked whether the doors were kept locked. Was told, truthfully, that they are not.',
+        emphasis: 'plain',
+      },
+    ],
+    [
+      { text: 'Subject signed without reading the second page. ', emphasis: 'plain' },
+      { text: 'They never read the second page.', emphasis: 'red' },
+    ],
+    [
+      { text: 'Recommended for the Friday vigil. ', emphasis: 'plain' },
+      { text: 'Subject believes this was their own idea.', emphasis: 'wavy' },
+    ],
+  ],
+  recordedBy: 'Recorded by: E. Whitlock, Keeper of Records',
+  witnessedBy: 'Witnessed by the Lightbearers.',
+  sealText: 'BOUND',
+  sealLabel: 'Brass seal, stamped upside down',
+  cardLink: 'Collect your card →',
+};
