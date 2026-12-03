@@ -209,3 +209,11 @@
     content: none;
   }
 }
+
+/* Bound ending: an empty circular photo frame. */
+.testimonials__photo-empty {
+  border: 2px solid var(--color-accent);
+  background: var(--color-border, #e2d9c8);
+  box-shadow: 0 0 0 4px var(--color-bg, #f8f5ee), 0 0 0 5px var(--color-accent);
+  cursor: default;
+}

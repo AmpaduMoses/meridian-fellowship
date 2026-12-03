@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage'
 import JoinPage from './pages/JoinPage'
 
 const ArchiveRoutes = lazy(() => import('./features/archive/ArchiveRoutes'))
+const RevealPage = lazy(() => import('./features/transformation/RevealPage'))
 
 function App() {
   return (
@@ -13,6 +14,14 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="join" element={<JoinPage />} />
       </Route>
+      <Route
+        path="reveal"
+        element={
+          <Suspense fallback={null}>
+            <RevealPage />
+          </Suspense>
+        }
+      />
       <Route
         path="antimeridian/*"
         element={

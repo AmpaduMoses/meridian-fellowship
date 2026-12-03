@@ -1,17 +1,53 @@
-﻿import { Link } from 'react-router-dom'
+﻿import { useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { JoinedLine } from '../../components/archive/Member/JoinedLine'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { GoldRule, Sigil, WaxSeal } from '../../components/archive/Ornaments'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
+import { CHURCH_HOME } from '../../content/archive/lore'
 import { keptContent as copy } from '../../content/archive/kept'
-import { archivePath } from '../../features/archive/routes'
+import { boundContent } from '../../content/signup'
 import { UNRECORDED_NAME } from '../../features/archive/rules/member'
 import { usePageMeta } from '../../features/archive/usePageMeta'
+import { setBound } from '../../features/registration/storage'
 import './KeptPage.css'
 
 export default function KeptPage() {
   usePageMeta(copy.meta.title, copy.meta.description)
   const { fullName } = useMember()
+  const navigate = useNavigate()
+  const still = useReducedMotion() ?? false
+  const [leaving, setLeaving] = useState(false)
+  const fadeTimer = useRef<number | undefined>(undefined)
+
+  // The player is bound until they pass the Mirror Room.
+  useEffect(() => {
+    setBound(true)
+  }, [])
+
+  // Fade to white, then land on the light homepage. Reduced motion skips the fade.
+  const leave = useCallback(() => {
+    if (leaving) return
+    if (still) {
+      void navigate(CHURCH_HOME)
+      return
+    }
+    setLeaving(true)
+    fadeTimer.current = window.setTimeout(() => void navigate(CHURCH_HOME), boundContent.fadeMs)
+  }, [leaving, still, navigate])
+
+  // After 10 seconds the player is returned to their seat without asking.
+  const leaveRef = useRef(leave)
+  useEffect(() => {
+    leaveRef.current = leave
+  }, [leave])
+  useEffect(() => {
+    const id = window.setTimeout(() => leaveRef.current(), boundContent.autoReturnMs)
+    return () => window.clearTimeout(id)
+  }, [])
+  useEffect(() => () => window.clearTimeout(fadeTimer.current), [])
+
   return (
     <PageShell>
       <section className="am-kept">
@@ -36,10 +72,18 @@ export default function KeptPage() {
             </div>
           </div>
         </article>
-        <Link to={archivePath('home')} className="am-btn-rite am-kept__return">
+        <button type="button" className="am-btn-rite am-kept__return" onClick={leave} disabled={leaving}>
           {copy.returnLabel}
-        </Link>
+        </button>
       </section>
+      {!still && (
+        <div
+          aria-hidden="true"
+          className="am-kept__white"
+          data-on={leaving}
+          style={{ transitionDuration: `${boundContent.fadeMs}ms` }}
+        />
+      )}
     </PageShell>
   )
 }

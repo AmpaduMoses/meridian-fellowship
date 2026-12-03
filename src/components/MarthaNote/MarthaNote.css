@@ -1,0 +1,31 @@
+/* Martha's blue biro, at the foot of the homepage. Fades in slowly; opacity only. */
+.martha-note {
+  margin: 0;
+  padding: 2rem 1rem 2.5rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+
+.martha-note[data-visible='true'] {
+  opacity: 1;
+}
+
+.martha-note__link {
+  font-family: 'Reenie Beanie', 'Bradley Hand', cursive;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: #2347a8; /* blue biro; about 7:1 on ivory */
+  text-decoration: none;
+}
+
+.martha-note__link:hover,
+.martha-note__link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .martha-note {
+    transition-duration: 1.5s;
+  }
+}

@@ -14,6 +14,7 @@ import { archivePath } from '../../features/archive/routes'
 import type { Touch } from '../../features/archive/rules/mirrorRite'
 import { useMirrorTouches } from '../../features/archive/useMirrorTouches'
 import { usePageMeta } from '../../features/archive/usePageMeta'
+import { setBound } from '../../features/registration/storage'
 import './MirrorRoomPage.css'
 
 export default function MirrorRoomPage() {
@@ -34,6 +35,7 @@ export default function MirrorRoomPage() {
   useEffect(() => {
     if (outcome === 'daylight') {
       setProgress('mirrorPassed')
+      setBound(false)
       void navigate(archivePath('daylight'))
     } else if (outcome === 'kept') {
       setProgress('riteDone')

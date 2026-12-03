@@ -117,3 +117,12 @@
     font-size: 1rem;
   }
 }
+
+/* Bound ending: the seat that is ready. */
+.gatherings__seat {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-quote);
+}

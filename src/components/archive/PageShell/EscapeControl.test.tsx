@@ -38,7 +38,10 @@ function setup(url = '/antimeridian') {
 const escapeButton = () => screen.getByRole('button', { name: 'Escape the archive' })
 
 describe('EscapeControl', () => {
-  beforeEach(() => clearProgress())
+  beforeEach(() => {
+    window.sessionStorage.clear()
+    clearProgress()
+  })
 
   it('is a button and shows the blocked panel while the window is broken', async () => {
     const user = setup()

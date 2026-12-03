@@ -1,5 +1,6 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { isPanelId } from '../../../features/archive/rules/shatteredWindow'
 import type { PanelId } from '../../../features/archive/rules/shatteredWindow'
 
 export interface ShardsValue {
@@ -11,9 +12,36 @@ export interface ShardsValue {
 
 const ShardsContext = createContext<ShardsValue | null>(null)
 
-/** Which shards have been recovered. In-memory only: a reload forgets them. */
+/** sessionStorage key for the recovered shards. Stays in this tab; never sent anywhere. */
+export const SHARDS_STORAGE_KEY = 'meridian.shards'
+
+function readStoredShards(): ReadonlySet<PanelId> {
+  try {
+    const raw = window.sessionStorage.getItem(SHARDS_STORAGE_KEY)
+    if (raw === null) return new Set()
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return new Set()
+    return new Set(parsed.filter((id): id is PanelId => typeof id === 'string' && isPanelId(id)))
+  } catch {
+    return new Set()
+  }
+}
+
+/**
+ * Which shards have been recovered. Kept in sessionStorage so they survive a trip
+ * back to the church (the bound ending): shards stay found.
+ */
 export function ShardsProvider({ children }: { children: ReactNode }) {
-  const [found, setFound] = useState<ReadonlySet<PanelId>>(() => new Set())
+  const [found, setFound] = useState<ReadonlySet<PanelId>>(readStoredShards)
+
+  useEffect(() => {
+    try {
+      if (found.size === 0) window.sessionStorage.removeItem(SHARDS_STORAGE_KEY)
+      else window.sessionStorage.setItem(SHARDS_STORAGE_KEY, JSON.stringify([...found]))
+    } catch {
+      /* storage unavailable: shards live in memory only */
+    }
+  }, [found])
 
   const value = useMemo<ShardsValue>(
     () => ({
@@ -24,7 +52,6 @@ export function ShardsProvider({ children }: { children: ReactNode }) {
     }),
     [found],
   )
-
   return <ShardsContext.Provider value={value}>{children}</ShardsContext.Provider>
 }
 

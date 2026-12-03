@@ -1,0 +1,23 @@
+/* Labelled field: one label and one value per line. Label font, then body font. */
+.am-root .am-field {
+  display: block;
+  margin: 0;
+}
+
+.am-root .am-field__label {
+  font-family: var(--am-font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.am-root .am-field__value {
+  font-family: var(--am-font-type);
+}
+
+/* "never." stays red wherever it appears. */
+.am-root .am-field__never {
+  color: #b3141b;
+  font-weight: 700;
+}

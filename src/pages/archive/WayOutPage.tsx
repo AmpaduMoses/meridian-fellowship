@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AtmosphereLayer,
@@ -8,6 +9,8 @@ import {
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { TRIAL_DOORS, TRIAL_HUB_COPY } from '../../content/archive/trials'
+import { boundContent } from '../../content/signup'
+import { isBound } from '../../features/registration/storage'
 import type { TrialId } from '../../content/archive/trials'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { archivePath } from '../../features/archive/routes'
@@ -41,6 +44,18 @@ function Foxglove() {
   )
 }
 
+/** Jagged scratches over Lucia's door once the player is bound. Decoration only. */
+function Scratches() {
+  return (
+    <svg className="am-wayout__scratches" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M6 18 L48 52 L30 58 L96 112 L84 118 L150 150" />
+      <path d="M190 12 L142 48 L158 54 L92 104 L106 110 L40 152" />
+      <path d="M12 84 L70 78 L66 88 L134 80 L130 90 L192 82" />
+      <path d="M60 6 L74 40 L66 42 L88 86" />
+    </svg>
+  )
+}
+
 function HymnBook() {
   return (
     <svg className="am-wayout__hymn" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
@@ -54,6 +69,8 @@ function HymnBook() {
 
 export default function WayOutPage() {
   usePageMeta(TRIAL_HUB_COPY.metaTitle, TRIAL_HUB_COPY.metaDescription)
+  // Bound: Lucia's door is scratched through and cannot be opened again.
+  const [bound] = useState(isBound)
 
   return (
     <PageShell>
@@ -68,6 +85,15 @@ export default function WayOutPage() {
         <ul className="am-wayout__grid" aria-label={TRIAL_HUB_COPY.doorsLabel}>
           {TRIAL_DOORS.map((door) => (
             <li key={door.id} className="am-wayout__item">
+              {door.id === 'lucia' && bound ? (
+                <div className="am-wayout__door am-wayout__door--lucia am-wayout__door--scratched">
+                  <span className="am-wayout__number">{door.number}</span>
+                  <Foxglove />
+                  <span className="am-wayout__label am-wayout__label--lucia">{door.title}</span>
+                  <Scratches />
+                  <span className="am-wayout__scratched-note">{boundContent.luciaScratched}</span>
+                </div>
+              ) : (
               <Link
                 to={archivePath(ROUTES[door.id])}
                 className={`am-wayout__door am-wayout__door--${door.id} am-atmo-host`}
@@ -80,6 +106,7 @@ export default function WayOutPage() {
                 {door.id === 'martha' && <HymnBook />}
                 <span className={`am-wayout__label am-wayout__label--${door.id}`}>{door.title}</span>
               </Link>
+              )}
             </li>
           ))}
         </ul>

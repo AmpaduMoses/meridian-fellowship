@@ -19,7 +19,7 @@ function mockMatchMedia(reduced: boolean) {
 
 function renderCard() {
   return render(
-    <MemoryRouter initialEntries={['/antimeridian/membership']}>
+    <MemoryRouter initialEntries={['/antimeridian/membership?demo=1']}>
       <Routes>
         <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
       </Routes>

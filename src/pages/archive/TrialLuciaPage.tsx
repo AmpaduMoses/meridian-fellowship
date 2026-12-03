@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { TrialGame } from '../../components/archive/Trial/TrialGame'
@@ -8,12 +8,18 @@ import { archivePath } from '../../features/archive/routes'
 import { answerLucia, createLucia, luciaProgress } from '../../features/archive/rules/trials'
 import type { LuciaState } from '../../features/archive/rules/trials'
 import { usePageMeta } from '../../features/archive/usePageMeta'
+import { isBound } from '../../features/registration/storage'
 
 const page = TRIAL_PAGE_COPY.lucia
 const TITLE = TRIAL_DOORS.find((d) => d.id === 'lucia')?.title ?? ''
 
-/** Door 1. Never a win state, never sets progress. */
+/** Door 1. Never a win state, never sets progress. Once the player is bound, the door is scratched through. */
 export default function TrialLuciaPage() {
+  if (isBound()) return <Navigate replace to={archivePath('way-out')} />
+  return <LuciaGame />
+}
+
+function LuciaGame() {
   usePageMeta(page.metaTitle, page.metaDescription)
   const [state, setState] = useState<LuciaState>(() => createLucia())
 

@@ -339,3 +339,9 @@
     transition: opacity 0.4s ease;
   }
 }
+
+.am-root .am-lightbearers__glance {
+  display: grid;
+  gap: 0.5rem;
+  white-space: normal;
+}

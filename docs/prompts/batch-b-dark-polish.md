@@ -38,9 +38,24 @@ Use the images in public/images/blood/: blood-drips-top.webp (drips hanging from
 - **Undo in click mode:** clicking the most recently lit light un-lights it, and a "Start again" button clears all four.
 - Explain the gesture in one line above the mirror: "Touch your forehead, your chest, your left shoulder, then your right."
 
+## 4b. File order (story order); change numbering and order only, not the designs
+
+Reorder the archive files so they walk the player through the story, starting from their card and ending at the escape. Use this order everywhere (the Archives desk, the top navigation, the footer links and each page's "File N" label):
+
+1. File I · Membership (your card)
+2. File II · Writings (your initiation record)
+3. File III · Rituals
+4. File IV · The Shepherds
+5. File V · The Lightbearers
+6. File VI · Correspondence
+7. File VII · The Exposed
+8. File VIII · The Way Out (last; sealed until the window is whole)
+
+The Archives page stays the desk/index (not numbered). The Mirror Room, Kept and Daylight are not files and stay out of the list (they are reached through The Way Out). Update tests that check file numbers.
+
 ## 5. The Exposed
 
-Build everything in docs/exposed-and-clues.md: case cards for Eleanor, Ruth, Daniel and the woman who got out (with eleanor-marsh-1958.webp, ruth-akintola-1983.webp and daniel-price-1984.webp pinned beside their clippings); the extra 1918, 1967 and 2003 scraps; the hand-drawn map of Ashford Cross; red threads for the missing and black threads for where he has stood, all taut and straight to the "HE IS THE SAME MAN" hub; the Trial knot below the hub. Case cards open on click or Enter and close on Escape.
+Build everything in docs/exposed-and-clues.md: case cards for Eleanor, Ruth, Daniel and the woman who got out (with eleanor-marsh-1958.webp, ruth-akintola-1983.webp and daniel-price-1984.webp pinned beside their clippings); the extra 1918, 1967 and 2003 scraps; the hand-drawn map of Ashford Cross; red threads for the missing and black threads for where he has stood, all taut and straight to the "HE IS THE SAME MAN" hub; the Trial knot below the hub. Case cards open on click or Enter and close on Escape. Lay the wall out as the evidence board described in "Evidence-board layout" in that doc: the target (HE IS THE SAME MAN plus the strip of five portraits with red marker circles) in the centre, clues in a ring around it, every thread leading inward, with sticky notes, marker circles and pencil dates on cork.
 
 ## 6. Martha's clues
 

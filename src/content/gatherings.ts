@@ -1,8 +1,12 @@
+import { boundContent } from './signup';
+
 export interface GatheringItem {
   name: string;
   day: string;
   time: string;
   membersOnly?: boolean;
+  /** Shown under the row once the player is bound. `{firstName}` is filled in. */
+  boundNote?: string;
 }
 
 export const gatherings: GatheringItem[] = [
@@ -21,5 +25,6 @@ export const gatherings: GatheringItem[] = [
     day: "Friday",
     time: "00:00",
     membersOnly: true,
+    boundNote: boundContent.vigilNote,
   },
 ];

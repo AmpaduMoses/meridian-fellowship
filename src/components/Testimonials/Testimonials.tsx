@@ -12,11 +12,15 @@
 import React, { useState } from 'react';
 import { Lightbox } from '../Lightbox/Lightbox';
 import { testimonials, testimonialsContent, type TestimonialItem } from '../../content/testimonials';
+import { boundContent, fillTemplate } from '../../content/signup';
+import { isBound, readFirstName } from '../../features/registration/storage';
 import { ArchTop, RoseWindow, TraceryDivider } from './TestimonialsDecor';
 import './Testimonials.css';
 
 export function Testimonials(): React.ReactElement {
   const [photo, setPhoto] = useState<TestimonialItem | null>(null);
+  // Bound ending: a new first card for the player, "member since tonight".
+  const [boundName] = useState<string | undefined>(() => (isBound() ? readFirstName() : undefined));
   return (
     <section id="testimonials" className="testimonials" aria-labelledby="testimonials-heading">
       <TraceryDivider position="top" />
@@ -27,6 +31,24 @@ export function Testimonials(): React.ReactElement {
         </h2>
 
         <ul className="testimonials__grid" role="list">
+          {boundName ? (
+            <li className="testimonials__card testimonials__card--bound">
+              <ArchTop />
+              <div
+                className="testimonials__photo-btn testimonials__photo-empty"
+                role="img"
+                aria-label={boundContent.testimonialPhotoLabel}
+              />
+              <blockquote className="testimonials__quote">
+                <p className="testimonials__quote-text quote-italic">"{boundContent.testimonialQuote}"</p>
+                <footer className="testimonials__attribution">
+                  <cite className="label-caps">
+                    {fillTemplate(boundContent.testimonialAttribution, { firstName: boundName })}
+                  </cite>
+                </footer>
+              </blockquote>
+            </li>
+          ) : null}
           {testimonials.map((item: TestimonialItem, index: number) => (
             <li key={index} className="testimonials__card">
               <ArchTop />

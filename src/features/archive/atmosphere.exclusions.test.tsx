@@ -17,6 +17,7 @@ function renderAt(path: string) {
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   clearProgress()
   window.scrollTo = vi.fn()
   if (!window.matchMedia) {

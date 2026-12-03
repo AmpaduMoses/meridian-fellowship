@@ -1,16 +1,18 @@
-import { formatJoinedAt } from '../../../features/archive/rules/member';
-import { useMember } from './MemberContext';
+import { formatJoinedAt } from '../../../features/archive/rules/member'
+import { LabelledField } from '../LabelledField/LabelledField'
+import { useMember } from './MemberContext'
 
 export interface JoinedLineProps {
-  className?: string;
+  className?: string
 }
 
+/** "Joined:" and "Leaves:" as two separate lines. "never." is red (#B3141B). */
 export function JoinedLine({ className }: JoinedLineProps) {
-  const { joinedAt } = useMember();
+  const { joinedAt } = useMember()
   return (
-    <span className={className}>
-      Joined: {joinedAt ? formatJoinedAt(joinedAt) : 'recording…'}.{' '}
-      <span>Leaves: never.</span>
-    </span>
-  );
+    <div className={className}>
+      <LabelledField label="Joined" value={joinedAt ? formatJoinedAt(joinedAt) : 'recording…'} />
+      <LabelledField label="Leaves" value={<span className="am-field__never">never.</span>} />
+    </div>
+  )
 }

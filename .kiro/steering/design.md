@@ -44,3 +44,7 @@ Defined in `src/index.css`. Future light-side pages and components MUST use thes
 - `.quote-italic`: Cormorant Garamond italic, 1.05rem, warm dark grey (#4A443C). For testimonials, bios, scripture, taglines. Larger sizes are set per component with a compound selector (e.g. `.hero__scripture-text.quote-italic`).
 - `.label-meta`: Cinzel 500, 0.7rem, uppercase, letter-spacing 0.15em, muted grey #6B6358 (5.4:1 on ivory). For secondary metadata such as "Serving since 1981" and the Members only badge.
 - Photo frames (team and pastor): `.about__frame`, 2px #B8963E border, 5px ivory mat, 1px outer gold line, inset shadow.
+
+## Site-wide rules
+- **Labelled fields:** every labelled value is its own line, as label then value, with the label in the page's label font and the value in its body font. Never run two fields together in one sentence, line or text node (e.g. "Joined:" and "Leaves:" on the membership card and Kept certificate, "Public role" and "Public bio" in a Lore dossier's "At a glance"). Use `LabelledField` (`src/components/archive/LabelledField`). The word **never.** is red, #B3141B. Unit tests fail if paired labels share a text node.
+- **Join first:** a player must join (`meridian.fullName` in sessionStorage) before any `/antimeridian` route. Otherwise redirect to `/join` with the calm note "Membership is required." Judge mode (`?demo=1`) may bypass this with the name "[unrecorded]" and records nothing.

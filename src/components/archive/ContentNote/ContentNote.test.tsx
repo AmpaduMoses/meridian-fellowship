@@ -6,6 +6,7 @@ import { ArchiveLayout } from '../../../features/archive/ArchiveLayout'
 import { CONTENT_NOTE } from '../../../content/archive/shell'
 
 function renderLayout() {
+  window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   return render(
     <MemoryRouter initialEntries={['/x']}>
       <Routes>

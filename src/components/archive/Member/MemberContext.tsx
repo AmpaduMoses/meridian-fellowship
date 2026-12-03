@@ -8,9 +8,12 @@ import {
 } from 'react';
 import type { ReactNode } from 'react';
 import { normalizeName } from '../../../features/archive/rules/member';
+import { firstNameOf } from '../../../features/registration/storage';
 
 export interface MemberContextValue {
   fullName: string;
+  /** First word of the full name, or '' when no name is known. */
+  firstName: string;
   joinedAt: Date | null;
   issueCard: (name: string) => void;
 }
@@ -18,16 +21,18 @@ export interface MemberContextValue {
 export interface MemberProviderProps {
   children: ReactNode;
   seedName?: string;
+  /** The stored join time, when the player has joined. */
+  seedJoinedAt?: Date;
 }
 
 const MemberContext = createContext<MemberContextValue | null>(null);
 
 /** In-memory only. Nothing is stored or transmitted. */
-export function MemberProvider({ children, seedName }: MemberProviderProps) {
+export function MemberProvider({ children, seedName, seedJoinedAt }: MemberProviderProps) {
   const [fullName, setFullName] = useState<string>(
     () => normalizeName(seedName),
   );
-  const [joinedAt, setJoinedAt] = useState<Date | null>(null);
+  const [joinedAt, setJoinedAt] = useState<Date | null>(seedJoinedAt ?? null);
 
   useEffect(() => {
     // Deliberate post-mount timestamp: joinedAt is null until the page has mounted.
@@ -43,7 +48,7 @@ export function MemberProvider({ children, seedName }: MemberProviderProps) {
   }, []);
 
   const value = useMemo<MemberContextValue>(
-    () => ({ fullName, joinedAt, issueCard }),
+    () => ({ fullName, firstName: firstNameOf(fullName), joinedAt, issueCard }),
     [fullName, joinedAt, issueCard],
   );
 

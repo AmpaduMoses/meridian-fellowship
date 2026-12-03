@@ -1,29 +1,127 @@
+/* Member counter band: a bold, decorative strip under the hero. */
 .member-counter {
-  background: var(--color-ivory, #f8f5ee);
-  border-top: 1px solid #b8954a;
-  border-bottom: 1px solid #b8954a;
-  padding: 1.25rem 1rem;
+  background: #efe9dc;
+  border-top: 4px double var(--color-accent, #b8954a);
+  border-bottom: 4px double var(--color-accent, #b8954a);
+  min-height: 96px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
-.member-counter__line {
-  margin: 0;
+.member-counter__inner {
+  width: 100%;
+  max-width: 1200px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 0.5rem 0.75rem;
+  gap: 1rem;
+}
+
+.member-counter__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.member-counter__emblem {
+  flex: none;
+}
+
+.member-counter__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .member-counter__number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
+  margin: 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 2.75rem;
   font-weight: 600;
   line-height: 1;
-  color: #1f2a44; /* navy on ivory, well above 4.5:1 */
+  color: #1f2a44; /* deep navy on #EFE9DC, well above 4.5:1 */
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  font-feature-settings: 'onum' 1;
 }
 
-.member-counter__suffix {
-  /* .label-caps supplies Cinzel and antique gold (#85651F, 4.97:1) */
+.member-counter__labels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.member-counter__label {
+  margin: 0;
+  font-family: var(--font-label, 'Cinzel', serif);
+  font-weight: 600;
   font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #85651f; /* antique gold, 4.97:1 on ivory */
+}
+
+.member-counter__est {
+  margin: 0;
+  font-family: var(--font-label, 'Cinzel', serif);
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6b6358;
+}
+
+.member-counter__tracery {
+  flex: none;
+  width: 72px;
+  height: auto;
+  color: var(--color-accent, #b8954a);
+}
+
+.member-counter__tracery--right {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+  .member-counter {
+    min-height: 120px;
+    padding: 0.5rem 2rem;
+  }
+
+  .member-counter__row {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .member-counter__labels {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .member-counter__number {
+    font-size: 4rem;
+  }
+
+  .member-counter__label {
+    font-size: 1rem;
+  }
+
+  .member-counter__est {
+    font-size: 0.7rem;
+  }
+
+  .member-counter__tracery {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .member-counter__tracery {
+    width: 44px;
+  }
 }

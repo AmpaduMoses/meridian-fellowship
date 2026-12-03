@@ -97,3 +97,23 @@
   letter-spacing: 0.15em;
 }
 .am-root .am-kept__return { margin-top: 3.5rem; }
+
+/* Slow fade to white on the way back to the church. Never a flash. */
+.am-root .am-kept__white {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: oklch(1 0 0);
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.am-root .am-kept__white[data-on='true'] {
+  opacity: 1;
+}
+
+.am-root .am-kept__joined {
+  text-align: center;
+}

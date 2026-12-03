@@ -1,0 +1,263 @@
+/*
+ * The Reveal. Light to dark in about two seconds: ivory and gold drain to black and red.
+ * Every change is a slow transition. Nothing flashes, and nothing goes brighter.
+ */
+.reveal {
+  --rv-fg: #1f2a44;
+  --rv-accent: #b8954a;
+  --rv-text-muted: #4a443c;
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem;
+  overflow: hidden;
+  background: #f8f5ee;
+  color: var(--rv-fg);
+  text-align: center;
+  transition:
+    background-color 2s ease-in-out,
+    color 2s ease-in-out;
+}
+
+.reveal[data-drained='true'] {
+  --rv-fg: #e8e0d0;
+  --rv-accent: #8e1b1b;
+  --rv-text-muted: #c9bfa9;
+  background: #0b0708;
+}
+
+.reveal[data-stage='card'] {
+  justify-content: flex-start;
+}
+
+/* The statue, dimmed and slightly blurred so the cross stays the focus. */
+.reveal__bg {
+  position: absolute;
+  inset: -12px;
+  background: url('/images/dark-church-judas-kiss-statue.webp') center / cover no-repeat;
+  filter: blur(3px) brightness(0.55) saturate(0.85);
+  transition: filter 2s ease-in-out;
+}
+
+.reveal[data-drained='true'] .reveal__bg {
+  filter: blur(4px) brightness(0.22) saturate(0.35);
+}
+
+.reveal__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 2s ease-in-out;
+}
+
+/* Warm ivory wash: strong enough to keep the navy text readable at the start. */
+.reveal__wash--warm {
+  background: radial-gradient(ellipse at center, rgba(248, 245, 238, 0.78), rgba(239, 233, 220, 0.6));
+  opacity: 1;
+}
+
+.reveal__wash--cold {
+  background: radial-gradient(ellipse at center, rgba(11, 7, 8, 0.7), rgba(11, 7, 8, 0.92) 70%, rgba(60, 8, 10, 0.9));
+  opacity: 0;
+}
+
+.reveal[data-drained='true'] .reveal__wash--warm {
+  opacity: 0;
+}
+
+.reveal[data-drained='true'] .reveal__wash--cold {
+  opacity: 1;
+}
+
+.reveal__intro,
+.reveal__processing,
+.reveal__after {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.reveal__logo {
+  display: block;
+  color: var(--rv-accent);
+  transition: color 2s ease-in-out;
+}
+
+/* Starts at the old orientation and turns to the new one. */
+.reveal__logo--flip {
+  animation: reveal-logo-flip 2s ease-in-out both;
+}
+
+@keyframes reveal-logo-flip {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.reveal__heading {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--rv-fg);
+  transition: color 2s ease-in-out;
+}
+
+.reveal__accept {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  color: var(--rv-accent);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 2s ease-in-out;
+}
+
+.reveal__accept:disabled {
+  cursor: default;
+}
+
+.reveal__accept-label {
+  font-family: var(--font-label, 'Cinzel', serif);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rv-fg);
+  transition: color 2s ease-in-out;
+}
+
+.reveal__hint {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-quote, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--rv-text-muted);
+  transition: color 2s ease-in-out;
+}
+
+.reveal__cross {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 134px;
+}
+
+.reveal__cross-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reveal__cross--spin {
+  transition: transform 2s ease-in-out;
+}
+
+.reveal__cross--spin[data-flipped='true'] {
+  transform: rotate(180deg);
+}
+
+.reveal__cross-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.reveal__cross-layer[data-visible='true'] {
+  opacity: 1;
+}
+
+.reveal__cross-layer--inverted {
+  transform: rotate(180deg);
+}
+
+.reveal__processing {
+  min-height: 60dvh;
+  justify-content: center;
+  background: transparent;
+}
+
+.reveal__after {
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+
+.reveal__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 2rem;
+}
+
+.reveal__line {
+  margin: 0;
+  font-family: var(--am-font-serif, 'EB Garamond', serif);
+  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
+  line-height: 1.4;
+  color: #e8e0d0;
+  animation: reveal-line-in 1.2s ease both;
+}
+
+.reveal__line--last {
+  color: #e8e0d0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.reveal__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+  animation: reveal-line-in 1.4s ease both;
+}
+
+.reveal__enter {
+  display: inline-block;
+}
+
+@keyframes reveal-line-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal__bg,
+  .reveal__wash,
+  .reveal__logo,
+  .reveal__heading,
+  .reveal__accept,
+  .reveal__accept-label,
+  .reveal__hint {
+    transition-duration: 1.2s;
+  }
+
+  .reveal__logo--flip {
+    animation: none;
+  }
+
+  .reveal__cross--spin {
+    transition: none;
+  }
+}

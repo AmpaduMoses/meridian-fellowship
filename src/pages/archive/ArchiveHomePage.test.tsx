@@ -17,6 +17,7 @@ function renderHome() {
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  window.sessionStorage.setItem('meridian.fullName', 'Ada Lovelace')
   clearProgress()
   window.scrollTo = vi.fn()
   if (!window.matchMedia) {

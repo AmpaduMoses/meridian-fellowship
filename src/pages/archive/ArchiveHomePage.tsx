@@ -22,7 +22,7 @@ const delay = (seconds: number) => ({ animationDelay: `${seconds}s` })
 
 export default function ArchiveHomePage() {
   usePageMeta(HOME.metaTitle, HOME.metaDescription)
-  const { fullName } = useMember()
+  const { firstName } = useMember()
   const { found, reset } = useShards()
   const { restored } = windowProgress(found)
   const [twin, setTwin] = useState<Twin | null>(null)
@@ -56,7 +56,7 @@ export default function ArchiveHomePage() {
             </section>
             <div className="am-home__lines">
               {HOME.lines.map((line) => (
-                <p key={line}>{fillName(line, fullName)}</p>
+                <p key={line}>{fillName(line, firstName)}</p>
               ))}
             </div>
           </div>

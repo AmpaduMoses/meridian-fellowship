@@ -12,9 +12,13 @@
 
 import React from 'react';
 import { gatherings } from '../../content/gatherings';
+import { fillTemplate } from '../../content/signup';
+import { isBound, readFirstName } from '../../features/registration/storage';
 import './Gatherings.css';
 
 export function Gatherings(): React.ReactElement {
+  // Bound ending: the Vigil card tells the player their seat is ready.
+  const [boundName] = React.useState<string | undefined>(() => (isBound() ? readFirstName() : undefined));
   return (
     <section id="gatherings" className="gatherings" aria-labelledby="gatherings-heading">
       <div className="gatherings__inner">
@@ -41,6 +45,9 @@ export function Gatherings(): React.ReactElement {
                 <span className="gatherings__separator" aria-hidden="true">·</span>
                 <time className="gatherings__time">{item.time}</time>
               </div>
+              {boundName && item.boundNote ? (
+                <p className="gatherings__seat">{fillTemplate(item.boundNote, { firstName: boundName })}</p>
+              ) : null}
             </li>
           ))}
         </ul>

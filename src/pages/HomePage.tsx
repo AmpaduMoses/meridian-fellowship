@@ -1,4 +1,4 @@
-﻿/**
+/**
  * HomePage — The Meridian Fellowship
  *
  * Assembles the public-facing homepage in the correct section order:
@@ -18,6 +18,7 @@ import { Gatherings } from '../components/Gatherings/Gatherings';
 import { Shepherds } from '../components/Shepherds/Shepherds';
 import { WindowSection } from '../components/WindowSection/WindowSection';
 import { Testimonials } from '../components/Testimonials/Testimonials';
+import { MarthaNote } from '../components/MarthaNote/MarthaNote';
 
 export function HomePage(): React.ReactElement {
   return (
@@ -29,6 +30,7 @@ export function HomePage(): React.ReactElement {
       <WindowSection />
       <Gatherings />
       <Testimonials />
+      <MarthaNote />
     </>
   );
 }

@@ -153,3 +153,35 @@
     transform: rotate(-1.5deg);
   }
 }
+
+/* Bound: Lucia's door is scratched through and will not open again. */
+.am-root .am-wayout__door--scratched {
+  cursor: not-allowed;
+  filter: saturate(0.55) brightness(0.85);
+}
+
+.am-root .am-wayout__door--scratched:hover {
+  transform: rotate(-1.5deg);
+}
+
+.am-root .am-wayout__scratches {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #8e1b1b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.am-root .am-wayout__scratched-note {
+  position: relative;
+  margin-top: auto;
+  font-family: var(--am-font-type);
+  font-size: 0.85rem;
+  color: #8e1b1b;
+}

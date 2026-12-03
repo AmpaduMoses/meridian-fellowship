@@ -43,6 +43,7 @@ const pathname = () => screen.getByTestId('where').textContent
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   clearProgress()
   forced.found = null
   window.scrollTo = vi.fn()

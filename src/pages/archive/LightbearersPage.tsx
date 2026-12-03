@@ -10,6 +10,7 @@ import { EmptyFrame, Scripture, SigilDivider } from '../../components/archive/Or
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
+import { LabelledField } from '../../components/archive/LabelledField/LabelledField'
 import { DossierModal } from '../../components/archive/DossierModal/DossierModal'
 import { Lightbox } from '../../components/Lightbox/Lightbox'
 import { aboutContent } from '../../content/about'
@@ -17,7 +18,9 @@ import {
   DOSSIER_TRIGGERS,
   buildLightbearers,
   dossierFor,
+  glanceFields,
   type DossierEntry,
+  type DossierSegment,
   type LightbearerRecord,
 } from '../../content/archive/lightbearers'
 import { lamplightersContent as lamp } from '../../content/archive/lamplighters'
@@ -27,10 +30,39 @@ import { usePageMeta } from '../../features/archive/usePageMeta'
 import './LightbearersPage.css'
 
 function EntryBody({ bearer, entry }: { bearer: LightbearerRecord; entry: DossierEntry }) {
-  const trigger = DOSSIER_TRIGGERS[`${bearer.id}:${entry.heading}`]
+  if (entry.heading !== 'At a glance') {
+    return <Segments bearer={bearer} heading={entry.heading} segments={entry.segments} />
+  }
+  // One labelled field per line: label first, then value.
+  return (
+    <div className="am-lightbearers__glance">
+      {glanceFields(entry.segments).map((field, i) => {
+        const value = <Segments bearer={bearer} heading={entry.heading} segments={field.segments} />
+        return field.label ? (
+          <LabelledField key={i} label={field.label} value={value} />
+        ) : (
+          <div key={i} className="am-field">
+            {value}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function Segments({
+  bearer,
+  heading,
+  segments,
+}: {
+  bearer: LightbearerRecord
+  heading: DossierEntry['heading']
+  segments: readonly DossierSegment[]
+}) {
+  const trigger = DOSSIER_TRIGGERS[`${bearer.id}:${heading}`]
   return (
     <>
-      {entry.segments.map((segment, i) =>
+      {segments.map((segment, i) =>
         segment.kind === 'trigger' && trigger ? (
           <ShardTrigger
             key={i}

@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { EyeTriangle } from '../../components/archive/Atmosphere'
-import { JoinedLine } from '../../components/archive/Member/JoinedLine'
 import { useMember } from '../../components/archive/Member/MemberContext'
-import { GoldRule } from '../../components/archive/Ornaments/Rules'
-import { GuillocheBorder } from '../../components/archive/Ornaments/GuillocheBorder'
-import { InvertedCross } from '../../components/archive/Ornaments/InvertedCross'
-import { Sigil } from '../../components/archive/Ornaments/Sigil'
-import { WaxSeal } from '../../components/archive/Ornaments/WaxSeal'
+import { MembershipCard } from '../../components/archive/Member/MembershipCard'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { membershipContent as c } from '../../content/archive/membership'
@@ -119,46 +113,12 @@ export default function MembershipPage() {
           </ul>
         </div>
 
-        <div className="am-membership__card-wrap">
-          <div className="am-brass am-membership__edge">
-            <article className="am-membership__card">
-              <div className="am-membership__inner" aria-hidden="true" />
-              <GuillocheBorder className="am-membership__guilloche" />
-              <InvertedCross className="am-membership__corner am-membership__corner--tl" />
-              <InvertedCross className="am-membership__corner am-membership__corner--tr" />
-              <InvertedCross className="am-membership__corner am-membership__corner--bl" />
-              <InvertedCross className="am-membership__corner am-membership__corner--br" />
-              <EyeTriangle className="am-membership__eye" opacity={0.28} />
-              <header className="am-membership__card-head">
-                <div className="am-membership__brand">
-                  <Sigil className="am-membership__sigil" />
-                  <span className="am-membership__org">{c.cardOrg}</span>
-                </div>
-                <span className="am-membership__kind">{c.cardLabel}</span>
-              </header>
-              <div className="am-membership__ident">
-                <p className="am-membership__motto">{c.cardMotto}</p>
-                <p className="am-membership__name" aria-label={stage === 'typing' ? cardName : undefined}>
-                  {shownName}
-                  {stage === 'typing' && <span aria-hidden="true" className="am-membership__caret" />}
-                </p>
-                <h2 className="am-membership__number">{c.cardNumber}</h2>
-              </div>
-              {stage === 'stamped' && (
-                <WaxSeal className="am-membership__seal">
-                  <span className="am-membership__seal-text">{c.sealLabel}</span>
-                </WaxSeal>
-              )}
-              <footer className="am-membership__card-foot">
-                <GoldRule />
-                <div className="am-membership__foot-row">
-                  <JoinedLine className="am-membership__joined" />
-                  <p className="am-lucia-script am-membership__received">{c.cardReceivedBy}</p>
-                </div>
-              </footer>
-            </article>
-          </div>
-        </div>
+        <MembershipCard
+          shownName={shownName}
+          fullName={cardName}
+          typing={stage === 'typing'}
+          stamped={stage === 'stamped'}
+        />
       </section>
     </PageShell>
   )

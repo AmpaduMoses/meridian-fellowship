@@ -139,6 +139,40 @@ export interface DossierEntry {
   segments: readonly DossierSegment[];
 }
 
+/** One line of an "At a glance" block: an optional label, then its value. */
+export interface GlanceField {
+  label?: string;
+  segments: readonly DossierSegment[];
+}
+
+/**
+ * Splits an "At a glance" entry into one field per paragraph. A paragraph that
+ * starts "Label: value" becomes a labelled field; others (e.g. "Mortal.") have no label.
+ * Shard trigger segments stay inside the field they sit in.
+ */
+export function glanceFields(segments: readonly DossierSegment[]): readonly GlanceField[] {
+  const blocks: DossierSegment[][] = [[]];
+  for (const segment of segments) {
+    if (segment.kind === 'trigger') {
+      blocks[blocks.length - 1].push(segment);
+      continue;
+    }
+    segment.text.split('\n\n').forEach((piece, index) => {
+      if (index > 0) blocks.push([]);
+      if (piece !== '') blocks[blocks.length - 1].push({ kind: 'text', text: piece });
+    });
+  }
+  return blocks
+    .filter((block) => block.length > 0)
+    .map((block): GlanceField => {
+      const [first, ...rest] = block;
+      if (first.kind === 'text') {
+        const match = /^([^:]{1,40}): ([\s\S]*)$/.exec(first.text);
+        if (match) return { label: match[1], segments: [{ kind: 'text', text: match[2] }, ...rest] };
+      }
+      return { segments: block };
+    });
+}
 export interface DossierShardTrigger {
   /** Shard (panel) id this trigger opens. */
   shardId: 'the-wolf' | 'the-denial';
@@ -260,7 +294,8 @@ const trig = (text: string): DossierSegment => ({ kind: 'trigger', text });
 const TOSIN: DossierText = {
   entries: {
     'At a glance': paras(
-      'Public role: Deacon, Outreach & Missions. Public bio: “Tosin brings Meridian to those who need it most.”',
+      'Public role: Deacon, Outreach & Missions',
+      'Public bio: “Tosin brings Meridian to those who need it most.”',
       'True role: The Hand of the Shepherd. The most ruthless Lightbearer, and the only one the others are afraid of. Second only to Elias, and never allowed to forget it.',
       'From: Lagos, Nigeria. Born 1948, now 78.',
       'Before Meridian: served in the Nigerian Army, rising to sergeant.',
@@ -323,7 +358,8 @@ const TOSIN: DossierText = {
 const LUCIA: DossierText = {
   entries: {
     'At a glance': paras(
-      'Public role: Hospitality & Welcome. Public bio: “Lucia is the first smile you’ll see at Meridian.”',
+      'Public role: Hospitality & Welcome',
+      'Public bio: “Lucia is the first smile you’ll see at Meridian.”',
       'True role: Intake. The only woman among the Lightbearers, and more dangerous than most of the men. Tosin is the Hand. Lucia is the poison.',
       'From: Florence, Italy. Her family came from Triora, in the Ligurian mountains. Born 1975, now 51.',
       'Joined: 1998, aged 23. She has been the first smile at Meridian for twenty-eight years. She was the first smile the twins saw.',
@@ -382,7 +418,8 @@ const LUCIA: DossierText = {
 const EARL: DossierText = {
   entries: {
     'At a glance': paras(
-      'Public role: Pastoral Care. Public bio: “Earl visits every new member at home, to make sure they’re settling in.”',
+      'Public role: Pastoral Care',
+      'Public bio: “Earl visits every new member at home, to make sure they’re settling in.”',
       'True role: Keeper of Records.',
       'From: Macon, Georgia. Born 1950, now 76.',
       'Joined: 1981.',
@@ -429,7 +466,8 @@ const DMITRI: DossierText = {
     'At a glance': [
       t(
         paras(
-          'Public role: Worship & Music. Public bio: “Dmitri leads our choir and the Friday Midnight Vigil.”',
+          'Public role: Worship & Music',
+          'Public bio: “Dmitri leads our choir and the Friday Midnight Vigil.”',
           'True role: Choirmaster of the Vigil.',
           'From: Ivanovo, Russia. Born 1968, now 58.',
           'Joined: 1994.',
@@ -479,7 +517,8 @@ const DMITRI: DossierText = {
 const TWINS: DossierText = {
   entries: {
     'At a glance': paras(
-      'Public role: Youth & Young Adults. Public bio: “Our twins make every young newcomer feel instantly at home.”',
+      'Public role: Youth & Young Adults',
+      'Public bio: “Our twins make every young newcomer feel instantly at home.”',
       'True roles: Ji-hoon is the Keeper of the Way In. Ji-hyun is the Keeper of the Way Out. One trap in two halves.',
       'From: Busan, South Korea. Born 2001, now 25. Ji-hoon is older by four minutes.',
       'Not identical: they are fraternal twins and look nothing alike. People never guess they’re brothers until they hear them speak, because they talk, move and pause exactly alike.',

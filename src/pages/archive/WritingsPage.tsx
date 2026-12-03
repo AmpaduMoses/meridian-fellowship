@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AtmosphereLayer,
@@ -11,19 +12,29 @@ import { PaperFrame } from '../../components/archive/Ornaments/PaperFrame'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { writingsContent as c } from '../../content/archive/writings'
+import { answerLabel, readbackFor } from '../../content/signup'
 import type { RecordField } from '../../content/archive/writings'
 import { archivePath } from '../../features/archive/routes'
 import { UNRECORDED_NAME, formatJoinedAt } from '../../features/archive/rules/member'
+import { readAnswers } from '../../features/registration/storage'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './WritingsPage.css'
 
 export default function WritingsPage() {
   usePageMeta(c.metaTitle, c.metaDescription)
   const { fullName, joinedAt } = useMember()
+  const [answers] = useState(readAnswers)
+  const readbackLines = c.readbackKeys.flatMap((key) => {
+    const line = readbackFor(key, answers?.[key])
+    return line ? [line] : []
+  })
 
   const valueFor = (field: RecordField): string => {
     if (field.source === 'name') return fullName || UNRECORDED_NAME
     if (field.source === 'admitted') return joinedAt ? formatJoinedAt(joinedAt) : c.admittedPending
+    if (field.source === 'answer' && field.answerKey) {
+      return answerLabel(field.answerKey, answers?.[field.answerKey]) ?? ''
+    }
     return field.value ?? ''
   }
 
@@ -53,7 +64,7 @@ export default function WritingsPage() {
                 <div key={field.label} className="am-writings__row">
                   <dt>{field.label}</dt>
                   <dd>
-                    {field.pending ? (
+                    {field.pending && valueFor(field) === '' ? (
                       <span className="am-writings__pending">{c.pendingText}</span>
                     ) : (
                       valueFor(field)
@@ -90,6 +101,14 @@ export default function WritingsPage() {
               </p>
             ))}
           </div>
+          {readbackLines.length > 0 && (
+            <div className="am-writings__observations am-writings__readback">
+              <h3 className="am-writings__obs-label">{c.readbackLabel}</h3>
+              {readbackLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
           <footer className="am-writings__footer">
             <div>
               <p className="am-writings__recorded">{c.recordedBy}</p>

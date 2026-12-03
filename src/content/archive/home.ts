@@ -19,8 +19,8 @@ export const HOME = {
     "Shattered outward, from the inside, in 2003. The window on the church's public site is a replica.",
   /** Delay (seconds) of the block holding the title and the first two lines. */
   titleDelay: 0.2,
-  /** Lines fading in with the title. `{fullName}` is replaced by the visitor's name. */
-  lines: ['The door you came through is gone.', 'You were expected, {fullName}.'],
+  /** Lines fading in with the title. `{firstName}` is replaced by the visitor's first name. */
+  lines: ['The door you came through is gone.', 'You were expected, {firstName}.'],
   /** The closing line, fading in later. */
   seatLine: { text: 'We have kept your seat since 1906.', delay: 3 } satisfies FadingLine,
   /** Member count line shown under the intro lines. */
@@ -55,11 +55,11 @@ export const HOME = {
 } as const
 
 /**
- * Replaces `{fullName}` in a home line with the visitor's name. With no name,
+ * Replaces `{firstName}` in a home line with the visitor's first name. With no name,
  * the placeholder and its leading ", " are dropped ("You were expected.").
  */
-export function fillName(line: string, fullName: string): string {
-  const name = fullName.trim()
-  if (name === '') return line.replace(', {fullName}', '').replace('{fullName}', '')
-  return line.replace('{fullName}', name)
+export function fillName(line: string, firstName: string): string {
+  const name = firstName.trim()
+  if (name === '') return line.replace(', {firstName}', '').replace('{firstName}', '')
+  return line.replace('{firstName}', name)
 }
