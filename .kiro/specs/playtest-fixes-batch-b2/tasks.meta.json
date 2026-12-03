@@ -1,0 +1,172 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration tests": {
+      "status": "passed",
+      "failingExample": "answerTrial: three wrong answers leave status 'playing' at index 0 (expected 'failed'); 4 right + 2 wrong stays 'playing' (expected 'passed'); LUCIA_QUESTIONS.length is 7; FOOTER.schedule is 'Fridays 00:00 · Fridays 00:00 · Fridays 00:00 (members)'",
+      "lastRunTimestamp": 1796308562761
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration tests": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391072
+      },
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308398315
+      },
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308574900
+      }
+    ],
+    "2. Write preservation tests (BEFORE implementing the fix)": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391250
+      },
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308578889
+      },
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308864713
+      }
+    ],
+    "3.1 Section 1: the three games (rules, copy, components)": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391317
+      },
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308868985
+      },
+      {
+        "executionId": "1a717f1a-5380-443d-9f72-54f287d72d0e",
+        "chatSessionId": "sess_d728f83b-93be-4acd-b36b-e63597c3f068",
+        "timestamp": 1796311144909
+      },
+      {
+        "executionId": "1a717f1a-5380-443d-9f72-54f287d72d0e",
+        "chatSessionId": "sess_d728f83b-93be-4acd-b36b-e63597c3f068",
+        "timestamp": 1796311686370
+      }
+    ],
+    "3.2 Section 2: The Way Out page": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391404
+      }
+    ],
+    "3.3 Section 3: Martha's clues, dock and shard counter": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391482
+      }
+    ],
+    "3.4 Section 4: Martha's notebook": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391571
+      }
+    ],
+    "3.5 Section 5: Left on the table": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391643
+      }
+    ],
+    "3.6 Section 6: The Exposed": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391779
+      }
+    ],
+    "3.7 Section 7: finding a shard": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391871
+      }
+    ],
+    "3.8 Section 8: membership card": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308391967
+      }
+    ],
+    "3.9 Section 9: Rituals": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392048
+      }
+    ],
+    "3.10 Section 10: footers and 06/06/06": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392144
+      }
+    ],
+    "3.11 Verify bug condition exploration tests now pass": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392239
+      }
+    ],
+    "3.12 Verify preservation tests still pass": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392319
+      }
+    ],
+    "4. Update existing tests that check old wording": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392390
+      }
+    ],
+    "5. Update `docs/escape-games.md`": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392483
+      }
+    ],
+    "6. Run the full check suite": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392560
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "6d0fbb47-007f-4a0c-802d-3fea8d3ff4f6",
+        "chatSessionId": "sess_448f4683-5114-487e-9179-3005e2909091",
+        "timestamp": 1796308392645
+      }
+    ]
+  }
+}

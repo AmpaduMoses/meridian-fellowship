@@ -1,118 +1,141 @@
-/* Member counter band: a bold, decorative strip under the hero. */
+/* Member counter band: the church's founding line, then the roll count. */
 .member-counter {
   background: #efe9dc;
   border-top: 4px double var(--color-accent, #b8954a);
   border-bottom: 4px double var(--color-accent, #b8954a);
-  min-height: 96px;
-  padding: 0.5rem 1rem;
+  min-height: 150px;
+  padding: 1.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
 }
 
+/* Three columns: the tracery sits in the outer columns, well clear of the text. */
 .member-counter__inner {
   width: 100%;
   max-width: 1200px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  column-gap: 1.5rem;
 }
 
 .member-counter__center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.6rem;
 }
 
 .member-counter__emblem {
   flex: none;
 }
 
-.member-counter__row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-}
-
-.member-counter__number {
-  margin: 0;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
-  font-size: 2.75rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #1f2a44; /* deep navy on #EFE9DC, well above 4.5:1 */
-  font-variant-numeric: oldstyle-nums tabular-nums;
-  font-feature-settings: 'onum' 1;
-}
-
-.member-counter__labels {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-}
-
-.member-counter__label {
-  margin: 0;
-  font-family: var(--font-label, 'Cinzel', serif);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #85651f; /* antique gold, 4.97:1 on ivory */
-}
-
+/* The headline: when the church was founded. */
 .member-counter__est {
   margin: 0;
   font-family: var(--font-label, 'Cinzel', serif);
-  font-weight: 500;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6b6358;
+  color: #1f2a44; /* deep navy on #EFE9DC */
+  line-height: 1.2;
+}
+
+/* A short gold rule with a dot in the middle, between the two ideas. */
+.member-counter__rule {
+  position: relative;
+  display: block;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8954a 20%, #b8954a 80%, transparent);
+}
+
+.member-counter__rule-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8954a;
+  transform: translate(-50%, -50%);
+}
+
+/* The count: "114,203 members welcomed" on one line. */
+.member-counter__row {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.75rem;
+}
+
+.member-counter__number {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #85651f; /* antique gold, 4.97:1 on ivory */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.member-counter__label {
+  font-family: var(--font-label, 'Cinzel', serif);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #85651f;
 }
 
 .member-counter__tracery {
   flex: none;
-  width: 72px;
+  width: 64px;
   height: auto;
   color: var(--color-accent, #b8954a);
 }
 
+.member-counter__tracery--left {
+  justify-self: end;
+}
+
 .member-counter__tracery--right {
+  justify-self: start;
   transform: scaleX(-1);
 }
 
 @media (min-width: 768px) {
   .member-counter {
-    min-height: 120px;
-    padding: 0.5rem 2rem;
+    min-height: 190px;
+    padding: 2.25rem 2rem;
   }
 
-  .member-counter__row {
-    flex-direction: row;
-    gap: 1.5rem;
+  .member-counter__inner {
+    column-gap: 4rem;
   }
 
-  .member-counter__labels {
-    align-items: flex-start;
-    text-align: left;
+  .member-counter__center {
+    gap: 0.75rem;
+  }
+
+  .member-counter__est {
+    font-size: 2rem;
+  }
+
+  .member-counter__rule {
+    width: 200px;
   }
 
   .member-counter__number {
-    font-size: 4rem;
+    font-size: 2.75rem;
   }
 
   .member-counter__label {
     font-size: 1rem;
-  }
-
-  .member-counter__est {
-    font-size: 0.7rem;
   }
 
   .member-counter__tracery {
@@ -121,7 +144,16 @@
 }
 
 @media (max-width: 480px) {
+  .member-counter__inner {
+    column-gap: 0.75rem;
+  }
+
+  .member-counter__est {
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+  }
+
   .member-counter__tracery {
-    width: 44px;
+    width: 36px;
   }
 }

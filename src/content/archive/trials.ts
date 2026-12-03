@@ -2,8 +2,10 @@
  * The Way Out: the three trials. Copy source: docs/escape-games.md.
  * Types and data only. The rules (shuffle, restart, progression) live elsewhere.
  *
- * - Lucia has 7 questions, Martha 6, the investigator 6. Counts are derived from the data;
- *   Lucia's final label is computed in rules/trials.ts as `Question ${total + 1} of ${total}`.
+ * - Lucia, Martha and the investigator each have 6 questions. Counts are derived from the data;
+ *   Lucia's final label is computed in rules/trials.ts as `Question ${total + 1} of ${total}`,
+ *   so it reads "Question 7 of 6". Her old first question ("The truth shall ___ you free") is
+ *   gone: her warning card now carries the misquote.
  * - Only Lucia's scripture-matching questions carry `referenceTexts`.
  * - The correct index refers to the options as authored (unshuffled).
  */
@@ -102,11 +104,6 @@ const KJV_REFERENCE_TEXTS = {
 
 /** Door 1: Lucia's game. Unwinnable: no question has a correct option. */
 export const LUCIA_QUESTIONS: readonly TrialQuestion[] = [
-  {
-    // The KJV (John 8:32) says "make". Lucia's note says "set".
-    question: 'Complete the verse: "The truth shall ___ you free."',
-    options: ['set', 'lead', 'keep', 'bring'],
-  },
   {
     // None. It isn't in the Bible.
     question: 'Select the scripture that matches: "God helps those who help themselves."',
@@ -263,8 +260,6 @@ export const INVESTIGATOR_QUESTIONS: readonly WinnableTrialQuestion[] = [
 ]
 /** Copy shared by the true games (Martha, investigator). */
 export const TRIAL_COPY = {
-  /** Shown after one wrong answer. The game restarts from question 1 with shuffled options. */
-  noticed: 'Ji-hyun has noticed you.',
   /** Shown when every answer is right. Leads to the Mirror Room. */
   won: 'The door opens.',
   /** Progress label is "Question n of 6" (doc). Parts are exported; formatting comes in 3.2. */
@@ -275,13 +270,17 @@ export const TRIAL_COPY = {
 /** Copy for Door 1 (Lucia). */
 export const LUCIA_COPY = {
   /** Met with every answer; the game moves on anyway. */
-  warm: 'Yes\u2026 almost.',
+  warm: 'Almost, dear.',
   finalNote: "You're so close. There is a quicker way. Meet me at the altar.",
   /**
    * Label of the only button; leads to the Rite of Departure (chest first), then /kept.
    * The doc gives no button text. This is a placeholder reusing the note's last line.
    */
   finalButton: 'Meet me at the altar',
+  /** Her warning card, a deliberate misquote of John 8:32 (the KJV says "make"). */
+  warning: 'Remember, dear: the truth shall set you free.',
+  begin: 'Begin',
+  tinyPrint: 'There are no bugs in this game.',
   /** What Martha warned (quoted from her notebook). */
   marthaWarning: 'Do not trust any note that misquotes the Word.',
 } as const
@@ -293,6 +292,9 @@ export const TRIAL_HUB_COPY = {
   eyebrow: `${fileLabel('/antimeridian/way-out')} \u00B7 The window is whole`,
   title: 'The Way Out',
   intro: 'Three doors in candlelight. Pick one.',
+  /** Small type directly under the intro line. */
+  rules:
+    'Each door holds six questions. Answer at least four correctly to pass. A third wrong answer sends you back to the doors. One door is enough to reach the Mirror Room, but you may try them all.',
   doorsLabel: 'The three doors',
 } as const
 
@@ -301,7 +303,7 @@ export const TRIAL_PAGE_COPY: Readonly<
 > = {
   lucia: {
     metaTitle: 'The Secret Way',
-    metaDescription: 'An unsigned note and seven questions.',
+    metaDescription: 'An unsigned note and six questions.',
     eyebrow: 'Door 1',
   },
   martha: {
@@ -320,6 +322,9 @@ export const TRIAL_UI_COPY = {
   /** Label of the link shown after winning. */
   mirrorLink: 'Enter the Mirror Room',
   backLink: 'Back to the doors',
+  startAgain: 'Start again',
+  /** Used for `{firstName}` when no name is stored (judge mode). */
+  nameFallback: 'friend',
   /** Label of the back control on each game screen. */
   backLabel: '\u2190 Back to the doors',
   optionsLabel: 'Answers',
@@ -336,15 +341,37 @@ export interface DreadLine {
 /** Dread lines for the two true games. Questions 1 and 2 have none. */
 export const DREAD_LINES: Record<'martha' | 'investigator', readonly DreadLine[]> = {
   martha: [
-    { question: 3, text: "You're being watched." },
+    { question: 3, text: 'Ji-hyun has looked up from his hymn book.' },
     { question: 4, text: 'Someone is on the stairs.' },
-    { question: 5, text: 'Hurry.' },
-    { question: 6, text: 'HURRY.' },
+    { question: 5, text: 'He is at the end of the corridor. Hurry.' },
+    { question: 6, text: 'HE IS AT THE DOOR.' },
   ],
   investigator: [
     { question: 3, text: 'Note: the corridor lamp just went out.' },
-    { question: 4, text: 'Someone has been in this file.' },
-    { question: 5, text: 'Finish it.' },
-    { question: 6, text: 'Now.', stamp: true },
+    { question: 4, text: 'Someone has been in this file. There is a ring mark on the page.' },
+    { question: 5, text: 'Pastor Elias is asking where his file has gone.' },
+    { question: 6, text: 'He is reading over your shoulder.', stamp: true },
   ],
+}
+
+/**
+ * Wrong-answer lines for the first and second wrong answers (the third ends the game
+ * and shows FAIL_COPY). `{firstName}` is filled with `fillTemplate`.
+ */
+export const WRONG_LINES: Record<'martha' | 'investigator', readonly [string, string]> = {
+  martha: ['Wrong. Ji-hyun has noticed you.', 'Wrong again. He is coming.'],
+  investigator: ['Incorrect. A page is missing now.', 'Incorrect. Pastor Elias knows your name, {firstName}.'],
+}
+
+/** The fail sheet (third wrong answer). `{firstName}` is filled with `fillTemplate`. */
+export const FAIL_COPY: Record<
+  'martha' | 'investigator',
+  { readonly line: string; readonly start: string; readonly back: string }
+> = {
+  martha: { line: 'Ji-hyun has found you.', start: 'Start again', back: 'Back to the doors' },
+  investigator: {
+    line: 'Pastor Elias has closed the file. \u201CShall we start again, {firstName}?\u201D',
+    start: 'Start again',
+    back: 'Back to the doors',
+  },
 }

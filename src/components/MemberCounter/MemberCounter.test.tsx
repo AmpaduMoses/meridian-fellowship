@@ -8,7 +8,7 @@ describe('MemberCounter', () => {
   it('shows 114,203 when no name is stored', () => {
     render(<MemberCounter />);
     expect(screen.getByText('114,203')).toBeInTheDocument();
-    expect(screen.getByText('Members welcomed since 1906')).toBeInTheDocument();
+    expect(screen.getByText('members welcomed')).toBeInTheDocument();
   });
 
   it('shows 114,204 when a name is stored', () => {
@@ -27,7 +27,7 @@ describe('MemberCounter', () => {
     const { container } = render(<MemberCounter />);
     expect(container.querySelectorAll('.member-counter__tracery[aria-hidden="true"]')).toHaveLength(2);
     expect(container.querySelector('.member-counter__emblem')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByText('Est. 6 June 1906')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('Est. 6 June 1906')).toBeInTheDocument();
   });
 });
 

@@ -8,7 +8,9 @@ import {
 import {
   answerLucia,
   answerTrial,
+  beginLucia,
   createLucia,
+  restartTrial,
   createTrial,
   luciaProgress,
   seededRng,
@@ -76,43 +78,42 @@ describe.each(games)('%s trial', (_name, source, expected) => {
       expect(s.status).toBe('playing')
       s = answerTrial(s, source, s.questions[s.index]!.correctIndex, rng)
     }
-    expect(s.status).toBe('won')
-    expect(s.noticed).toBe(false)
+    expect(s.status).toBe('passed')
+    expect(s.correct).toBe(n)
+    expect(s.wrong).toBe(0)
   })
 
-  it('restarts at question 1 with noticed after any wrong answer', () => {
-    fc.assert(
-      fc.property(
-        fc.integer(),
-        fc.nat({ max: source.length - 1 }),
-        fc.integer({ min: 1, max: 3 }),
-        (seed, reached, offset) => {
-          const rng = seededRng(seed)
-          let s = createTrial(source, rng)
-          for (let i = 0; i < reached; i++) {
-            s = answerTrial(s, source, s.questions[s.index]!.correctIndex, rng)
-          }
-          const wrong = (s.questions[s.index]!.correctIndex + offset) % 4
-          s = answerTrial(s, source, wrong, rng)
-          expect(s.status).toBe('playing')
-          expect(s.index).toBe(0)
-          expect(s.noticed).toBe(true)
-          expect(trialProgress(s)).toBe(`Question 1 of ${source.length}`)
-        },
-      ),
-    )
+  it('restart gives question 1, zero counters and a fresh shuffle', () => {
+    const rng = seededRng(5)
+    const s = createTrial(source, rng)
+    expect(answerTrial(s, source, (s.questions[0]!.correctIndex + 1) % 4, rng).wrong).toBe(1)
+    const r = restartTrial(source, rng)
+    expect(r.status).toBe('playing')
+    expect(r.index).toBe(0)
+    expect([r.wrong, r.correct]).toEqual([0, 0])
+    const orders = new Set<string>()
+    for (let seed = 1; seed <= 10; seed++) {
+      orders.add(restartTrial(source, seededRng(seed)).questions[0]!.options.join('|'))
+    }
+    expect(orders.size).toBeGreaterThan(1)
   })
 })
 
 describe('question counts', () => {
-  it('matches the doc: Lucia 7, Martha 6, investigator 6', () => {
-    expect([LUCIA_QUESTIONS.length, MARTHA_QUESTIONS.length, INVESTIGATOR_QUESTIONS.length]).toEqual([7, 6, 6])
+  it('matches the doc: six questions in every game', () => {
+    expect([LUCIA_QUESTIONS.length, MARTHA_QUESTIONS.length, INVESTIGATOR_QUESTIONS.length]).toEqual([6, 6, 6])
   })
 })
 
 describe("Lucia's trial", () => {
-  it('derives counts from the data and labels the end "Question 8 of 7"', () => {
-    let s: LuciaState = createLucia()
+  it('starts at an intro card and Begin starts the questions', () => {
+    const s = createLucia()
+    expect(s.status).toBe('intro')
+    expect(beginLucia(s).status).toBe('playing')
+  })
+
+  it('derives counts from the data and labels the end "Question 7 of 6"', () => {
+    let s: LuciaState = beginLucia(createLucia())
     for (let i = 0; i < LUCIA_QUESTIONS.length; i++) {
       expect(s.status).toBe('playing')
       if (s.status === 'playing') {
@@ -122,8 +123,8 @@ describe("Lucia's trial", () => {
     }
     expect(s.status).toBe('altar')
     if (s.status === 'altar') {
-      expect(s.label).toBe('Question 8 of 7')
-      expect(s.reply).toBe('Yes\u2026 almost.')
+      expect(s.label).toBe('Question 7 of 6')
+      expect(s.reply).toBe('Almost, dear.')
     }
   })
 
@@ -138,5 +139,56 @@ describe("Lucia's trial", () => {
         }
       }),
     )
+  })
+})
+
+/* ---------- Bug condition exploration (playtest-fixes-batch-b2, task 1) ----------
+ * These assert the FIXED behaviour (bugfix.md 2.2, 2.3, 2.7). They are expected to FAIL on unfixed code. */
+describe.each(games)('B2 bug condition: %s trial rules', (_name, source) => {
+  const wrongIndex = (s: ReturnType<typeof createTrial>) => (s.questions[s.index]!.correctIndex + 1) % 4
+  const rightIndex = (s: ReturnType<typeof createTrial>) => s.questions[s.index]!.correctIndex
+
+  it('fails on the third wrong answer in a row, stopping there', () => {
+    const rng = seededRng(7)
+    let s = createTrial(source, rng)
+    for (let i = 0; i < 3; i++) s = answerTrial(s, source, wrongIndex(s), rng)
+    expect(s.status as string).toBe('failed')
+  })
+
+  it('does not restart at question 1 after a single wrong answer', () => {
+    const rng = seededRng(8)
+    let s = createTrial(source, rng)
+    s = answerTrial(s, source, rightIndex(s), rng)
+    s = answerTrial(s, source, rightIndex(s), rng)
+    s = answerTrial(s, source, wrongIndex(s), rng)
+    expect(s.index).toBe(3)
+    expect(s.status).toBe('playing')
+  })
+
+  it('passes with 4 right then 2 wrong', () => {
+    const rng = seededRng(9)
+    let s = createTrial(source, rng)
+    for (let i = 0; i < 4; i++) s = answerTrial(s, source, rightIndex(s), rng)
+    for (let i = 0; i < 2; i++) s = answerTrial(s, source, wrongIndex(s), rng)
+    expect(s.status as string).toBe('passed')
+  })
+
+  it('does not expose the correct index in state', () => {
+    const s = createTrial(source, seededRng(3))
+    const json = JSON.stringify(s)
+    expect(json).not.toContain('correctIndex')
+    expect(Object.keys(s.questions[0]!)).not.toContain('correctIndex')
+  })
+})
+
+describe('B2 bug condition: Lucia has six questions', () => {
+  it('has 6 questions and ends at "Question 7 of 6"', () => {
+    expect(LUCIA_QUESTIONS.length).toBe(6)
+    let s: LuciaState = createLucia()
+    // Fixed code starts at an 'intro' status; skip it if present.
+    if ((s.status as string) === 'intro') s = answerLucia(s)
+    for (let i = 0; i < 6; i++) s = answerLucia(s)
+    expect(s.status).toBe('altar')
+    if (s.status === 'altar') expect(s.label).toBe('Question 7 of 6')
   })
 })

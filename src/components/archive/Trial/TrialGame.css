@@ -94,8 +94,15 @@
   color: var(--am-blood, #8e1b1b);
 }
 
+.am-root .am-trial__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .am-root .am-trial__link {
   display: inline-block;
+  cursor: pointer;
   margin-top: 1rem;
   padding: 0.65rem 1.25rem;
   font: inherit;
@@ -181,16 +188,10 @@
 }
 
 /* Atmosphere: blood assets sit in the sheet's margins and corners (see Atmosphere.css), never in the text column. */
-.am-root .am-trial-print {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.5rem;
-  width: 1.5rem;
-}
-
-
 
 .am-root .am-trial__back {
+  position: relative;
+  z-index: 5;
   display: inline-block;
   min-height: 44px;
   margin: 0 0 1rem;
@@ -261,4 +262,23 @@
   .am-root .am-trial {
     padding: 1.75rem 1rem;
   }
+}
+/* Lucia's warning card and tiny print. */
+.am-root .am-trial__warning {
+  max-width: 60ch;
+  margin: 0.5rem 0 0;
+  font-family: var(--am-font-copper);
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #000;
+  -webkit-text-stroke: 0.4px #c9c9c9;
+  paint-order: stroke fill;
+}
+
+.am-root .am-trial__tiny {
+  margin: 1.5rem 0 0;
+  font-family: var(--am-font-serif);
+  font-size: 0.7rem;
+  opacity: 0.7;
 }

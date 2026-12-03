@@ -82,16 +82,15 @@ export function MemberCounter(): React.ReactElement {
       <div className="member-counter__inner">
         <Tracery side="left" />
         <div className="member-counter__center">
-          <Logo size={26} color="#B8954A" aria-hidden="true" className="member-counter__emblem" />
-          <div className="member-counter__row">
-            <p className="member-counter__number">{shown.toLocaleString('en-US')}</p>
-            <div className="member-counter__labels">
-              <p className="member-counter__label">{content.label}</p>
-              <p className="member-counter__est" aria-hidden="true">
-                {content.established}
-              </p>
-            </div>
-          </div>
+          <Logo size={30} color="#B8954A" aria-hidden="true" className="member-counter__emblem" />
+          <p className="member-counter__est">{content.established}</p>
+          <span className="member-counter__rule" aria-hidden="true">
+            <span className="member-counter__rule-dot" />
+          </span>
+          <p className="member-counter__row">
+            <span className="member-counter__number">{shown.toLocaleString('en-US')}</span>
+            <span className="member-counter__label">{content.label}</span>
+          </p>
         </div>
         <Tracery side="right" />
       </div>

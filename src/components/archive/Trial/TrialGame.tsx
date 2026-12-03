@@ -5,8 +5,7 @@ import { TRIAL_UI_COPY } from '../../../content/archive/trials'
 import { BLOOD_PRESETS } from '../../../content/archive/blood'
 import type { BloodPlacement } from '../../../content/archive/blood'
 import type { DreadLineResult } from '../../../features/archive/rules/dreadLines'
-import { AtmosphereLayer, BloodAsset, Fingerprint } from '../Atmosphere'
-import { Bulletin } from './Bulletin'
+import { AtmosphereLayer, BloodAsset } from '../Atmosphere'
 import './TrialGame.css'
 
 export interface TrialGameProps {
@@ -22,7 +21,7 @@ export interface TrialGameProps {
   readonly status?: string
   /** Optional KJV text per option, shown in a note region on hover or focus. */
   readonly referenceTexts?: Readonly<Record<string, string>>
-  /** 1-based question number for the Bulletin header. */
+  /** 1-based question number shown inline at the start of the question. */
   readonly questionNumber: number
   /** Total questions in this trial. */
   readonly total: number
@@ -52,8 +51,6 @@ export function TrialGame({
   const [shown, setShown] = useState<string | null>(null)
   const note = shown !== null && referenceTexts ? referenceTexts[shown] : undefined
 
-  const heavy = owner === 'lucia'
-
   return (
     <div className={`am-trial am-trial--${owner}${owner === 'martha' ? '' : ' am-atmo-host'}`}>
       {owner !== 'martha' && (
@@ -67,11 +64,6 @@ export function TrialGame({
               scale={b.scale}
             />
           ))}
-          <Fingerprint
-            className="am-trial-print"
-            seed={owner === 'lucia' ? 2 : 6}
-            opacity={heavy ? 0.85 : 0.4}
-          />
         </AtmosphereLayer>
       )}
       {onBack && (
@@ -79,11 +71,12 @@ export function TrialGame({
           {TRIAL_UI_COPY.backLabel}
         </button>
       )}
-      <Bulletin owner={owner} number={questionNumber} />
       <p className="am-trial__progress" data-total={total}>
         {progress}
       </p>
-      <h2 className="am-trial__question">{question}</h2>
+      <h2 className="am-trial__question">
+        <span className="am-trial__number">{questionNumber}.</span> {question}
+      </h2>
       <div className="am-trial__options" role="group" aria-label={TRIAL_UI_COPY.optionsLabel}>
         {options.map((option, index) => (
           <button
@@ -103,7 +96,7 @@ export function TrialGame({
       {dreadLine && (
         <p
           key={dreadLine.text}
-          className={`am-trial__dread`}
+          className={`am-trial__dread${dreadLine.stamp ? ' am-trial__dread--stamp' : ''}`}
         >
           {dreadLine.text}
         </p>

@@ -6,6 +6,6 @@ export const memberCounterContent = {
   /** What it shows once the player has joined. */
   joinedCount: 114204,
   countUpMs: 1500,
-  label: 'Members welcomed since 1906',
+  label: 'members welcomed',
   established: 'Est. 6 June 1906',
 } as const

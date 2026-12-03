@@ -3,9 +3,9 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { TrialGame } from '../../components/archive/Trial/TrialGame'
-import { LUCIA_QUESTIONS, TRIAL_PAGE_COPY, TRIAL_DOORS, TRIAL_UI_COPY } from '../../content/archive/trials'
+import { LUCIA_COPY, LUCIA_QUESTIONS, TRIAL_PAGE_COPY, TRIAL_DOORS, TRIAL_UI_COPY } from '../../content/archive/trials'
 import { archivePath } from '../../features/archive/routes'
-import { answerLucia, createLucia, luciaProgress } from '../../features/archive/rules/trials'
+import { answerLucia, beginLucia, createLucia, luciaProgress } from '../../features/archive/rules/trials'
 import type { LuciaState } from '../../features/archive/rules/trials'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { isBound } from '../../features/registration/storage'
@@ -42,6 +42,17 @@ function LuciaGame() {
             total={LUCIA_QUESTIONS.length}
             onBack={onBack}
           />
+        ) : state.status === 'intro' ? (
+          <div className="am-trial am-trial--lucia">
+            <button type="button" className="am-trial__back" onClick={onBack}>
+              {TRIAL_UI_COPY.backLabel}
+            </button>
+            <p className="am-trial__warning">{LUCIA_COPY.warning}</p>
+            <button type="button" className="am-trial__link" onClick={() => setState((s) => beginLucia(s))}>
+              {LUCIA_COPY.begin}
+            </button>
+            <p className="am-trial__tiny">{LUCIA_COPY.tinyPrint}</p>
+          </div>
         ) : (
           <div className="am-trial am-trial--lucia">
             <button type="button" className="am-trial__back" onClick={onBack}>
