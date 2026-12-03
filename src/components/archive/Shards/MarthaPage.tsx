@@ -3,7 +3,6 @@ import type { KeyboardEvent } from 'react'
 import { MARTHA_CLUES, MARTHA_PAGE_COPY } from '../../../content/archive/marthaClues'
 import type { MarthaClue } from '../../../content/archive/marthaClues'
 import type { PanelId } from '../../../features/archive/rules/shatteredWindow'
-import { advanceClue, CLUE_DELAY_MS, nextClueEnabled } from '../../../features/archive/rules/clueTimer'
 import type { ClueState } from '../../../features/archive/rules/clueTimer'
 import { useShards } from './ShardsContext'
 import './MarthaPage.css'
@@ -17,8 +16,8 @@ type ClueStates = Record<PanelId, ClueState>
 const CLUES_KEY = 'meridian.marthaClues'
 
 /**
- * Clue progress is kept for the whole visit, so the 60-second wait keeps counting
- * while the page is closed and a revealed hint stays revealed.
+ * Clue progress is kept for the whole visit,
+ * so a revealed hint stays revealed after the page is closed.
  */
 function initialStates(now: number): ClueStates {
   let saved: Partial<ClueStates> = {}
@@ -47,12 +46,6 @@ function saveStates(states: ClueStates): void {
   }
 }
 
-/** "0:42" style time left before the next hint unlocks. */
-function timeLeft(state: ClueState, now: number): string {
-  const ms = Math.max(0, CLUE_DELAY_MS - (now - state.levelShownAt))
-  const s = Math.ceil(ms / 1000)
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-}
 
 const BRIEF_KEY = 'meridian.marthaBriefSeen'
 
@@ -67,7 +60,6 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
   const titleId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const [now, setNow] = useState<number>(() => Date.now())
   const [states, setStates] = useState<ClueStates>(() => initialStates(Date.now()))
   useEffect(() => {
     saveStates(states)
@@ -93,11 +85,6 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
     }
   }, [])
 
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(id)
-  }, [])
-
   // Move focus in, and return it to the opener on close.
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -105,10 +92,12 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
     return () => opener?.focus()
   }, [])
 
+  // One tap reveals one more clue, straight away. That's all Martha gives.
   const advance = useCallback((id: PanelId) => {
-    const at = Date.now()
-    setNow(at)
-    setStates((prev) => ({ ...prev, [id]: advanceClue(prev[id], at) }))
+    setStates((prev) => {
+      if (prev[id].level >= 2) return prev
+      return { ...prev, [id]: { level: 2, levelShownAt: Date.now() } }
+    })
   }, [])
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -174,7 +163,7 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
                 <s>{clue.name}</s> <span className="am-martha__found">({MARTHA_PAGE_COPY.foundSuffix})</span>
               </li>
             ) : (
-              <ClueEntry key={clue.id} clue={clue} state={states[clue.id]} now={now} onAdvance={advance} />
+              <ClueEntry key={clue.id} clue={clue} state={states[clue.id]} onAdvance={advance} />
             ),
           )}
         </ul>
@@ -197,13 +186,10 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
 interface ClueEntryProps {
   clue: MarthaClue
   state: ClueState
-  now: number
   onAdvance: (id: PanelId) => void
 }
 
-function ClueEntry({ clue, state, now, onAdvance }: ClueEntryProps) {
-  const enabled = nextClueEnabled(state, now)
-  const buttonLabel = state.level === 1 ? MARTHA_PAGE_COPY.hintLabel : MARTHA_PAGE_COPY.showLabel
+function ClueEntry({ clue, state, onAdvance }: ClueEntryProps) {
   return (
     <li className="am-martha__entry">
       <p className="am-martha__riddle">{clue.riddle}</p>
@@ -215,30 +201,10 @@ function ClueEntry({ clue, state, now, onAdvance }: ClueEntryProps) {
           {clue.nudge}
         </p>
       )}
-      {state.level >= 3 && (
-        <p className="am-martha__place">
-          <span aria-hidden="true" className="am-martha__arrow">
-            →{' '}
-          </span>
-          {clue.place}
-        </p>
-      )}
-      {state.level < 3 && (
-        <>
-          <button
-            type="button"
-            className="am-martha__hint"
-            disabled={!enabled}
-            onClick={() => onAdvance(clue.id)}
-          >
-            {buttonLabel}
-          </button>
-          {!enabled && (
-            <p className="am-martha__wait">
-              {MARTHA_PAGE_COPY.waitNote} <span className="am-martha__eta">({timeLeft(state, now)})</span>
-            </p>
-          )}
-        </>
+      {state.level < 2 && (
+        <button type="button" className="am-martha__hint" onClick={() => onAdvance(clue.id)}>
+          {MARTHA_PAGE_COPY.hintLabel}
+        </button>
       )}
     </li>
   )

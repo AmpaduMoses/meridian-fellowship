@@ -1,14 +1,14 @@
 ﻿import type { PanelId } from '../../features/archive/rules/shatteredWindow'
 
-/** Three-level clue for one window shard. Source: docs/exposed-and-clues.md. */
+/** Clue for one window shard: a riddle, then one gentler hint. Source: docs/exposed-and-clues.md. */
 export interface MarthaClue {
   id: PanelId
   name: string
   /** Level 1: shown at once. */
   riddle: string
-  /** Level 2: unlocked by "Tell me more" after 60 seconds. */
+  /** Level 2: one more clue, shown at once by "Tell me more". Gentle, never the exact place. */
   nudge: string
-  /** Level 3: unlocked by "Where exactly?" 60 seconds after that. */
+  /** The exact place. Not shown to the player; kept for reference and tests. */
   place: string
 }
 
@@ -17,42 +17,42 @@ export const MARTHA_CLUES: readonly MarthaClue[] = [
     id: 'the-wolf',
     name: 'The Wolf',
     riddle: 'There is a wolf among the singers. His own name gives him away.',
-    nudge: "Read Brother Dmitri's file.",
+    nudge: 'He leads the choir. Say his surname slowly, in his own language.',
     place: "The Lightbearers → Dmitri's Lore → the word volk.",
   },
   {
     id: 'the-denial',
     name: 'The Denial',
     riddle: 'One man asks the same question every sixth of June. Find the answer he is always given.',
-    nudge: "Read Deacon Tosin's file.",
+    nudge: 'His sister went in before him. Every year he asks for her, and every year he is told to wait.',
     place: "The Lightbearers → Tosin's Lore → \"Not yet.\"",
   },
   {
     id: 'the-last-supper',
     name: 'The Last Supper',
     riddle: 'On Wednesdays I count the plates.',
-    nudge: 'My notebook, in Correspondence.',
+    nudge: 'I write the number down each week. It is never the number of chairs.',
     place: "Correspondence → Martha's notebook → \"one place more\".",
   },
   {
     id: 'the-kiss',
     name: 'The Kiss',
     riddle: 'A betrayal is always sealed. Look for the seal that prints the wrong way up.',
-    nudge: "Thomas Wren's letter to Lucia.",
+    nudge: 'The shepherds wrote letters too. One of them closed his with a seal turned upside down.',
     place: "Correspondence → Thomas Wren's letter → the brass seal.",
   },
   {
     id: 'the-trial',
     name: 'The Trial',
     riddle: 'Everyone who came close is pinned to one wall. Follow the threads to where they meet.',
-    nudge: 'The Exposed.',
+    nudge: 'Red for the ones who vanished. Black for where he stood. Find the knot.',
     place: 'The Exposed → the knot between the 1984 and 2009 threads.',
   },
   {
     id: 'peters-cross',
     name: "Peter's Cross",
     riddle: 'He has worn a cross at his throat in every face. Look at the newest one.',
-    nudge: 'The Shepherds, the last portrait.',
+    nudge: 'Peter asked to die upside down. Someone here wears that cross every day.',
     place: "The Shepherds → the cross at Elias's neck in the last portrait.",
   },
 ]

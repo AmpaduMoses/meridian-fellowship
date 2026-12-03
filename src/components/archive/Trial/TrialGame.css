@@ -292,3 +292,29 @@
   font-size: 0.7rem;
   opacity: 0.7;
 }
+
+/* "Back to the doors" takes the colour of each game's own sheet. */
+.am-root .am-trial--lucia .am-trial__back {
+  background: #eadfc2;
+}
+
+.am-root .am-trial--martha .am-trial__back {
+  background: #f6f3e8;
+}
+
+.am-root .am-trial--investigator .am-trial__back {
+  background: #d9bf86;
+  border-color: rgba(43, 43, 43, 0.5);
+}
+
+.am-root .am-trial--lucia .am-trial__back:hover {
+  background: #dfd2b0;
+}
+
+.am-root .am-trial--martha .am-trial__back:hover {
+  background: #ebe6d6;
+}
+
+.am-root .am-trial--investigator .am-trial__back:hover {
+  background: #ccb072;
+}
