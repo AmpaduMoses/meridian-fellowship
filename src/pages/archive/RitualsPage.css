@@ -34,8 +34,13 @@
 .am-root .am-rituals__image {
   display: block;
   width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.am-root .am-rituals__image.am-frame-void {
   aspect-ratio: 1 / 1;
-  object-fit: cover;
 }
 
 .am-root .am-rituals__instrument-body {

@@ -38,6 +38,9 @@ function renderAt(path: string) {
   )
 }
 
+// The h2 starts with the question number (e.g. `3. Question text`).
+const stripNumber = (text: string | null) => (text ?? '').replace(/^\d+\.\s*/, '')
+
 const pathname = () => screen.getByTestId('where').textContent
 
 beforeEach(() => {
@@ -99,25 +102,25 @@ describe('Martha trial page', () => {
     return q.options[q.correct]
   }
 
-  it('a wrong answer shows the notice and restarts at question 1', async () => {
+  it('a wrong answer shows the notice and moves on to the next question', async () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/martha')
     const first = await screen.findByRole('heading', { level: 2 })
     expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
 
     // Answer question 1 right, question 2 wrong.
-    await user.click(screen.getByRole('button', { name: correctFor(first.textContent ?? '') }))
+    await user.click(screen.getByRole('button', { name: correctFor(stripNumber(first.textContent)) }))
     const second = await screen.findByText('Question 2 of 6')
     expect(second).toBeInTheDocument()
     const q2 = MARTHA_QUESTIONS.find(
-      (m) => m.question === screen.getByRole('heading', { level: 2 }).textContent,
+      (m) => m.question === stripNumber(screen.getByRole('heading', { level: 2 }).textContent),
     )
     expect(q2).toBeDefined()
     const wrong = q2!.options.find((_, i) => i !== q2!.correct)!
     await user.click(screen.getByRole('button', { name: wrong }))
 
-    expect(screen.getByText('Ji-hyun has noticed you.')).toBeInTheDocument()
-    expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
+    expect(screen.getByText('Wrong. Ji-hyun has noticed you.')).toBeInTheDocument()
+    expect(screen.getByText('Question 3 of 6')).toBeInTheDocument()
     expect(hasProgress('trialWon')).toBe(false)
   })
 
@@ -127,7 +130,7 @@ describe('Martha trial page', () => {
     for (let i = 0; i < MARTHA_QUESTIONS.length; i++) {
       const heading = await screen.findByRole('heading', { level: 2 })
       const group = screen.getByRole('group')
-      await user.click(within(group).getByRole('button', { name: correctFor(heading.textContent ?? '') }))
+      await user.click(within(group).getByRole('button', { name: correctFor(stripNumber(heading.textContent)) }))
     }
     expect(await screen.findByText('The door opens.')).toBeInTheDocument()
     expect(hasProgress('trialWon')).toBe(true)
@@ -138,14 +141,15 @@ describe("Lucia's trial page", () => {
   it('never opens the door and never sets trialWon', async () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/lucia')
+    await user.click(await screen.findByRole('button', { name: 'Begin' }, { timeout: 15000 }))
     for (let i = 0; i < LUCIA_QUESTIONS.length; i++) {
       await screen.findByText(`Question ${i + 1} of ${LUCIA_QUESTIONS.length}`)
       const group = screen.getByRole('group')
       await user.click(within(group).getAllByRole('button')[0])
       expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     }
-    expect(await screen.findByText('Yes\u2026 almost.')).toBeInTheDocument()
-    expect(screen.getByText('Question 8 of 7')).toBeInTheDocument()
+    expect(await screen.findByText('Almost, dear.')).toBeInTheDocument()
+    expect(screen.getByText('Question 7 of 6')).toBeInTheDocument()
     expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     const altar = within(screen.getByRole('main')).getAllByRole('link')
     expect(altar).toHaveLength(1)

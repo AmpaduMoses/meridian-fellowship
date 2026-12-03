@@ -22,16 +22,22 @@ describe('exposed wall', () => {
     expect(hubPoint(pin('sameMan')).x).toBe(50)
   })
 
-  it('computes the knot below the hub, between the 1984 and 2009 threads', () => {
+  it('puts the knot on the crossing of the 1984 and 2009 threads, near the middle of the board', () => {
     const hub = pin('sameMan')
     const knot = knotPoint(hub, pin('c1984'), pin('c2009'))
-    expect(knot.y).toBeGreaterThan(hubPoint(hub).y)
-    const x1984 = pinPoint(pin('c1984')).x
-    const x2009 = pinPoint(pin('c2009')).x
-    expect(knot.x).toBeGreaterThan(Math.min(x1984, x2009))
-    expect(knot.x).toBeLessThan(Math.max(x1984, x2009))
+    const centre = hubPoint(hub)
+    const onThread = (from: WallPin) => {
+      const a = pinPoint(from)
+      const cross = (centre.x - a.x) * (knot.y - a.y) - (centre.y - a.y) * (knot.x - a.x)
+      return Math.abs(cross)
+    }
+    expect(onThread(pin('c1984'))).toBeLessThan(1e-6)
+    expect(onThread(pin('c2009'))).toBeLessThan(1e-6)
+    expect(knot.x).toBeGreaterThan(35)
+    expect(knot.x).toBeLessThan(65)
+    expect(knot.y).toBeGreaterThan(35)
+    expect(knot.y).toBeLessThan(65)
   })
-
   it('segmentIntersectsRect detects crossings, misses and touches', () => {
     const rect = { left: 10, top: 10, right: 20, bottom: 20 }
     expect(segmentIntersectsRect({ x: 0, y: 15 }, { x: 30, y: 15 }, rect)).toBe(true)

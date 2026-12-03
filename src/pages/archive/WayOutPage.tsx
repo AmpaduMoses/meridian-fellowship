@@ -72,6 +72,7 @@ export default function WayOutPage() {
         <PageHeading eyebrow={TRIAL_HUB_COPY.eyebrow} title={TRIAL_HUB_COPY.title}>
           {TRIAL_HUB_COPY.intro}
         </PageHeading>
+        <p className="am-wayout__rules">{TRIAL_HUB_COPY.rules}</p>
         <ul className="am-wayout__grid" aria-label={TRIAL_HUB_COPY.doorsLabel}>
           {TRIAL_DOORS.map((door) => (
             <li key={door.id} className="am-wayout__item">

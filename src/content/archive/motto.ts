@@ -2,6 +2,8 @@
 export const MOTTO = {
   latin: 'ET TENEBRAE IN LUCE LUCENT, ET LUX EAS NON COMPREHENDIT.',
   english: 'And the darkness shineth in the light; and the light comprehended it not.',
+  /** Engraved line under the motto on the archive home. */
+  founded: 'Founded 06 \u00B7 06 \u00B7 06',
   /** Tiny-caps line for the membership card. */
   cardLine: 'Et tenebrae in luce lucent',
   image: {

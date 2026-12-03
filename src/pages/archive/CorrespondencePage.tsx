@@ -250,7 +250,13 @@ export default function CorrespondencePage() {
               {LEFT_ON_THE_TABLE.objects.map((object) => (
                 <Exhibit key={object.label} label={object.label} title={object.title}>
                   <p>{object.body}</p>
-                  {object.accent && <p className="am-corr__accent">{object.accent}</p>}
+                  {object.accent && (
+                    <p className="am-corr__accent">
+                      <span className="am-corr__quote">{'\u201C'}</span>
+                      {object.accent}
+                      <span className="am-corr__quote">{'\u201D'}</span>
+                    </p>
+                  )}
                 </Exhibit>
               ))}
             </div>

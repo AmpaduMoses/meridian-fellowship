@@ -9,7 +9,6 @@ import {
 } from '../../components/archive/Atmosphere'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { Sigil } from '../../components/archive/Ornaments'
-import { PaperFrame } from '../../components/archive/Ornaments/PaperFrame'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { writingsContent as c } from '../../content/archive/writings'
@@ -82,7 +81,14 @@ export default function WritingsPage() {
               </div>
             </dl>
             <figure className="am-writings__portrait">
-              <PaperFrame className="am-writings__frame" label={c.portraitLabel} />
+              <div className="am-paper-frame am-writings__frame">
+                <img
+                  className="am-writings__photo"
+                  src={c.portraitImage}
+                  alt={c.portraitLabel}
+                  loading="lazy"
+                />
+              </div>
               <figcaption>{c.portraitCaption}</figcaption>
             </figure>
           </div>

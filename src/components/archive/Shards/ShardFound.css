@@ -1,0 +1,57 @@
+/* Shard-found pop-up: dark-to-dark, one soft glow pulse, no full-screen bright area. */
+.am-shard-found {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.am-shard-found__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.am-shard-found__image {
+  display: block;
+  width: 220px;
+  max-width: 60vw;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(184, 140, 60, 0.55)) drop-shadow(0 0 28px rgba(142, 27, 27, 0.5));
+  animation: am-shard-found-glow 0.9s ease-in-out 1 both;
+}
+
+.am-shard-found__name {
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  font-family: var(--am-font-display, 'Cormorant Garamond', serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--am-bone, #e8e0d0);
+  background: rgba(11, 7, 8, 0.7);
+  border: 1px solid var(--am-gold, #6e5a2e);
+}
+
+/* One slow pulse of the glow (opacity of the shadow only, well under 3 per second). */
+@keyframes am-shard-found-glow {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(184, 140, 60, 0.3)) drop-shadow(0 0 10px rgba(142, 27, 27, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(184, 140, 60, 0.55)) drop-shadow(0 0 28px rgba(142, 27, 27, 0.5));
+  }
+  100% {
+    filter: drop-shadow(0 0 10px rgba(184, 140, 60, 0.4)) drop-shadow(0 0 16px rgba(142, 27, 27, 0.4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-shard-found__image {
+    animation: none;
+  }
+}

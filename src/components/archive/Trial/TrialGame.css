@@ -194,19 +194,21 @@
   z-index: 5;
   display: inline-block;
   min-height: 44px;
-  margin: 0 0 1rem;
+  margin: 1.75rem 0 1rem;
   padding: 0.5rem 0.75rem;
   font: inherit;
   font-size: 1rem;
   color: inherit;
   cursor: pointer;
-  background: transparent;
+  /* Solid paper so the blood drips never show through the label. */
+  background: #f1e8d2;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
   border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
   border-radius: 2px;
 }
 
 .am-root .am-trial__back:hover {
-  background: color-mix(in oklab, currentColor 12%, transparent);
+  background: #e6dbbf;
 }
 
 /* Dread lines: opacity only, no transforms, no flashing. */

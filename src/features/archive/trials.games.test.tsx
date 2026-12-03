@@ -1,4 +1,4 @@
-﻿import { readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
@@ -57,15 +57,18 @@ beforeEach(() => {
 })
 afterEach(() => clearProgress())
 
+// The h2 starts with the question number (e.g. 3. Question text).
+const questionText = (heading: HTMLElement) => (heading.textContent ?? '').replace(/^\d+\.\s*/, '')
+
 const correctOption = (list: readonly WinnableTrialQuestion[]) => {
   const heading = screen.getByRole('heading', { level: 2 })
-  const q = list.find((m) => m.question === heading.textContent)
+  const q = list.find((m) => m.question === questionText(heading))
   if (!q) throw new Error('unknown question')
   return q.options[q.correct] as string
 }
 const wrongOption = (list: readonly WinnableTrialQuestion[]) => {
   const heading = screen.getByRole('heading', { level: 2 })
-  const q = list.find((m) => m.question === heading.textContent)
+  const q = list.find((m) => m.question === questionText(heading))
   if (!q) throw new Error('unknown question')
   return q.options.find((_, i) => i !== q.correct) as string
 }
@@ -95,33 +98,43 @@ describe('Martha and Lucia progress', () => {
   it('Lucia keeps no progress', async () => {
     const user = userEvent.setup()
     const first = renderAt('/antimeridian/way-out/lucia')
-    await screen.findByText('Question 1 of 7', undefined, { timeout: 15000 })
+    await user.click(await screen.findByRole('button', { name: 'Begin' }, { timeout: 15000 }))
+    await screen.findByText('Question 1 of 6')
     await user.click(within(screen.getByRole('group')).getAllByRole('button')[0] as HTMLElement)
-    await screen.findByText('Question 2 of 7')
+    await screen.findByText('Question 2 of 6')
     first.unmount()
     renderAt('/antimeridian/way-out/lucia')
-    expect(await screen.findByText('Question 1 of 7', undefined, { timeout: 15000 })).toBeInTheDocument()
+    // Remounting returns to the warning card, not to a question.
+    await user.click(await screen.findByRole('button', { name: 'Begin' }, { timeout: 15000 }))
+    expect(await screen.findByText('Question 1 of 6')).toBeInTheDocument()
     expect(window.sessionStorage.getItem('meridian.archive.progress')).toBeNull()
   })
 })
 
 describe('dread line and restart', () => {
-  it('shows the dread line on question 3, and a wrong answer restarts with none', async () => {
+  it('shows the dread line on question 3, a wrong answer advances, and the third wrong fails', async () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/martha')
     await screen.findByText('Question 1 of 6', undefined, { timeout: 15000 })
-    expect(screen.queryByText("You're being watched.")).not.toBeInTheDocument()
+    expect(screen.queryByText('Ji-hyun has looked up from his hymn book.')).not.toBeInTheDocument()
     for (let i = 0; i < 2; i++) {
       await user.click(screen.getByRole('button', { name: correctOption(MARTHA_QUESTIONS) }))
     }
     await screen.findByText('Question 3 of 6')
-    expect(screen.getByText("You're being watched.")).toBeInTheDocument()
+    expect(screen.getByText('Ji-hyun has looked up from his hymn book.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: wrongOption(MARTHA_QUESTIONS) }))
+    expect(screen.getByText('Wrong. Ji-hyun has noticed you.')).toBeInTheDocument()
+    expect(screen.getByText('Question 4 of 6')).toBeInTheDocument()
+    expect(screen.getByText('Someone is on the stairs.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: wrongOption(MARTHA_QUESTIONS) }))
+    await user.click(screen.getByRole('button', { name: wrongOption(MARTHA_QUESTIONS) }))
+    expect(screen.getByText('Ji-hyun has found you.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Start again' }))
     expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
-    expect(screen.queryByText("You're being watched.")).not.toBeInTheDocument()
+    expect(screen.queryByText('Someone is on the stairs.')).not.toBeInTheDocument()
   })
 
-  it('investigator restart returns to question 1 with no dread line', async () => {
+  it('investigator: the third wrong answer fails, and starting again returns to question 1 with no dread line', async () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/investigator')
     await screen.findByText('Question 1 of 6', undefined, { timeout: 15000 })
@@ -131,6 +144,11 @@ describe('dread line and restart', () => {
     await screen.findByText('Question 3 of 6')
     expect(screen.getByText('Note: the corridor lamp just went out.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: wrongOption(INVESTIGATOR_QUESTIONS) }))
+    expect(screen.getByText('Incorrect. A page is missing now.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: wrongOption(INVESTIGATOR_QUESTIONS) }))
+    await user.click(screen.getByRole('button', { name: wrongOption(INVESTIGATOR_QUESTIONS) }))
+    expect(screen.getByText(/Pastor Elias has closed the file/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Start again' }))
     expect(screen.getByText('Question 1 of 6')).toBeInTheDocument()
     expect(screen.queryByText('Note: the corridor lamp just went out.')).not.toBeInTheDocument()
   })

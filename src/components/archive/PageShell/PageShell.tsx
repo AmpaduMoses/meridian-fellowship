@@ -1,9 +1,11 @@
 import { useCallback, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { cx } from '../../../features/archive/cx'
 import { MARTHA_PAGE_COPY } from '../../../content/archive/marthaClues'
 import { A11Y_LABELS, ALL_ROOMS, FOOTER, NAV_ITEMS, withOpenState } from '../../../content/archive/shell'
+import { archivePath } from '../../../features/archive/routes'
+import { WINDOW_ID, scrollToWindow } from '../../../features/archive/scrollToWindow'
 import { windowProgress } from '../../../features/archive/rules/shatteredWindow'
 import { DiamondRule, GoldRule } from '../Ornaments'
 import { MarthaPage } from '../Shards/MarthaPage'
@@ -36,7 +38,8 @@ export interface PageShellProps {
 export function PageShell({ children, scene, morning = false }: PageShellProps) {
   const { found } = useShards()
   const [marthaOpen, setMarthaOpen] = useState(false)
-  const counterRef = useRef<HTMLButtonElement>(null)
+  const navigate = useNavigate()
+  const { pathname, search } = useLocation()
   const openerRef = useRef<HTMLElement | null>(null)
   const openMartha = useCallback((opener: HTMLElement) => {
     openerRef.current = opener
@@ -46,6 +49,13 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
     setMarthaOpen(false)
     openerRef.current?.focus()
   }, [])
+  const goToWindow = useCallback(() => {
+    if (pathname === archivePath('home')) {
+      scrollToWindow()
+    } else {
+      void navigate({ pathname: archivePath('home'), search, hash: WINDOW_ID })
+    }
+  }, [navigate, pathname, search])
   const allShardsFound = windowProgress(found).restored
   const navItems = withOpenState(NAV_ITEMS, allShardsFound)
   const allRooms = withOpenState(ALL_ROOMS, allShardsFound)
@@ -93,10 +103,6 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
 
       {!morning && (
         <>
-          <ShardCounter ref={counterRef} onOpen={() => counterRef.current && openMartha(counterRef.current)} />
-          <button type="button" className="am-martha-tab" onClick={(e) => openMartha(e.currentTarget)}>
-            {MARTHA_PAGE_COPY.tabLabel}
-          </button>
           {marthaOpen && <MarthaPage onClose={closeMartha} />}
           <div className="am-candle-glow am-overlay" aria-hidden="true" />
           <div className="am-smoke am-overlay" aria-hidden="true" />
@@ -161,10 +167,14 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
       )}
 
       {!morning && (
-        <>
+        <div className="am-dock">
           <SoundToggle />
           <EscapeControl />
-        </>
+          <button type="button" className="am-martha-tab" onClick={(e) => openMartha(e.currentTarget)}>
+            {MARTHA_PAGE_COPY.tabLabel}
+          </button>
+          <ShardCounter onOpen={goToWindow} />
+        </div>
       )}
     </div>
   )

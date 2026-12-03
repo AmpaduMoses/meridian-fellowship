@@ -1,4 +1,4 @@
-/* Martha's page: torn notebook paper, blue biro. No blood, no occult marks. */
+﻿/* Martha's page: torn notebook paper, blue biro. No blood, no occult marks. */
 .am-martha__backdrop {
   position: fixed;
   inset: 0;
@@ -34,6 +34,11 @@
   color: #1b3a8a;
 }
 
+.am-martha__byline {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
 .am-martha__intro,
 .am-martha__done {
   margin: 0 0 1rem;
@@ -60,10 +65,13 @@
 }
 
 .am-martha__entry {
-  margin: 0 0 1rem;
+  margin: 0 0 1rem 1.25rem;
+  list-style: disc outside;
 }
 
 .am-martha__entry--found {
+  margin-left: 0;
+  list-style: none;
   opacity: 0.75;
 }
 
@@ -76,6 +84,13 @@
 .am-martha__nudge,
 .am-martha__place {
   padding-left: 1rem;
+  color: #3f63b8;
+}
+
+.am-martha__wait {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  font-style: italic;
 }
 
 .am-martha__hint {

@@ -13,9 +13,6 @@ export interface WallPoint {
 /** Vertical offset of the red pin below a card's top edge, percent of the wall box. */
 const PIN_OFFSET_Y = 1.4;
 
-/** How far below the hub card's bottom edge the knot sits, percent of the wall box. */
-const KNOT_CLEARANCE_Y = 3;
-
 /** Where a card's red pin sits: horizontally centred on the card, just below its top edge. */
 export function pinPoint(pin: WallPin): WallPoint {
   return { x: pin.l + pin.w / 2, y: pin.t + PIN_OFFSET_Y };
@@ -26,23 +23,24 @@ export function hubPoint(hub: WallPin): WallPoint {
   return { x: hub.l + hub.w / 2, y: hub.t + HUB_HEIGHT / 2 };
 }
 
-function pointAtY(from: WallPoint, to: WallPoint, y: number): WallPoint {
-  const f = to.y === from.y ? 0 : (y - from.y) / (to.y - from.y);
-  return { x: from.x + (to.x - from.x) * f, y };
-}
-
 /**
- * The Thread_Knot: just below the hub card, midway between the points where the
- * threads from the two given pins (1984 and 2009) leave the card's bottom edge.
+ * The Thread_Knot: the point where the threads from the two given pins (1984 and 2009)
+ * cross. Both run to the hub, so the crossing is computed from the two thread lines
+ * (line-line intersection). If the lines are parallel it falls back to the hub centre.
  */
 export function knotPoint(hub: WallPin, a: WallPin, b: WallPin): WallPoint {
   const centre = hubPoint(hub);
-  const y = hub.t + HUB_HEIGHT + KNOT_CLEARANCE_Y;
-  const pa = pointAtY(centre, pinPoint(a), y);
-  const pb = pointAtY(centre, pinPoint(b), y);
-  return { x: (pa.x + pb.x) / 2, y };
+  const p1 = pinPoint(a);
+  const p2 = pinPoint(b);
+  const d1x = centre.x - p1.x;
+  const d1y = centre.y - p1.y;
+  const d2x = centre.x - p2.x;
+  const d2y = centre.y - p2.y;
+  const denom = d1x * d2y - d1y * d2x;
+  if (Math.abs(denom) < 1e-9) return centre;
+  const t = ((p2.x - p1.x) * d2y - (p2.y - p1.y) * d2x) / denom;
+  return { x: p1.x + d1x * t, y: p1.y + d1y * t };
 }
-
 export interface WallRect {
   readonly left: number;
   readonly top: number;

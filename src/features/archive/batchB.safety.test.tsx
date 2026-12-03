@@ -11,7 +11,7 @@ import { Bulletin } from '../../components/archive/Trial/Bulletin'
 import { Scripture } from '../../components/archive/Ornaments/Scripture'
 import { BLOOD_PRESETS } from '../../content/archive/blood'
 import { MARTHA_CLUES, MARTHA_PAGE_COPY } from '../../content/archive/marthaClues'
-import { LUCIA_QUESTIONS, TRIAL_DOORS, type TrialId } from '../../content/archive/trials'
+import { LUCIA_COPY, LUCIA_QUESTIONS, TRIAL_DOORS, type TrialId } from '../../content/archive/trials'
 import { VERSES } from '../../content/archive/verses'
 import { VERSES_FIXTURE } from '../../content/archive/verses.fixture'
 import ArchiveRoutes from './ArchiveRoutes'
@@ -193,7 +193,8 @@ describe('scripture text unchanged (17.14, 17.15)', () => {
     const seen: Record<string, string> = {}
     for (const q of LUCIA_QUESTIONS) Object.assign(seen, q.referenceTexts ?? {})
     expect(seen).toEqual(expected)
-    const truth = LUCIA_QUESTIONS.find((q) => q.question.includes('truth shall'))
-    expect(truth?.options).toContain('set')
+    // The "truth shall ___ you free" question was removed; the misquote now lives on her warning card.
+    expect(LUCIA_QUESTIONS.find((q) => q.question.includes('truth shall'))).toBeUndefined()
+    expect(LUCIA_COPY.warning).toContain('the truth shall set you free')
   })
 })

@@ -56,11 +56,39 @@ export const STICKY_NOTES: Readonly<Partial<Record<WallPinId, string>>> = {
   c2009: 'She got out. Why her?',
 };
 
-/** Pinned photos sit on the corner of their clipping. */
+/**
+ * Pinned photos sit on the corner of their clipping. Ruth's corner photo\n * (/images/ruth-akintola-1982-college.webp) is omitted until that file exists in public/images;\n * Daniel Price's 1984 report carries no corner photo so it never covers the article.\n */
 export const PINNED_PHOTOS: Readonly<Partial<Record<WallPinId, { readonly src: string; readonly alt: string }>>> = {
   c1958: { src: '/images/eleanor-marsh-1958.webp', alt: 'Eleanor Marsh, 1958' },
-  c1983: { src: '/images/ruth-akintola-1983.webp', alt: 'Ruth Akintola, 1983' },
-  c1984: { src: '/images/daniel-price-1984.webp', alt: 'Daniel Price outside the church, June \u201984' },
+};
+
+export interface ScrapImage {
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Gazette scans for the three small scraps on the wall. */
+export const SCRAP_IMAGES: Readonly<Partial<Record<WallPinId, ScrapImage>>> = {
+  s1918: {
+    src: '/images/gazette-1918.webp',
+    alt: 'Ashford Cross Gazette, 12 November 1918: Influenza toll rises; church takes in orphans.',
+    width: 1074,
+    height: 1435,
+  },
+  s1967: {
+    src: '/images/gazette-1967.webp',
+    alt: 'Ashford Cross Gazette, 25 March 1967: Baptist church destroyed in Good Friday fire; pastor dies.',
+    width: 1060,
+    height: 1453,
+  },
+  s2003: {
+    src: '/images/gazette-2003.webp',
+    alt: 'Ashford Cross Gazette, 18 October 2003: Church\u2019s great window shattered overnight.',
+    width: 976,
+    height: 1366,
+  },
 };
 
 export const MAP_COPY = {
@@ -162,6 +190,7 @@ export const CASE_CARDS: readonly CaseCard[] = [
   },
   {
     id: 's1918',
+    photo: '/images/gazette-1918.webp',
     title: '1918',
     paragraphs: [
       'A slip from the Gazette\u2019s death notices, with a pencil tally in the margin: \u201CEvery house Rev. Marlowe prayed in buried someone by Sunday. The church took in the orphans. Membership doubled that winter.\u201D',
@@ -169,6 +198,7 @@ export const CASE_CARDS: readonly CaseCard[] = [
   },
   {
     id: 's1967',
+    photo: '/images/gazette-1967.webp',
     title: 'Good Friday, 1967',
     paragraphs: [
       'Baptist church across the river destroyed by fire; pastor dies.',
@@ -177,6 +207,7 @@ export const CASE_CARDS: readonly CaseCard[] = [
   },
   {
     id: 's2003',
+    photo: '/images/gazette-2003.webp',
     title: '2003',
     paragraphs: [
       'Church\u2019s great window shattered overnight.',

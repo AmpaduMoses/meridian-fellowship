@@ -1,11 +1,11 @@
-import { forwardRef } from 'react'
+﻿import { forwardRef } from 'react'
 import { MARTHA_PAGE_COPY } from '../../../content/archive/marthaClues'
 import { windowProgress } from '../../../features/archive/rules/shatteredWindow'
 import { useShards } from './ShardsContext'
 import './Shards.css'
 
 export interface ShardCounterProps {
-  /** When given, the readout is a button that opens Martha's page. */
+  /** When given, the readout is a button that goes to the stained-glass window. */
   onOpen?: () => void
 }
 
@@ -23,7 +23,7 @@ export const ShardCounter = forwardRef<HTMLButtonElement, ShardCounterProps>(fun
           ref={ref}
           type="button"
           className="am-shard-counter__button"
-          aria-label={`${label}. ${MARTHA_PAGE_COPY.openAriaLabel}`}
+          aria-label={`${label}. ${MARTHA_PAGE_COPY.counterAriaLabel}`}
           onClick={onOpen}
         >
           {label}

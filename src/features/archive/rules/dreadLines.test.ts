@@ -5,16 +5,16 @@ import type { DreadOwner } from './dreadLines'
 const TABLE: ReadonlyArray<readonly [DreadOwner, number, string | null, boolean]> = [
   ['martha', 1, null, false],
   ['martha', 2, null, false],
-  ['martha', 3, "You're being watched.", false],
+  ['martha', 3, 'Ji-hyun has looked up from his hymn book.', false],
   ['martha', 4, 'Someone is on the stairs.', false],
-  ['martha', 5, 'Hurry.', false],
-  ['martha', 6, 'HURRY.', false],
+  ['martha', 5, 'He is at the end of the corridor. Hurry.', false],
+  ['martha', 6, 'HE IS AT THE DOOR.', false],
   ['investigator', 1, null, false],
   ['investigator', 2, null, false],
   ['investigator', 3, 'Note: the corridor lamp just went out.', false],
-  ['investigator', 4, 'Someone has been in this file.', false],
-  ['investigator', 5, 'Finish it.', false],
-  ['investigator', 6, 'Now.', true],
+  ['investigator', 4, 'Someone has been in this file. There is a ring mark on the page.', false],
+  ['investigator', 5, 'Pastor Elias is asking where his file has gone.', false],
+  ['investigator', 6, 'He is reading over your shoulder.', true],
 ]
 
 describe('dreadLine', () => {

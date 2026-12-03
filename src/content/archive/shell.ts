@@ -61,7 +61,7 @@ export function withOpenState(items: readonly NavItem[], allShardsFound: boolean
 }
 export const FOOTER = {
   addressLines: ['Beneath Church Street', 'Ashford Cross, Massachusetts'],
-  schedule: 'Fridays 00:00 · Fridays 00:00 · Fridays 00:00 (members)',
+  schedule: 'Fridays 00:00 (members) · every week since 06/06/06',
   disclaimer:
     'The Antimeridian and The Meridian Fellowship are fictional organisations created for creative purposes. No real church, person, or event is represented.',
   copyright: '© 2026 The Antimeridian. All members reserved.',

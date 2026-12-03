@@ -486,3 +486,44 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Dock: Sound, Escape, Martha's clues and the shard counter share one row with equal gaps. */
+.am-root .am-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.am-root .am-dock > * {
+  pointer-events: auto;
+}
+
+.am-root .am-dock .am-float,
+.am-root .am-dock .am-shard-counter,
+.am-root .am-dock .am-martha-tab {
+  position: static;
+  inset: auto;
+  transform: none;
+  white-space: nowrap;
+}
+
+.am-root .am-dock .am-shard-counter {
+  pointer-events: auto;
+}
+
+@media (max-width: 30rem) {
+  .am-root .am-dock {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    gap: 0.35rem;
+  }
+}

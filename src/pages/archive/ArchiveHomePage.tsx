@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { BloodDripsBottom } from '../../components/archive/Atmosphere'
 import { Lightbox } from '../../components/Lightbox/Lightbox'
 import { SigilDivider, Scripture } from '../../components/archive/Ornaments'
@@ -9,10 +9,12 @@ import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { useShards } from '../../components/archive/Shards/ShardsContext'
 import { StainedWindow } from '../../components/archive/StainedWindow/StainedWindow'
 import { HOME, fillName } from '../../content/archive/home'
+import { MOTTO } from '../../content/archive/motto'
 import { VERSES } from '../../content/archive/verses'
 import { cx } from '../../features/archive/cx'
 import { windowProgress } from '../../features/archive/rules/shatteredWindow'
 import { archivePath } from '../../features/archive/routes'
+import { WINDOW_ID, scrollToWindow } from '../../features/archive/scrollToWindow'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ArchiveHomePage.css'
 
@@ -26,6 +28,12 @@ export default function ArchiveHomePage() {
   const { found, reset } = useShards()
   const { restored } = windowProgress(found)
   const [twin, setTwin] = useState<Twin | null>(null)
+  const location = useLocation()
+
+  // Arriving from the shard counter: scroll to the window (location.key changes on each visit).
+  useEffect(() => {
+    if (location.hash === `#${WINDOW_ID}`) scrollToWindow()
+  }, [location.hash, location.key])
 
   return (
     <PageShell>
@@ -39,7 +47,7 @@ export default function ArchiveHomePage() {
           aria-hidden="true"
           className={cx('am-light-flood am-home__hero-light', restored && 'am-home__lit')}
         />
-        <div className="am-home__window-wrap">
+        <div id={WINDOW_ID} className="am-home__window-wrap">
           <StainedWindow found={found} restored={restored} className="am-home__window" />
           <BloodDripsBottom seed={19} count={10} opacity={0.4} />
           <div className="am-fog am-home__fog" aria-hidden="true" />
@@ -53,6 +61,7 @@ export default function ArchiveHomePage() {
           <div className="am-fade-line am-home__title-block" style={delay(HOME.titleDelay)}>
             <section className="am-home__motto">
               <Motto />
+              <p className="am-home__founded">{MOTTO.founded}</p>
             </section>
             <div className="am-home__lines">
               {HOME.lines.map((line) => (

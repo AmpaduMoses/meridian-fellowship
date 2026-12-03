@@ -112,12 +112,10 @@ describe('MarthaPage', () => {
     expect(tab()).toHaveFocus()
   })
 
-  it('Escape returns focus to the shard counter when opened from it', () => {
+  it('the shard counter goes to the stained-glass window and does not open the clues', () => {
     const { user } = setup()
-    const counter = screen.getByRole('button', { name: new RegExp(MARTHA_PAGE_COPY.openAriaLabel) })
+    const counter = screen.getByRole('button', { name: new RegExp(MARTHA_PAGE_COPY.counterAriaLabel) })
     user.click(counter)
-    user.escape()
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(counter).toHaveFocus()
   })
 })

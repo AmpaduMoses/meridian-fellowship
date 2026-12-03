@@ -22,7 +22,12 @@ export function Footer(): React.ReactElement {
             ))}
           </address>
 
-          <p className="footer__established label-meta">{footerContent.established}</p>
+          <p className="footer__established label-meta" tabIndex={0}>
+            <span className="footer__established-main">{footerContent.established}</span>
+            <span className="footer__established-alt" aria-hidden="true">
+              {footerContent.establishedAlt}
+            </span>
+          </p>
 
           <p className="footer__service-times">{footerContent.serviceTimeSummary}</p>
         </div>

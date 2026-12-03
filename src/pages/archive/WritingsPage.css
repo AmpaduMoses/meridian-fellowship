@@ -111,7 +111,15 @@
   justify-self: start;
 }
 
+.am-root .am-writings__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .am-root .am-writings__frame {
+  overflow: hidden;
   aspect-ratio: 3 / 4;
 }
 

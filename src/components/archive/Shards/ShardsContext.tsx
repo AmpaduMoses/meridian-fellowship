@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { ShardFound } from './ShardFound'
 import { isPanelId } from '../../../features/archive/rules/shatteredWindow'
 import type { PanelId } from '../../../features/archive/rules/shatteredWindow'
 
@@ -52,7 +53,12 @@ export function ShardsProvider({ children }: { children: ReactNode }) {
     }),
     [found],
   )
-  return <ShardsContext.Provider value={value}>{children}</ShardsContext.Provider>
+  return (
+    <ShardsContext.Provider value={value}>
+      {children}
+      <ShardFound />
+    </ShardsContext.Provider>
+  )
 }
 
 // The provider and its hook share one file by design (task 10.1).

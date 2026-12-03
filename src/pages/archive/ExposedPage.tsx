@@ -26,6 +26,7 @@ import {
   PINNED_PHOTOS,
   PINS,
   SAME_MAN,
+  SCRAP_IMAGES,
   STICKY_NOTES,
   TABLE_EXHIBITS,
   THREAD_KNOT,
@@ -141,9 +142,11 @@ function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: OpenCa
         </span>
         {preset && <BloodPreset name={preset} />}
       </article>
-      <svg className="am-exposed__circle" viewBox="0 0 100 40" aria-hidden="true" focusable="false">
-        <ellipse cx="50" cy="20" rx="46" ry="16" />
-      </svg>
+      {clipping.id === 'c1958' && (
+        <svg className="am-exposed__circle" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <ellipse cx="50" cy="20" rx="48" ry="18" />
+        </svg>
+      )}
       <Extras id={clipping.id} />
     </Pinned>
   )
@@ -152,16 +155,37 @@ function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: OpenCa
 function ScrapCard({ id, onOpen }: { id: WallPinId; onOpen: OpenCard }) {
   const card = cardFor(id)
   if (!card) return null
+  const image = SCRAP_IMAGES[id]
   return (
     <Pinned id={id}>
       <button
         type="button"
-        className="am-paper am-exposed__scrap"
+        className="am-exposed__scrap"
+        aria-label={`${CLIPPING_LIGHTBOX.viewLabel} ${card.title}`}
         aria-haspopup="dialog"
         onClick={(event) => onOpen(id, event)}
       >
-        <span className="am-exposed__scrap-year">{card.title}</span>
-        <span className="am-exposed__scrap-lines" aria-hidden="true" />
+        {image && (
+          <img
+            className="am-exposed__scan"
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+          />
+        )}
+        {id === 's1967' && (
+          <svg
+            className="am-exposed__underline"
+            viewBox="0 0 100 6"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M1 3.6 C 18 1.8, 36 4.6, 58 2.9 S 86 4, 99 2.7" />
+          </svg>
+        )}
       </button>
     </Pinned>
   )

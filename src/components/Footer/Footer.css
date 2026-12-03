@@ -61,6 +61,37 @@
   margin: 0 0 12px;
 }
 
+/* Both strings share one grid cell, so the line never changes size. Opacity only. */
+.footer__established {
+  display: inline-grid;
+  cursor: default;
+}
+
+.footer__established-main,
+.footer__established-alt {
+  grid-area: 1 / 1;
+  transition: opacity 0.9s ease;
+}
+
+.footer__established-alt {
+  opacity: 0;
+}
+
+.footer__established:hover .footer__established-main,
+.footer__established:focus-visible .footer__established-main {
+  opacity: 0.35;
+}
+
+.footer__established:hover .footer__established-alt,
+.footer__established:focus-visible .footer__established-alt {
+  opacity: 1;
+}
+
+.footer__established:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 /* ─── Service times ───────────────────────────────────────────────────────── */
 
 .footer__service-times {
@@ -126,5 +157,11 @@
   .footer * {
     transition: none !important;
     animation: none !important;
+  }
+
+  /* Reduced motion keeps a slow opacity cross-fade (no flash, no movement). */
+  .footer .footer__established-main,
+  .footer .footer__established-alt {
+    transition: opacity 1.5s ease !important;
   }
 }

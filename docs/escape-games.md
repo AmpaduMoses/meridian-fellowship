@@ -6,11 +6,11 @@ Source of truth for the escape. Lore comes from `docs/lore-files.md`. Every answ
 
 1. Find all six shards (the-wolf, the-last-supper, the-kiss, the-denial, the-trial, peters-cross).
 2. Rebuild the window. The Way Out opens.
-3. Three doors. Each is a multiple-choice game with 4 options per question: Lucia 7 questions, Martha 6, the investigator 6.
+3. Three doors. Each is a multiple-choice game with 4 options per question and 6 questions: Lucia, Martha and the investigator.
    - **Door 1: unsigned, in outlined copperplate: "The secret way. Trust me."** (Lucia's game. It cannot be won.)
    - **Door 2: a hollowed-out hymn book: "Martha's notebook."** (Clues the player can see on the site.)
    - **Door 3: a typed file tab: "The investigator's file."** (Deeper lore from the Lore dossiers, connected across characters.)
-4. Winning Martha's or the investigator's game opens the Mirror Room (true sign of the cross on camera, click fallback).
+4. Passing Martha's or the investigator's game opens the Mirror Room (true sign of the cross on camera, click fallback). One door is enough. The player may try the others, but does not have to.
 5. Passing the Mirror Room leads to Daylight, then "To morning".
 6. Lucia's game always ends at the Rite of Departure, and then /kept ("Thank you for completing the rite. You are bound.").
 
@@ -18,28 +18,61 @@ The Bell and The Watchers are retired. Door 1 is never labelled "Lucia": players
 
 ## Rules shared by the true games (Martha, investigator)
 
-- One wrong answer and Ji-hyun notices: "Ji-hyun has noticed you." The game restarts from question 1, with the options shuffled.
-- Then the Mirror Room.
-- Progress label: "Question n of 6".
-- All six right: "The door opens."
+- Six questions, options shuffled. Progress label: "Question n of 6", with the number also inline in the question heading.
+- Every answer advances to the next question, right or wrong. The game never reveals which option was correct.
+- **Pass mark: 4 of 6.** After question 6, at least 4 correct passes the game: "The door opens." and a link to the Mirror Room. No dread line on the pass sheet.
+- **A third wrong answer fails the game immediately.** The fail sheet offers "Start again" (a fresh shuffle, counters reset) and "Back to the doors".
+- The first and second wrong answers each show a short line as an assertive alert (below). The third shows the fail line instead.
+- Dread lines appear on questions 3 to 6 only (none on 1 and 2).
+- `{firstName}` is the player's first name, or "friend" if none is stored (judge mode).
+- Passing sets `trialWon`. Then the Mirror Room, Daylight and "To morning".
+
+### Martha's lines
+
+| Question | Dread line |
+|---|---|
+| 3 | Ji-hyun has looked up from his hymn book. |
+| 4 | Someone is on the stairs. |
+| 5 | He is at the end of the corridor. Hurry. |
+| 6 | HE IS AT THE DOOR. |
+
+- First wrong: "Wrong. Ji-hyun has noticed you."
+- Second wrong: "Wrong again. He is coming."
+- Third wrong (fail sheet): "Ji-hyun has found you."
+
+### The investigator's lines
+
+| Question | Dread line |
+|---|---|
+| 3 | Note: the corridor lamp just went out. |
+| 4 | Someone has been in this file. There is a ring mark on the page. |
+| 5 | Pastor Elias is asking where his file has gone. |
+| 6 | He is reading over your shoulder. (red stamp) |
+
+- First wrong: "Incorrect. A page is missing now."
+- Second wrong: "Incorrect. Pastor Elias knows your name, {firstName}."
+- Third wrong (fail sheet): "Pastor Elias has closed the file. "Shall we start again, {firstName}?""
+
+Ji-hyun appears only in Martha's game copy. The investigator's game copy never mentions him (the "Ji-hyun Park" option in question 2 below is a lore answer, not game copy).
 
 ## Door 1: Lucia's game (unwinnable)
 
-No question has a correct option. Every answer is met warmly ("Yes… almost."), and the game moves on anyway. Lucia's handwriting throughout, with a sprig of foxglove in the corner. She admires the Bible's villains and quotes things the Bible never says.
+Six questions. No question has a correct option, there is no pass mark and no fail state. Every answer is met warmly ("Almost, dear."), and the game moves on anyway. None of the true-game rules above (pass at 4, third wrong fails, dread lines) apply here.
+
+**Warning card (intro).** Before question 1 the player sees her card: "Remember, dear: the truth shall set you free." It is a deliberate misquote of John 8:32 (the KJV says "make"), and it replaces her old first question. A "Begin" button starts the game. Tiny print under it: "There are no bugs in this game." Lucia's handwriting throughout, with a sprig of foxglove in the corner. She admires the Bible's villains and quotes things the Bible never says.
 
 Some questions ask the player to match a quotation to its scripture. The catch: **the quotation isn't in the Bible at all.** Every reference offered is a real verse, but none of them says those words. Martha warned about this: "Do not trust any note that misquotes the Word."
 
-1. Complete the verse: "The truth shall ___ you free." Options: set / lead / keep / bring. (The KJV, John 8:32, says "make". Lucia's note says "set".)
-2. Select the scripture that matches: "God helps those who help themselves." Options: Proverbs 3:5 / James 2:17 / Psalm 46:1 / Philippians 4:13. (None. It isn't in the Bible.)
-3. Whose offering pleased God most? Options: Cain / Judas / Jezebel / Nero. (None of them. Genesis 4:4–5: the LORD had respect unto Abel and his offering, but not unto Cain's. Nero isn't in the Bible at all; by tradition he is the emperor who crucified Peter upside down.)
-4. Which herb did I leave on your pillow to keep you safe? Options: lavender / rosemary / sage / mint. (It was foxglove, and foxglove is poison.)
-5. Which queen served the LORD most faithfully? Options: Jezebel / Delilah / Herodias / Athaliah. (None. All four are remembered for wickedness. Lucia's favourite is the first.)
-6. Select the scripture that matches: "God works in mysterious ways." Options: Isaiah 55:8 / Romans 8:28 / Ecclesiastes 3:1 / Job 37:5. (None. It's a line from an 18th-century hymn, not the Bible.)
-7. In the wilderness, someone kind offered Him all the kingdoms of the world, and asked for only one small bow in return. Who? Options: an angel / a prophet / a shepherd / a friend. (None. Matthew 4:8–9: it was the devil.)
+1. Select the scripture that matches: "God helps those who help themselves." Options: Proverbs 3:5 / James 2:17 / Psalm 46:1 / Philippians 4:13. (None. It isn't in the Bible.)
+2. Whose offering pleased God most? Options: Cain / Judas / Jezebel / Nero. (None of them. Genesis 4:4–5: the LORD had respect unto Abel and his offering, but not unto Cain's. Nero isn't in the Bible at all; by tradition he is the emperor who crucified Peter upside down.)
+3. Which herb did I leave on your pillow to keep you safe? Options: lavender / rosemary / sage / mint. (It was foxglove, and foxglove is poison.)
+4. Which queen served the LORD most faithfully? Options: Jezebel / Delilah / Herodias / Athaliah. (None. All four are remembered for wickedness. Lucia's favourite is the first.)
+5. Select the scripture that matches: "God works in mysterious ways." Options: Isaiah 55:8 / Romans 8:28 / Ecclesiastes 3:1 / Job 37:5. (None. It's a line from an 18th-century hymn, not the Bible.)
+6. In the wilderness, someone kind offered Him all the kingdoms of the world, and asked for only one small bow in return. Who? Options: an angel / a prophet / a shepherd / a friend. (None. Matthew 4:8–9: it was the devil.)
 
-After question 7 the label reads **"Question 8 of 7"**, and the note says: *"You're so close. There is a quicker way. Meet me at the altar."* The only button leads to the Rite of Departure (chest first), and then /kept.
+After question 6 the label reads **"Question 7 of 6"**, and the note says: *"You're so close. There is a quicker way. Meet me at the altar."* The only button leads to the Rite of Departure (chest first), and then /kept.
 
-When the player hovers or focuses a reference option in questions 2 and 6, it may show the real KJV text of that verse, so an attentive player can see that none of them match. (Optional; use exactly these KJV texts.)
+When the player hovers or focuses a reference option in questions 1 and 5, it may show the real KJV text of that verse, so an attentive player can see that none of them match. (Optional; use exactly these KJV texts.)
 
 - Proverbs 3:5: "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
 - James 2:17: "Even so faith, if it hath not works, is dead, being alone."

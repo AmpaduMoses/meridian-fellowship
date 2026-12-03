@@ -40,6 +40,7 @@ export interface WritingsContent {
   statusStruck: string;
   statusBound: string;
   portraitLabel: string;
+  portraitImage: string;
   portraitCaption: string;
   observationsLabel: string;
   observations: readonly (readonly ObservationSegment[])[];
@@ -82,7 +83,8 @@ export const writingsContent: WritingsContent = {
   statusLabel: 'Status',
   statusStruck: 'Visitor',
   statusBound: 'Bound',
-  portraitLabel: 'Empty portrait frame',
+  portraitLabel: 'A person photographed without their knowledge',
+  portraitImage: '/images/portrait-unknown.webp',
   portraitCaption: 'Photographed without consent',
   observationsLabel: 'Observations',
   observations: [

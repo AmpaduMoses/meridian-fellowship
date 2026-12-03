@@ -99,6 +99,16 @@
   margin: 0;
 }
 
+.am-root .am-home__founded {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-family: var(--am-font-motto);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--am-gold-bright, #c9a64d);
+  opacity: 0.7;
+}
+
 .am-root .am-home__members {
   margin: 2rem 0 0;
   font-family: var(--am-font-type);

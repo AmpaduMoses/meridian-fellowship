@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { clearProgress, setProgress } from './progress'
@@ -50,8 +50,10 @@ describe('atmosphere exclusions', () => {
 
   it("puts blood on Lucia's sheet, hidden from assistive tech and outside the text", async () => {
     const { container } = renderAt('/antimeridian/way-out/lucia')
+    // Lucia opens on a warning card; the question sheet follows after "Begin".
+    fireEvent.click(await screen.findByRole('button', { name: 'Begin' }))
     await screen.findByRole('heading', { level: 2 })
-    expect(container.querySelectorAll('.am-trial--lucia .am-atmo').length).toBeGreaterThan(0)
+    expect(container.querySelectorAll('.am-trial--lucia .am-atmo-layer img.am-blood').length).toBeGreaterThan(0)
     const layer = container.querySelector('.am-trial--lucia .am-atmo-layer')
     expect(layer?.getAttribute('aria-hidden')).toBe('true')
     expect(layer?.contains(container.querySelector('.am-trial__question'))).toBe(false)

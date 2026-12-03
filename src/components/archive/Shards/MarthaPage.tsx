@@ -96,6 +96,7 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
         <h2 id={titleId} className="am-martha__title">
           {MARTHA_PAGE_COPY.title}
         </h2>
+        <p className="am-martha__byline">{MARTHA_PAGE_COPY.byline}</p>
         <p className="am-martha__intro">{MARTHA_PAGE_COPY.intro}</p>
         {unfound.length === 0 && <p className="am-martha__done">{MARTHA_PAGE_COPY.allFound}</p>}
         <ul className="am-martha__list">
@@ -127,17 +128,34 @@ function ClueEntry({ clue, state, now, onAdvance }: ClueEntryProps) {
   return (
     <li className="am-martha__entry">
       <p className="am-martha__riddle">{clue.riddle}</p>
-      {state.level >= 2 && <p className="am-martha__nudge">{clue.nudge}</p>}
-      {state.level >= 3 && <p className="am-martha__place">{clue.place}</p>}
+      {state.level >= 2 && (
+        <p className="am-martha__nudge">
+          <span aria-hidden="true" className="am-martha__arrow">
+            →{' '}
+          </span>
+          {clue.nudge}
+        </p>
+      )}
+      {state.level >= 3 && (
+        <p className="am-martha__place">
+          <span aria-hidden="true" className="am-martha__arrow">
+            →{' '}
+          </span>
+          {clue.place}
+        </p>
+      )}
       {state.level < 3 && (
-        <button
-          type="button"
-          className="am-martha__hint"
-          disabled={!enabled}
-          onClick={() => onAdvance(clue.id)}
-        >
-          {buttonLabel}
-        </button>
+        <>
+          <button
+            type="button"
+            className="am-martha__hint"
+            disabled={!enabled}
+            onClick={() => onAdvance(clue.id)}
+          >
+            {buttonLabel}
+          </button>
+          {!enabled && <p className="am-martha__wait">{MARTHA_PAGE_COPY.waitNote}</p>}
+        </>
       )}
     </li>
   )
