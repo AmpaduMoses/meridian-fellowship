@@ -3,6 +3,9 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './layout/Layout'
 import HomePage from './pages/HomePage'
 import JoinPage from './pages/JoinPage'
+import PrayerPage from './pages/PrayerPage'
+import { JudgeProvider } from './features/judge/JudgeProvider'
+import ArchiveErrorBoundary from './components/ErrorBoundary/ArchiveErrorBoundary'
 import { SoundProvider } from './features/archive/audio/SoundContext'
 
 const ArchiveRoutes = lazy(() => import('./features/archive/ArchiveRoutes'))
@@ -11,10 +14,12 @@ const RevealPage = lazy(() => import('./features/transformation/RevealPage'))
 function App() {
   return (
     <SoundProvider>
+    <JudgeProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="join" element={<JoinPage />} />
+        <Route path="prayer" element={<PrayerPage />} />
       </Route>
       <Route
         path="reveal"
@@ -28,11 +33,14 @@ function App() {
         path="antimeridian/*"
         element={
           <Suspense fallback={null}>
-            <ArchiveRoutes />
+            <ArchiveErrorBoundary>
+              <ArchiveRoutes />
+            </ArchiveErrorBoundary>
           </Suspense>
         }
       />
     </Routes>
+    </JudgeProvider>
     </SoundProvider>
   )
 }
