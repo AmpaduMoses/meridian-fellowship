@@ -5,6 +5,7 @@ body {
 
 .cookie-banner {
   position: fixed;
+  padding-right: 64px;
   left: 0;
   right: 0;
   bottom: 0;
@@ -47,4 +48,36 @@ body {
 .cookie-banner__accept:focus-visible {
   outline: 2px solid #F8F5EE;
   outline-offset: 3px;
+}
+
+/* Close (x) in the right corner. It dismisses the notice the same way Accept does. */
+.cookie-banner__close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  color: #F8F5EE;
+  border: none;
+  border-radius: 2px;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.cookie-banner__close:hover {
+  opacity: 1;
+  color: #C9A85C;
+}
+
+.cookie-banner__close:focus-visible {
+  outline: 2px solid #F8F5EE;
+  outline-offset: 2px;
 }

@@ -140,7 +140,7 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - Six columns, no `mailto:` or `tel:`, giving flow, sermons list with no `<audio>`, Escape returns focus
     - _Requirements: 9.4 to 9.14_
 
-- [ ] 11. Navbar, Homepage, Layout and App wiring
+- [x] 11. Navbar, Homepage, Layout and App wiring
   - [x] 11.1 Update `Navbar`
     - Anchor links as `Link to={{ pathname: '/', hash }}`; `NavLink` for Prayer with `aria-current`; host `SoundToggleLight`
     - _Requirements: 2.2, 15.2_
@@ -151,7 +151,7 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
   - [x] 11.3 Render `CookieBanner` in `Layout`
     - Not on `/reveal` or `/antimeridian/*`
     - _Requirements: 6.1, 6.7_
-  - [-] 11.4 Update `App.tsx`
+  - [x] 11.4 Update `App.tsx`
     - Add the `/prayer` route under `Layout`; wrap routes in `JudgeProvider` and the hoisted `SoundProvider`; wrap lazy `ArchiveRoutes` in `ArchiveErrorBoundary`
     - _Requirements: 2.1, 13.1, 15.2, 16.1, 17.1_
   - [ ]* 11.5 Write Navbar and routing tests
@@ -193,7 +193,7 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - _Requirements: 13.1 to 13.5_
 
 - [ ] 16. CSS fallbacks, touch targets and routing checks
-  - [~] 16.1 Add fallbacks and touch target sizes across all stylesheets
+  - [-] 16.1 Add fallbacks and touch target sizes across all stylesheets
     - Plain hex or rgba before every `oklch(` and `color-mix(`; `@supports` pattern for custom property tokens; `100vh` before `100dvh` and `svh`; move SVG attribute `color-mix` in `LuciaNotes.tsx` and `Paperclip.tsx` to hex plus a CSS class
     - `min-height` and `min-width` of 44px on new interactive controls
     - _Requirements: 14.5, 14.6, 14.7, 9.16_

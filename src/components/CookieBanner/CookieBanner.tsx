@@ -42,6 +42,14 @@ export function CookieBanner() {
       <button type="button" className="cookie-banner__accept" onClick={accept}>
         {cookiesContent.acceptLabel}
       </button>
+      <button
+        type="button"
+        className="cookie-banner__close"
+        aria-label={cookiesContent.closeLabel}
+        onClick={accept}
+      >
+        <span aria-hidden="true">×</span>
+      </button>
     </div>
   )
 }
