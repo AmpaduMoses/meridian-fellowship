@@ -36,7 +36,7 @@
     - _Preservation: Lucia never wins; question text and shuffle unchanged; Mirror Room, Daylight and "To morning" unchanged_
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.2, 3.3, 3.4_
 
-  - [~] 3.2 Section 2: The Way Out page
+  - [-] 3.2 Section 2: The Way Out page
     - `WayOutPage.tsx`, `WayOutPage.css`, `DoorCover.css`: set door images to `object-fit: contain` so the subject is not cropped. Remove the purple override on the "Martha's notebook" label so it matches the other labels.
     - _Bug_Condition: isBugCondition(input) where input.surface = WayOut_
     - _Expected_Behavior: expectedBehavior(result) from design_
