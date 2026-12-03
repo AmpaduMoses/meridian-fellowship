@@ -120,7 +120,7 @@
   font-family: var(--am-font-type);
   font-size: 0.8125rem;
   line-height: 1.2;
-  color: var(--am-foreground);
+  color: var(--am-gold-bright);
   text-decoration: none;
   cursor: pointer;
   border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
@@ -129,7 +129,7 @@
 }
 
 .am-root .am-float:hover {
-  color: var(--am-gold-bright);
+  color: var(--am-foreground);
 }
 
 .am-root .am-sound-toggle {

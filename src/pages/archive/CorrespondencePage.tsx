@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { LuciaNotes } from '../../components/archive/LuciaNotes/LuciaNotes'
+import { PrayerLedgerPanel } from '../../components/archive/PrayerLedger/PrayerLedgerPanel'
 import { Scripture, Sigil, SigilDivider, WaxSeal } from '../../components/archive/Ornaments'
 import { Exhibit } from '../../components/archive/PageShell/Exhibit'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
@@ -141,6 +142,8 @@ export default function CorrespondencePage() {
                 </div>
               </article>
             </div>
+
+            <PrayerLedgerPanel />
 
             <div>
               <PaperLabel>{labels.wren}</PaperLabel>

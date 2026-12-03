@@ -1,0 +1,111 @@
+/* Events: Upcoming Events cards */
+
+#events {
+  scroll-margin-top: var(--navbar-height);
+}
+
+.events__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.events__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.events__rule {
+  width: 64px;
+  height: 2px;
+  margin: 1rem auto 3rem;
+  background-color: var(--color-accent);
+}
+
+/* One column on phones, 2x2 on tablets, one row of four on wide screens. */
+.events__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .events__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .events__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.event-card__media {
+  aspect-ratio: 4 / 3;
+  background-color: #0b0708;
+  overflow: hidden;
+}
+
+.event-card__photo,
+.event-card__candle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card__photo {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.event-card__band {
+  padding: 0.9rem 1rem;
+  background-color: #1f2a44;
+  color: #f8f5ee;
+}
+
+.event-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+
+.event-card__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.event-card__icon {
+  flex-shrink: 0;
+  color: #d4c5a0;
+}
+
+.event-card__line {
+  margin: 0;
+  padding: 1rem;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-quote);
+}

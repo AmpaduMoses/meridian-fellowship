@@ -1,0 +1,50 @@
+/* Keeps the footer's last controls clear of the fixed banner. */
+body {
+  padding-bottom: var(--cookie-banner-height, 0px);
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  padding: 10px var(--section-padding-x, 16px);
+  background-color: #1F2A44;
+  color: #F8F5EE;
+  border-top: 1px solid rgba(184, 149, 74, 0.5);
+}
+
+.cookie-banner__text {
+  margin: 0;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.9rem;
+}
+
+.cookie-banner__accept {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 24px;
+  background-color: #B8954A;
+  color: #1F2A44;
+  border: 1px solid #B8954A;
+  border-radius: 2px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookie-banner__accept:hover {
+  background-color: #C9A85C;
+}
+
+.cookie-banner__accept:focus-visible {
+  outline: 2px solid #F8F5EE;
+  outline-offset: 3px;
+}

@@ -1,0 +1,33 @@
+.archive-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #0b0708;
+  color: #e8e0d0;
+  text-align: center;
+}
+
+.archive-error__message {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+}
+
+.archive-error__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: #e8e0d0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.archive-error__link:focus-visible {
+  outline: 2px solid #e8e0d0;
+  outline-offset: 3px;
+}

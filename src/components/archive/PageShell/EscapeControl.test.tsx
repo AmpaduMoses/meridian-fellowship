@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { clearProgress, setProgress } from '../../../features/archive/progress'
 import { PANEL_IDS } from '../../../features/archive/rules/shatteredWindow'
+import { JudgeProvider } from '../../../features/judge/JudgeProvider'
 import { ShardsProvider, useShards } from '../Shards/ShardsContext'
 import { EscapeControl } from './EscapeControl'
 
@@ -23,13 +24,15 @@ function FindAll() {
 function setup(url = '/antimeridian') {
   render(
     <MemoryRouter initialEntries={[url]}>
-      <ShardsProvider>
-        <FindAll />
-        <EscapeControl />
-        <Routes>
-          <Route path="*" element={<Where />} />
-        </Routes>
-      </ShardsProvider>
+      <JudgeProvider>
+        <ShardsProvider>
+          <FindAll />
+          <EscapeControl />
+          <Routes>
+            <Route path="*" element={<Where />} />
+          </Routes>
+        </ShardsProvider>
+      </JudgeProvider>
     </MemoryRouter>,
   )
   return userEvent.setup()
@@ -93,6 +96,6 @@ describe('EscapeControl', () => {
     const user = setup('/antimeridian?demo=1')
     await user.click(escapeButton())
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
-    expect(window.sessionStorage.length).toBe(0)
+    expect(Object.keys(window.sessionStorage)).toEqual(['meridian.demo'])
   })
 })

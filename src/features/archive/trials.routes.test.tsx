@@ -1,3 +1,4 @@
+import { SoundProvider } from './audio/SoundContext'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
@@ -32,7 +33,7 @@ function renderAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <Where />
       <Routes>
-        <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+        <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
       </Routes>
     </MemoryRouter>,
   )

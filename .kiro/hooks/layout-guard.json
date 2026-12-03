@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Layout guard",
+      "trigger": "PostFileSave",
+      "matcher": "^src/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Report only. Do not edit any file. A TypeScript file under src was just saved. Find labelled fields joined on one line: two labels with values in the same string, line or text node (for example \"Joined:\" and \"Leaves:\" together). Every labelled value must be its own line, label then value, using LabelledField from src/components/archive/LabelledField. Report each case with file, line and the offending text. If none are found, say \"No joined labelled fields found.\""
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { SoundProvider } from './audio/SoundContext'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
@@ -10,6 +11,7 @@ import { daylightContent } from '../../content/archive/daylight'
 import HomePage from '../../pages/HomePage'
 import { ShardsProvider, useShards } from '../../components/archive/Shards/ShardsContext'
 import ArchiveRoutes from './ArchiveRoutes'
+import { JudgeProvider } from '../judge/JudgeProvider'
 import { clearProgress, setProgress } from './progress'
 import { isBound, saveSignup, setBound } from '../registration/storage'
 
@@ -26,12 +28,14 @@ function Where() {
 function renderArchive(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
+      <JudgeProvider>
       <Where />
       <Routes>
-        <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+        <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
         <Route path="/" element={<p>church homepage</p>} />
         <Route path="/join" element={<p>join page</p>} />
       </Routes>
+      </JudgeProvider>
     </MemoryRouter>,
   )
 }

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scripture guard",
+      "trigger": "PostFileSave",
+      "matcher": "^src/(?!components/archive/LuciaNotes/|pages/archive/TrialLuciaPage).*\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Report only. Do not edit any file. A TypeScript file under src was just saved. If the path is under src/components/archive/LuciaNotes or is src/pages/archive/TrialLuciaPage.tsx, stop and report nothing: Lucia misquotes scripture on purpose. Also ignore the Lucia entries in src/content/archive/trials.ts. Otherwise find every King James Version scripture quotation in the saved file and compare it word for word with the KJV text. Report each quotation that differs, with file, line, the text found, the exact KJV text and the reference. Scripture must never be altered. If all quotations match or there are none, say \"No scripture differences found.\""
+      }
+    }
+  ]
+}

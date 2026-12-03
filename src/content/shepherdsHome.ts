@@ -101,7 +101,7 @@ export const lifePhotos: readonly LifePhoto[] = [
   {
     label: 'Pastoral Care',
     caption:
-      'Deacon Earl Whitlock on a first-week home visit. He brings a casserole, stays for tea, and never forgets an address.',
+      "Deacon Earl Whitlock visiting Mrs. Agnes Pell, 84, the week after her husband's funeral. He brought a casserole, stayed for tea, and wrote down everything she'd need.",
     image: null,
     alt: 'Deacon Earl Whitlock visiting one of our members at home',
     width: 1600,

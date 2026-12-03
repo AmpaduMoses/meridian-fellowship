@@ -1,0 +1,554 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `src/features/storage/safeStorage.ts` and migrate callers": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327539815
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540004
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327551719
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328387893
+      }
+    ],
+    "2.1 Add font files and `src/styles/fonts.css`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540128
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327551834
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328389630
+      }
+    ],
+    "2.2 Remove Google Fonts references": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540234
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328462092
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328546505
+      }
+    ],
+    "3.1 Implement prayer logic in `src/features/prayer`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540339
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328462898
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328547657
+      }
+    ],
+    "3.6 Implement live, email, FAQ and event-date logic": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540435
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327552399
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328387770
+      }
+    ],
+    "4.1 Add typed content under `src/content`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540554
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327552867
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328388463
+      }
+    ],
+    "5.1 Create the light-side `Modal` in `src/components/Modal`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540669
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328463441
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328547124
+      }
+    ],
+    "5.2 Build `HomeVisits` and `VisitForm`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540793
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328553977
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328749464
+      }
+    ],
+    "6.1 Build prayer components in `src/components/Prayer`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327540907
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328554105
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328749313
+      }
+    ],
+    "6.2 Create `src/pages/PrayerPage.tsx`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541070
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329738247
+      }
+    ],
+    "6.3 Create `PrayerLedgerPanel` and add it to `CorrespondencePage`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541198
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329738513
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796330370524
+      }
+    ],
+    "7.1 Build `StayConnected`, `NewsletterCard`, `WatchLiveCard` and `LivePill`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541301
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328554214
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328748978
+      }
+    ],
+    "8.1 Build `Faq` in `src/components/Faq`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541434
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328554774
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328748043
+      }
+    ],
+    "8.2 Build `Events`, `EventCard` and `VigilCandle`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541610
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328555337
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328747832
+      }
+    ],
+    "9.1 Build `CookieBanner`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541790
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328761627
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329647570
+      }
+    ],
+    "10.1 Build `ContactGrid`, `GivingModal` and `SermonsModal`, and extend `Footer`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327541929
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328761942
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329733067
+      }
+    ],
+    "11.1 Update `Navbar`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542053
+      }
+    ],
+    "11.2 Compose the Homepage and add hash scrolling": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542180
+      }
+    ],
+    "11.3 Render `CookieBanner` in `Layout`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542300
+      }
+    ],
+    "11.4 Update `App.tsx`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542427
+      }
+    ],
+    "12.1 Hoist sound state and add the light toggle": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542551
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328762628
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329647854
+      }
+    ],
+    "13.1 Create `JudgeProvider`, `JudgeBar` and wire the archive": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542668
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329739223
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796330370650
+      }
+    ],
+    "14.1 Create `ArchiveErrorBoundary` in `src/components/ErrorBoundary`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542785
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327553466
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328389069
+      }
+    ],
+    "15.1 Add `camera/withTimeout.ts` and apply it in `useHandTracker`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327542922
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328399261
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328457550
+      }
+    ],
+    "16.1 Add fallbacks and touch target sizes across all stylesheets": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543048
+      }
+    ],
+    "17.1 Create `.kiro/steering/lore.md`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543165
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328399463
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328458040
+      }
+    ],
+    "17.2 Create six report-only hook files in `.kiro/hooks/`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543351
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328464025
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328546871
+      }
+    ],
+    "18. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543555
+      }
+    ],
+    "19.1 Run `tsc -b` and fix every type error": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543670
+      }
+    ],
+    "19.2 Run `vitest --run` and fix every failure": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327543842
+      }
+    ],
+    "19.3 Run `eslint .` and fix every error": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327544016
+      }
+    ],
+    "19.4 Run `vite build` and record the bundle sizes from its output": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327544257
+      }
+    ],
+    "19.5 Write `docs/batch-c-report.md`": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796327544414
+      }
+    ],
+    "1. Safe storage foundation": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328387984
+      }
+    ],
+    "4. Content files": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328388534
+      }
+    ],
+    "14. Archive error boundary": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328389157
+      }
+    ],
+    "15. Camera and MediaPipe loading": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328457679
+      }
+    ],
+    "2. Self-hosted fonts": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328546612
+      }
+    ],
+    "17. Lore steering and hooks": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328546984
+      }
+    ],
+    "3. Pure logic modules": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328547755
+      }
+    ],
+    "8. FAQ and Upcoming Events": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328748149
+      }
+    ],
+    "7. Stay connected and Watch Live": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328749105
+      }
+    ],
+    "5. Modal and Home Visits": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796328749599
+      }
+    ],
+    "9. Cookie banner": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329647690
+      }
+    ],
+    "12. Audio safety": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329647974
+      }
+    ],
+    "10. Footer contact grid": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796329733229
+      }
+    ],
+    "13. Judge mode": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796330370774
+      }
+    ]
+  }
+}

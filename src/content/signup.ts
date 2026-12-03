@@ -51,7 +51,8 @@ export const signupUi = {
   flashStep: 7,
   flashMs: 200,
   nextLabel: 'Continue',
-  backLabel: 'Back',
+  /** Leaves the flow for the homepage. There is no going back to change an answer. */
+  homeLabel: '← Return to the homepage',
   finishLabel: 'Finish',
   nameLabel: 'Full name',
   nameHelper: 'Use a made-up name. It stays in this tab and is never sent anywhere.',

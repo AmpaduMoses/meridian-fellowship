@@ -2,18 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { A11Y_LABELS, ESCAPE_BLOCKED, ESCAPE_HREF } from '../../../content/archive/shell'
 import { hasProgress } from '../../../features/archive/progress'
+import { useJudge } from '../../../features/judge/JudgeProvider'
 import { archivePath } from '../../../features/archive/routes'
 import { windowProgress } from '../../../features/archive/rules/shatteredWindow'
 import { useShards } from '../Shards/ShardsContext'
 import './PageShell.css'
-
-/**
- * Judge mode: `?demo=1` sends Escape straight to the church. Nothing is
- * recorded and no progress flag is set. See docs/reveal-notes.md.
- */
-function isDemoMode(search: string): boolean {
-  return new URLSearchParams(search).get('demo') === '1'
-}
 
 /**
  * Always-visible Escape control. A button, not a link to the church:
@@ -23,7 +16,9 @@ function isDemoMode(search: string): boolean {
  */
 export function EscapeControl() {
   const navigate = useNavigate()
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
+  // Judge mode sends Escape straight to the church. Nothing is recorded.
+  const { judge } = useJudge()
   const { found } = useShards()
   const { recovered, total, restored } = windowProgress(found)
   const [blocked, setBlocked] = useState(false)
@@ -46,7 +41,7 @@ export function EscapeControl() {
   }, [blocked, close])
 
   const handleClick = () => {
-    if (isDemoMode(search)) {
+    if (judge) {
       void navigate(ESCAPE_HREF)
     } else if (hasProgress('mirrorPassed')) {
       void navigate(pathname === archivePath('daylight') ? ESCAPE_HREF : archivePath('daylight'))

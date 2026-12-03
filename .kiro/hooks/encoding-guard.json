@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Encoding guard",
+      "trigger": "PostFileSave",
+      "matcher": "^src/.*",
+      "action": {
+        "type": "agent",
+        "prompt": "Report only. Do not edit any file. A source file under src was just saved. Search it for mojibake: broken UTF-8 sequences such as \"Â\", \"â€\", \"â€™\", \"â€œ\", \"Ã©\", \"Ã¢\" or the replacement character U+FFFD. Report each occurrence with file, line and the garbled text, and say what it was probably meant to be. If none are found, say \"No mojibake found.\""
+      }
+    }
+  ]
+}

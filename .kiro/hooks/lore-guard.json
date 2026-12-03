@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lore guard",
+      "trigger": "PostFileSave",
+      "matcher": "^src/content/.*",
+      "action": {
+        "type": "agent",
+        "prompt": "Report only. Do not edit any file. A file under src/content was just saved. Read .kiro/steering/lore.md and the saved file. Report any statement in the saved file that contradicts the lore steering (dates, member counts, shepherd names, Lightbearer names and roles, shard ids and hiding places, scripture rules, site rules). Where documents differ, the newer one wins: docs/exposed-and-clues.md, then docs/escape-games.md, docs/lore-files.md, docs/concept-bible.md; src/content/about.ts is the source of truth for the Lightbearers. For each finding give the file, line, the conflicting text and the steering line it contradicts. If there is no contradiction, say \"No lore contradictions found.\""
+      }
+    }
+  ]
+}

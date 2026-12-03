@@ -1,3 +1,4 @@
+import { SoundProvider } from './audio/SoundContext'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -15,6 +16,7 @@ import { LUCIA_COPY, LUCIA_QUESTIONS, TRIAL_DOORS, type TrialId } from '../../co
 import { VERSES } from '../../content/archive/verses'
 import { VERSES_FIXTURE } from '../../content/archive/verses.fixture'
 import ArchiveRoutes from './ArchiveRoutes'
+import { JudgeProvider } from '../judge/JudgeProvider'
 import { clearProgress, setProgress } from './progress'
 import { saveSignup } from '../registration/storage'
 
@@ -30,12 +32,14 @@ function Where() {
 function renderArchive(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
+      <JudgeProvider>
       <Where />
       <Routes>
-        <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+        <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
         <Route path="/" element={<p>church homepage</p>} />
         <Route path="/join" element={<p>join page</p>} />
       </Routes>
+      </JudgeProvider>
     </MemoryRouter>,
   )
 }

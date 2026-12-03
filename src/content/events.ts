@@ -1,0 +1,54 @@
+export interface EventContent {
+  id: 'sunday' | 'choir' | 'youth' | 'vigil';
+  title: string;
+  weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Vigil is "00:00 to" with no end time, on purpose. */
+  time: string;
+  line: string;
+  /** Vigil only. Shown once the player is bound. */
+  boundLine?: string;
+  /** Path under public/. Undefined for the vigil (drawn candle instead). */
+  image?: string;
+  imageAlt?: string;
+}
+
+export const eventsHeading = 'Upcoming Events';
+
+/** Order matters: Sunday, Thursday, Saturday, Friday. */
+export const EVENTS: readonly EventContent[] = [
+  {
+    id: 'sunday',
+    title: 'Sunday Worship',
+    weekday: 0,
+    time: '10:00 to 11:30',
+    line: 'Come as you are.',
+    image: '/images/congregation-light.webp',
+    imageAlt: 'A congregation gathered for Sunday worship',
+  },
+  {
+    id: 'choir',
+    title: 'Choir Practice',
+    weekday: 4,
+    time: '19:00 to 20:30',
+    line: 'Led by Brother Dmitri. No experience needed.',
+    image: '/images/life-choir.webp',
+    imageAlt: 'The Meridian choir rehearsing',
+  },
+  {
+    id: 'youth',
+    title: 'Youth Night',
+    weekday: 6,
+    time: '18:00 to 21:00',
+    line: 'Come for dinner. Just once.',
+    image: '/images/life-prayer-field.webp',
+    imageAlt: 'Young people at prayer in a field',
+  },
+  {
+    id: 'vigil',
+    title: 'Friday Midnight Vigil',
+    weekday: 5,
+    time: '00:00 to',
+    line: 'Members only. Every week since 1906.',
+    boundLine: "We've saved you a seat.",
+  },
+];

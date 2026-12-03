@@ -73,3 +73,15 @@ export default defineConfig([
 ])
 
 ```
+
+## For judges
+
+Add `?demo=1` to any URL (for example `/antimeridian?demo=1`) to turn on judge mode for the session. It lets you into the archive without joining, uses the name `[unrecorded]` and records nothing.
+
+A small panel then appears with two controls:
+
+- **Demo: show shard locations** outlines every shard trigger with a dashed gold line.
+- **Skip to The Way Out** jumps to `/antimeridian/way-out`.
+
+In judge mode the Escape control returns to the church homepage. The only value stored is `meridian.demo` in sessionStorage. Nothing is sent anywhere.
+

@@ -19,7 +19,8 @@ describe('Footer', () => {
 
   it('shows the new address and Est. 1906, without the old address (Req 3)', () => {
     render(<Footer />);
-    expect(screen.getByText('Church Street, Ashford Cross, Massachusetts')).toBeInTheDocument();
+    // Appears in the Contact_Grid "Find Us" column and in the footer address.
+    expect(screen.getAllByText('Church Street, Ashford Cross, Massachusetts')).toHaveLength(2);
     expect(screen.getByText('Est. 1906')).toBeInTheDocument();
     expect(screen.queryByText(/14 Meridian Lane|AC1 4PM/)).toBeNull();
   });

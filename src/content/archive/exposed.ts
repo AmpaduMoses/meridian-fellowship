@@ -60,6 +60,7 @@ export const STICKY_NOTES: Readonly<Partial<Record<WallPinId, string>>> = {
  * Pinned photos sit on the corner of their clipping. Ruth's corner photo\n * (/images/ruth-akintola-1982-college.webp) is omitted until that file exists in public/images;\n * Daniel Price's 1984 report carries no corner photo so it never covers the article.\n */
 export const PINNED_PHOTOS: Readonly<Partial<Record<WallPinId, { readonly src: string; readonly alt: string }>>> = {
   c1958: { src: '/images/eleanor-marsh-1958.webp', alt: 'Eleanor Marsh, 1958' },
+  c1983: { src: '/images/ruth-akintola-1982-college.webp', alt: 'Ruth Akintola outside her nursing college, autumn 1982' },
 };
 
 export interface ScrapImage {

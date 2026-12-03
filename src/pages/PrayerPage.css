@@ -1,0 +1,38 @@
+.prayer-page {
+  background: var(--color-bg);
+  color: var(--color-text);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.prayer-page__header {
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.prayer-page__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: var(--color-text);
+}
+
+.prayer-page__intro {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .prayer-page {
+    padding: 5rem 2rem 6rem;
+  }
+
+  .prayer-page__header {
+    margin-bottom: 4rem;
+  }
+}

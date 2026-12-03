@@ -1,0 +1,92 @@
+/* Home Visits and Visit form */
+
+#home-visits {
+  scroll-margin-top: var(--navbar-height);
+}
+
+.home-visits__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--section-padding-y) var(--section-padding-x);
+  text-align: center;
+}
+
+.home-visits__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.home-visits__text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.home-visits__button {
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid var(--color-accent-text);
+  border-radius: 2px;
+  background-color: var(--color-accent-text);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.home-visits__button:hover {
+  filter: brightness(1.08);
+}
+
+.home-visits__button:focus-visible,
+.visit-form__input:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.visit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visit-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.visit-form__label {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.visit-form__input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.visit-form .home-visits__button {
+  align-self: flex-start;
+}
+
+.visit-form__confirmation {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--color-quote);
+}

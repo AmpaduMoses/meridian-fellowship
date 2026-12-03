@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ShardFound } from './ShardFound'
+import { safeSession } from '../../../features/storage/safeStorage'
 import { isPanelId } from '../../../features/archive/rules/shatteredWindow'
 import type { PanelId } from '../../../features/archive/rules/shatteredWindow'
 
@@ -18,8 +19,8 @@ export const SHARDS_STORAGE_KEY = 'meridian.shards'
 
 function readStoredShards(): ReadonlySet<PanelId> {
   try {
-    const raw = window.sessionStorage.getItem(SHARDS_STORAGE_KEY)
-    if (raw === null) return new Set()
+    const raw = safeSession.get(SHARDS_STORAGE_KEY)
+    if (raw === undefined) return new Set()
     const parsed: unknown = JSON.parse(raw)
     if (!Array.isArray(parsed)) return new Set()
     return new Set(parsed.filter((id): id is PanelId => typeof id === 'string' && isPanelId(id)))
@@ -36,12 +37,8 @@ export function ShardsProvider({ children }: { children: ReactNode }) {
   const [found, setFound] = useState<ReadonlySet<PanelId>>(readStoredShards)
 
   useEffect(() => {
-    try {
-      if (found.size === 0) window.sessionStorage.removeItem(SHARDS_STORAGE_KEY)
-      else window.sessionStorage.setItem(SHARDS_STORAGE_KEY, JSON.stringify([...found]))
-    } catch {
-      /* storage unavailable: shards live in memory only */
-    }
+    if (found.size === 0) safeSession.remove(SHARDS_STORAGE_KEY)
+    else safeSession.set(SHARDS_STORAGE_KEY, JSON.stringify([...found]))
   }, [found])
 
   const value = useMemo<ShardsValue>(

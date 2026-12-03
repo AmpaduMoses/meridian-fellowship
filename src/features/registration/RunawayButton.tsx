@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 
 export interface RunawayButtonProps {
@@ -28,6 +28,10 @@ const REACH_X = 120
 const REACH_Y = 56
 /** The pointer gets this close and the button leaves. */
 const DANGER_PX = 90
+/** Once the pointer is this far from the button's resting place... */
+const SETTLE_DISTANCE_PX = 220
+/** ...for this long, the button drifts back into line with the others. */
+const SETTLE_DELAY_MS = 1500
 
 /**
  * The "No" button on the last question. It runs away from the cursor (and
@@ -38,6 +42,47 @@ export function RunawayButton({ label, onFocusRedirect, className }: RunawayButt
   const ref = useRef<HTMLButtonElement>(null)
   const [spot, setSpot] = useState<number>(-1)
   const [offset, setOffset] = useState<Spot>({ x: 0, y: 0 })
+  const [settling, setSettling] = useState(false)
+  const offsetRef = useRef<Spot>(offset)
+  offsetRef.current = offset
+
+  // When the pointer has moved well away (or left the page) and stayed away,
+  // the button quietly slides back into the row, as if nothing happened.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const clear = () => {
+      if (timer !== undefined) clearTimeout(timer)
+      timer = undefined
+    }
+    const scheduleSettle = () => {
+      if (timer !== undefined) return
+      timer = setTimeout(() => {
+        timer = undefined
+        if (offsetRef.current.x === 0 && offsetRef.current.y === 0) return
+        setSettling(true)
+        setSpot(-1)
+        setOffset({ x: 0, y: 0 })
+      }, SETTLE_DELAY_MS)
+    }
+    const onMove = (event: PointerEvent) => {
+      const rect = ref.current?.getBoundingClientRect()
+      if (!rect) return
+      // Distance from where the button normally sits, not where it ran to.
+      const restX = rect.left + rect.width / 2 - offsetRef.current.x
+      const restY = rect.top + rect.height / 2 - offsetRef.current.y
+      const far = Math.hypot(event.clientX - restX, event.clientY - restY) > SETTLE_DISTANCE_PX + rect.width / 2
+      if (far) scheduleSettle()
+      else clear()
+    }
+    const onLeave = () => scheduleSettle()
+    document.addEventListener('pointermove', onMove)
+    document.documentElement.addEventListener('pointerleave', onLeave)
+    return () => {
+      clear()
+      document.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
 
   const runAway = (pointer?: { x: number; y: number }) => {
     const rect = ref.current?.getBoundingClientRect()
@@ -61,6 +106,7 @@ export function RunawayButton({ label, onFocusRedirect, className }: RunawayButt
       if (best >= 0) next = best
     }
     const target = SPOTS[next] ?? SPOTS[0]
+    setSettling(false)
     setSpot(next)
     setOffset({ x: target.x * REACH_X, y: target.y * REACH_Y })
   }
@@ -78,7 +124,11 @@ export function RunawayButton({ label, onFocusRedirect, className }: RunawayButt
       ref={ref}
       type="button"
       className={className}
-      style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
+      style={{
+        transform: `translate(${offset.x}px, ${offset.y}px)`,
+        // Running away is quick; settling back is slow and calm.
+        transition: settling ? 'transform 0.9s ease-in-out' : undefined,
+      }}
       onPointerEnter={(event) => runAway({ x: event.clientX, y: event.clientY })}
       onPointerMove={onPointerMove}
       onPointerDown={(event) => {

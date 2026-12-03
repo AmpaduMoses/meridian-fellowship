@@ -1,3 +1,4 @@
+import { SoundProvider } from '../../features/archive/audio/SoundContext'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -8,7 +9,7 @@ function renderHome() {
   return render(
     <MemoryRouter initialEntries={['/antimeridian']}>
       <Routes>
-        <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+        <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
       </Routes>
     </MemoryRouter>,
   )

@@ -1,8 +1,10 @@
+import { SoundProvider } from '../../features/archive/audio/SoundContext'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import ArchiveRoutes from '../../features/archive/ArchiveRoutes'
+import { JudgeProvider } from '../../features/judge/JudgeProvider'
 
 function mockMatchMedia(reduced: boolean) {
   window.matchMedia = ((query: string) => ({
@@ -20,9 +22,11 @@ function mockMatchMedia(reduced: boolean) {
 function renderCard() {
   return render(
     <MemoryRouter initialEntries={['/antimeridian/membership?demo=1']}>
+      <JudgeProvider>
       <Routes>
-        <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+        <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
       </Routes>
+      </JudgeProvider>
     </MemoryRouter>,
   )
 }

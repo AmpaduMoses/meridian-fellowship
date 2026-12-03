@@ -26,7 +26,7 @@ function prefersReducedMotion(): boolean {
 export default function MembershipPage() {
   usePageMeta(c.metaTitle, c.metaDescription)
   const { fullName, issueCard } = useMember()
-  const { enabled: soundOn } = useSound()
+  const { canPlay: soundOn } = useSound()
   const [stored] = useState(readStoredFullName)
   const [name, setName] = useState(stored ?? fullName)
   const [stage, setStage] = useState<Stage>(stored ? 'stamped' : 'idle')

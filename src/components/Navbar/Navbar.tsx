@@ -8,15 +8,44 @@
  * Requirements: 3.1 – 3.11, 10.1, 10.3, 13.1
  */
 
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../Logo/Logo';
 import { navContent } from '../../content/nav';
+import type { NavLink } from '../../content/nav';
 import './Navbar.css';
+
+/** Where a link goes. Anchors always point at the homepage, so they work from any page. */
+function linkTarget(link: NavLink): string {
+  return link.kind === 'route' ? link.href : `/${link.href}`;
+}
+
+/** Scroll to a homepage section once it exists (it may still be rendering after navigation). */
+function scrollToHash(hash: string): void {
+  const id = hash.replace(/^#/, '');
+  if (!id) return;
+  let tries = 0;
+  const attempt = () => {
+    const el = document.getElementById(id);
+    if (el) {
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    } else if (tries++ < 20) {
+      window.setTimeout(attempt, 50);
+    }
+  };
+  attempt();
+}
 
 export function Navbar(): React.ReactElement {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const location = useLocation();
+
+  // Arriving on the homepage with a section hash (e.g. from /join or /prayer): scroll to it.
+  useEffect(() => {
+    if (location.pathname === '/' && location.hash) scrollToHash(location.hash);
+  }, [location.pathname, location.hash, location.key]);
 
   function toggleMenu(): void {
     setIsOpen((prev) => !prev);
@@ -32,19 +61,19 @@ export function Navbar(): React.ReactElement {
     <header className="navbar">
       <div className="navbar__inner">
         {/* ── Brand ───────────────────────────────────────── */}
-        <a href="#hero" className="navbar__brand" onClick={closeMenu}>
+        <Link to="/#hero" className="navbar__brand" onClick={closeMenu}>
           <Logo size={32} aria-hidden="true" />
           <span className="navbar__site-name">{navContent.siteName}</span>
-        </a>
+        </Link>
 
         {/* ── Desktop navigation ──────────────────────────── */}
         <nav aria-label="Main navigation" className="navbar__nav">
           <ul className="navbar__links" role="list">
             {navContent.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="navbar__link">
+                <Link to={linkTarget(link)} className="navbar__link">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -76,13 +105,13 @@ export function Navbar(): React.ReactElement {
         <ul className="navbar__mobile-links" role="list">
           {navContent.links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
+              <Link
+                to={linkTarget(link)}
                 className="navbar__mobile-link"
                 onClick={closeMenu}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

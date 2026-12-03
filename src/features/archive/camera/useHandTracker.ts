@@ -15,6 +15,7 @@ import {
 } from '../../../content/archive/mirror'
 import { poseZones } from '../rules/poseZones'
 import { FALLBACK_ZONES, type HandSample, type ZoneSet } from '../rules/signOfCross'
+import { withTimeout } from './withTimeout'
 
 export type CameraStatus =
   | 'idle'
@@ -40,6 +41,9 @@ export interface HandTracker {
   /** Registers the (single) per-frame callback. */
   onSample: (cb: SampleCallback) => void
 }
+
+/** Limit for video start plus model loading, counted from the permission answer. */
+const MODEL_LOAD_TIMEOUT_MS = 10_000
 
 /** About 15 frames per second. */
 const FRAME_INTERVAL_MS = 1000 / 15
@@ -177,7 +181,10 @@ export function useHandTracker(): HandTracker {
     streamRef.current = stream
     setStatus('loading')
 
-    try {
+    // Everything from video play to the landmarkers runs inside one limit that
+    // starts now, after the permission answer. If it expires, fail() bumps the
+    // session, so a late-finishing load closes what it created.
+    const load = async (): Promise<void> => {
       const video = videoRef.current
       if (!video) throw new Error('No video element')
       video.srcObject = stream
@@ -231,11 +238,14 @@ export function useHandTracker(): HandTracker {
       } catch {
         poseRef.current = null
       }
-      if (cancelled()) return
+    }
+    try {
+      await withTimeout(load(), MODEL_LOAD_TIMEOUT_MS)
     } catch {
       fail('load-failed')
       return
     }
+    if (cancelled()) return
 
     // Frame loop.
     let lastRun = 0

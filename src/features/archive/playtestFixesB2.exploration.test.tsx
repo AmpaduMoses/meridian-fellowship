@@ -67,7 +67,7 @@ describe('B2 copy defects', () => {
     render(
       <MemoryRouter initialEntries={['/antimeridian']}>
         <Routes>
-          <Route path="/antimeridian/*" element={<ArchiveRoutes />} />
+          <Route path="/antimeridian/*" element={<SoundProvider><ArchiveRoutes /></SoundProvider>} />
         </Routes>
       </MemoryRouter>,
     )

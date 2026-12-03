@@ -1,0 +1,14 @@
+.am-root .am-prayer-ledger__paper {
+  padding: 1.25rem 1.5rem;
+}
+
+.am-root .am-prayer-ledger__paper .am-field {
+  margin-top: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.am-root .am-prayer-ledger__note .am-field__value {
+  font-family: var(--am-font-biro);
+  font-size: 1.4rem;
+  color: #1f3a8a;
+}

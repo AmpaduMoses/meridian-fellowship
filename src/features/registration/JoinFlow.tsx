@@ -200,11 +200,6 @@ export function JoinFlow({ notice }: JoinFlowProps) {
             </div>
           )}
 
-          {index > 0 ? (
-            <button type="button" className="join__back" onClick={() => setIndex(index - 1)}>
-              {signupUi.backLabel}
-            </button>
-          ) : null}
         </div>
       </div>
     </section>

@@ -1,0 +1,41 @@
+.sound-toggle-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-label, serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sound-toggle-light:focus-visible {
+  outline: 2px solid #b8954a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .sound-toggle-light__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.reveal > .sound-toggle-light {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 20;
+  color: #e8e0d0;
+}

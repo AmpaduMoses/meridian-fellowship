@@ -2,6 +2,8 @@
  * Session storage for the join flow. sessionStorage only (try/catch);
  * nothing is ever sent anywhere.
  */
+import { safeSession } from '../storage/safeStorage'
+
 export const PLAYER_NAME_STORAGE_KEY = 'meridian.playerName'
 export const FULL_NAME_STORAGE_KEY = 'meridian.fullName'
 export const ANSWERS_STORAGE_KEY = 'meridian.answers'
@@ -12,21 +14,12 @@ export const BOUND_STORAGE_KEY = 'meridian.bound'
 export type SignupAnswers = Readonly<Record<string, string>>
 
 function read(key: string): string | undefined {
-  try {
-    const raw = window.sessionStorage.getItem(key)
-    const value = raw?.trim() ?? ''
-    return value.length > 0 ? value : undefined
-  } catch {
-    return undefined
-  }
+  const value = safeSession.get(key)?.trim() ?? ''
+  return value.length > 0 ? value : undefined
 }
 
 function write(key: string, value: string): void {
-  try {
-    window.sessionStorage.setItem(key, value)
-  } catch {
-    /* storage unavailable: nothing is kept */
-  }
+  safeSession.set(key, value)
 }
 
 /** The first word of a full name. Empty when the name is blank. */
@@ -89,10 +82,6 @@ export function isBound(): boolean {
 }
 
 export function setBound(bound: boolean): void {
-  try {
-    if (bound) window.sessionStorage.setItem(BOUND_STORAGE_KEY, 'true')
-    else window.sessionStorage.removeItem(BOUND_STORAGE_KEY)
-  } catch {
-    /* storage unavailable */
-  }
+  if (bound) safeSession.set(BOUND_STORAGE_KEY, 'true')
+  else safeSession.remove(BOUND_STORAGE_KEY)
 }

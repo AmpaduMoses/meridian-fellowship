@@ -1,17 +1,10 @@
 import { CONTENT_NOTE } from '../../../content/archive/shell'
+import { safeSession } from '../../../features/storage/safeStorage'
 
 export function hasSeenContentNote(): boolean {
-  try {
-    return window.sessionStorage.getItem(CONTENT_NOTE.storageKey) === '1'
-  } catch {
-    return false
-  }
+  return safeSession.get(CONTENT_NOTE.storageKey) === '1'
 }
 
 export function rememberContentNote(): void {
-  try {
-    window.sessionStorage.setItem(CONTENT_NOTE.storageKey, '1')
-  } catch {
-    /* storage unavailable: the note simply shows again next visit */
-  }
+  safeSession.set(CONTENT_NOTE.storageKey, '1')
 }

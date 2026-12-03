@@ -1,24 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Special+Elite&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Petit+Formal+Script&family=Pinyon+Script&family=Cedarville+Cursive&family=Reenie+Beanie&family=Caveat:wght@500&display=swap");
-
 /*
  * The Antimeridian: the hidden archive behind The Meridian Fellowship.
  * All dark-side tokens are scoped to .am-root and prefixed --am-, so they never
  * collide with the light-side tokens in src/index.css. Colours are oklch.
  */
-
-@font-face {
-  font-family: "Prince Valiant";
-  src: url("/fonts/PrinceValiant.ttf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pirata One";
-  src: url("/fonts/PirataOne-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 .am-root {
   color-scheme: dark;
@@ -65,7 +49,7 @@
   --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
 
   /* Fonts (no blackletter font is used) */
-  --am-font-display: "Prince Valiant", "Grenze Gotisch", serif;
+  --am-font-display: "Prince Valiant", serif;
   --am-font-serif: "EB Garamond", Georgia, serif;
   --am-font-type: "Special Elite", "Courier New", monospace;
   --am-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -217,6 +201,13 @@
 
 .am-root .am-shard-trigger:focus-visible {
   outline: 1px solid color-mix(in oklab, var(--am-gold-bright) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* Judge mode: outline shard locations (static, no animation). */
+html[data-show-shards='true'] .am-shard-trigger,
+html[data-show-shards='true'] [data-shard-target] {
+  outline: 2px dashed #b8954a;
   outline-offset: 2px;
 }
 

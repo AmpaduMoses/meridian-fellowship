@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { SoundProvider } from './audio/SoundContext'
 import { MemberProvider } from '../../components/archive/Member/MemberContext'
 import { ShardsProvider } from '../../components/archive/Shards/ShardsContext'
 import { readStoredFullName } from './playerName'
 import { signupUi } from '../../content/signup'
+import { useJudge } from '../judge/JudgeProvider'
 import { firstNameOf, isJoined, readJoinedAt } from '../registration/storage'
 import { useAbsenceTitle } from '../transformation/useAbsenceTitle'
 import { ContentNote } from '../../components/archive/ContentNote/ContentNote'
@@ -17,20 +17,13 @@ import { useFavicon } from './useFavicon'
 
 const BODY_CLASS = 'am-body'
 
-function isDemoSearch(search: string): boolean {
-  return new URLSearchParams(search).get('demo') === '1'
-}
-
 /**
- * Join first: every archive route needs a stored name. Judge mode (?demo=1) gets in
- * without one (the name stays [unrecorded]) and records nothing; it is remembered
- * only in memory while this layout stays mounted.
+ * Join first: every archive route needs a stored name. Judge mode (?demo=1, kept
+ * by JudgeProvider) gets in without one, with the name [unrecorded], and records nothing.
  */
 export function ArchiveLayout() {
-  const { search } = useLocation()
-  const [demo, setDemo] = useState(() => isDemoSearch(search))
-  if (!demo && isDemoSearch(search)) setDemo(true)
-  if (!demo && !isJoined()) {
+  const { judge } = useJudge()
+  if (!judge && !isJoined()) {
     return <Navigate replace to="/join" state={{ notice: signupUi.joinRequiredNote }} />
   }
   return <ArchiveFrame />
@@ -39,6 +32,7 @@ export function ArchiveLayout() {
 function ArchiveFrame() {
   useFavicon()
   const { pathname, hash } = useLocation()
+  // Judge mode seeds no real name: the archive shows the placeholder [unrecorded] (JUDGE_NAME) for an empty name.
   const [seedName] = useState<string | undefined>(() => readStoredFullName())
   const [seedJoinedAt] = useState<Date | undefined>(() => readJoinedAt())
   useAbsenceTitle(firstNameOf(seedName) || undefined)
@@ -79,7 +73,7 @@ function ArchiveFrame() {
   }, [pathname, hash])
 
   return (
-    <SoundProvider>
+    <>
       <MemberProvider seedName={seedName} seedJoinedAt={seedJoinedAt}>
         <ShardsProvider>
           <div ref={pageRef} style={{ display: 'contents' }}>
@@ -95,7 +89,7 @@ function ArchiveFrame() {
           ) : null}
         </ShardsProvider>
       </MemberProvider>
-    </SoundProvider>
+    </>
   )
 }
 

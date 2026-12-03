@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 import '../../styles/antimeridian.css'
+import { SoundToggleLight } from '../../components/SoundToggleLight/SoundToggleLight'
 import { Logo } from '../../components/Logo/Logo'
 import { MemberProvider } from '../../components/archive/Member/MemberContext'
 import { MembershipCard } from '../../components/archive/Member/MembershipCard'
@@ -76,6 +77,7 @@ function Reveal() {
       data-drained={drained}
       data-motion={reduceMotion ? 'reduced' : 'full'}
     >
+      <SoundToggleLight />
       <div className="reveal__bg" aria-hidden="true" />
       <div className="reveal__wash reveal__wash--warm" aria-hidden="true" />
       <div className="reveal__wash reveal__wash--cold" aria-hidden="true" />

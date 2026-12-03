@@ -1,3 +1,4 @@
+import { SoundProvider } from '../archive/audio/SoundContext'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
@@ -21,7 +22,7 @@ function renderReveal() {
     <MemoryRouter initialEntries={['/reveal']}>
       <Where />
       <Routes>
-        <Route path="/reveal" element={<RevealPage />} />
+        <Route path="/reveal" element={<SoundProvider><RevealPage /></SoundProvider>} />
         <Route path="/join" element={<p>join page</p>} />
         <Route path="/antimeridian" element={<p>archive</p>} />
       </Routes>
@@ -89,7 +90,10 @@ describe('the Reveal', () => {
     expect(screen.getByRole('heading', { level: 1, name: "You're almost home." })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Accept' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Enter' })).toBeNull()
-    expect(screen.getAllByRole('button')).toHaveLength(1)
+    // The only other button is the always-visible sound toggle (Requirement 15.2).
+    expect(
+      screen.getAllByRole('button').filter((b) => b.getAttribute('aria-label') !== 'Toggle sound'),
+    ).toHaveLength(1)
   })
 
   it('flips the cross and logo, runs the loader, then shows four lines and the card', async () => {

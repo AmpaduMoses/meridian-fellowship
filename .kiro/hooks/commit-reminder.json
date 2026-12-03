@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Commit reminder",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Report only. Do not edit any file. The agent has finished a task. Summarise the changes made in this task in a few lines, and suggest a git commit message (a short imperative subject line, plus a brief body if needed). Do not run git commit or any command that changes files or the repository."
+      }
+    }
+  ]
+}

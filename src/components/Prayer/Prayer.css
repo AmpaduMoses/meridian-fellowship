@@ -1,0 +1,294 @@
+/* ============================================================
+   Prayer — candle, cards, wall, form, home card
+   ============================================================ */
+
+/* ---- Candle ---- */
+.candle {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.candle__body {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 18px;
+  background-color: #efe6d0;
+  border-radius: 2px 2px 1px 1px;
+  box-shadow: inset -2px 0 0 #d9ccaa;
+}
+
+.candle__wick {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 1px;
+  height: 4px;
+  background-color: #4a443c;
+  transform: translateX(-50%);
+}
+
+.candle__flame {
+  position: absolute;
+  left: 50%;
+  bottom: 21px;
+  width: 8px;
+  height: 13px;
+  margin-left: -4px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background-color: #e8a93a;
+  background-image: radial-gradient(ellipse at 50% 70%, #fff3c4 0%, #f5c04a 45%, #e8a93a 100%);
+  box-shadow: 0 0 8px 2px rgba(232, 169, 58, 0.45);
+  transform-origin: 50% 100%;
+  animation: candle-flicker 3s ease-in-out infinite;
+}
+
+@keyframes candle-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(0.95, 1.05) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.03, 0.97) rotate(1deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.97, 1.03) rotate(2deg);
+    opacity: 0.94;
+  }
+}
+
+/* ---- Wall ---- */
+.prayer-wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .prayer-wall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .prayer-wall {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---- Card ---- */
+.prayer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background-color: #fbf6e9;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(31, 42, 68, 0.08);
+}
+
+.prayer-card--mine {
+  border-color: var(--color-accent);
+}
+
+.prayer-card .candle {
+  margin-bottom: 0.4rem;
+}
+
+.prayer-card__tick {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: var(--color-accent-light);
+}
+
+.prayer-card__text {
+  margin: 0;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--color-quote);
+}
+
+.prayer-card__by,
+.prayer-card__date {
+  margin: 0;
+}
+
+.prayer-card__stamp {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid #b3141b;
+  border-radius: 3px;
+  color: #b3141b;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* ---- Form ---- */
+.prayer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  padding: 1.75rem;
+  background-color: #fbf6e9;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.prayer-form__heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.prayer-form__textarea,
+.prayer-form__input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent-text);
+  border-radius: 3px;
+}
+
+.prayer-form__textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.prayer-form__input {
+  min-height: 44px;
+}
+
+.prayer-form__error {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #b3141b;
+}
+
+.prayer-form__submit {
+  align-self: flex-start;
+  min-height: 44px;
+  min-width: 44px;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-surface);
+  background-color: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.prayer-form__submit:hover {
+  background-color: #2b3960;
+}
+
+.prayer-form__textarea:focus-visible,
+.prayer-form__input:focus-visible,
+.prayer-form__submit:focus-visible,
+.prayer-home__link:focus-visible {
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.prayer-form__confirmation {
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-quote);
+}
+
+/* ---- Home card ---- */
+.prayer-home {
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.prayer-home__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: #fbf6e9;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.prayer-home__heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.prayer-home__text {
+  margin: 0;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-quote);
+}
+
+.prayer-home__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---- Reduced motion: static flame ---- */
+@media (prefers-reduced-motion: reduce) {
+  .candle__flame {
+    animation: none;
+  }
+}

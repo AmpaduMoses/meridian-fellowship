@@ -2,11 +2,13 @@ import React from 'react';
 import { Logo } from '../Logo/Logo';
 import { navContent } from '../../content/nav';
 import { footerContent } from '../../content/footer';
+import { ContactGrid } from './ContactGrid';
 import './Footer.css';
 
 export function Footer(): React.ReactElement {
   return (
     <footer className="footer">
+      <ContactGrid />
       <div className="footer__inner">
         <div className="footer__brand-col">
           <a href="#hero" className="footer__brand">
