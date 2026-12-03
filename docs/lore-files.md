@@ -506,7 +506,7 @@ These are the in-world documents players read in the archive. Lucia's notes misq
 >
 > **15 January 1984.** Rev. Crane has gone and Rev. Thomas Wren has come. Everyone says how young and strong the new pastor is. I held his hand at the door. The same ring. The same cold hand. He looked at me as if to say, "You know." I said nothing. God forgive me, I said nothing.
 >
-> **18 June 1984. The reporter, Mr Price, came to my door last week and asked about the photographs. Today he did not come to work, and nobody can find him. Ruth's brother drove the van last **night.
+> **18 June 1984.** The reporter, Mr Price, came to my door last week and asked about the photographs. Today he did not come to work, and nobody can find him. Ruth's brother drove the van last night.
 >
 > *"And no marvel; for Satan himself is transformed into an angel of light."* (2 Corinthians 11:14)
 >

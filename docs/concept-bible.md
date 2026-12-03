@@ -3,6 +3,13 @@
 
 2026-11-29 · @Moses
 
+> **Note for Kiro (Dec 2):** where this bible and the newer docs disagree, follow the newer ones:
+> - `docs/escape-games.md` replaces the old trials (Examination, Bell, Watchers) with three doors: Lucia's game, Martha's game and the investigator's game.
+> - `docs/lore-files.md` is the source of truth for characters, letters and Martha's notebook.
+> - The window panels now run: The Wolf, The Last Supper, The Kiss, The Denial, The Trial, Peter's Cross (Peter last).
+> - The archive motto is "ET TENEBRAE IN LUCE LUCENT, ET LUX EAS NON COMPREHENDIT."
+> - There is no Wednesday supper photo; Life at Meridian uses the baptism, Founding Day, the choir and Deacon Earl's home visit.
+
 ## Overview
 
 The Meridian Fellowship is an interactive horror experience for Kiroween 2026, disguised as a polished, welcoming church website. When a visitor completes membership by touching an upright cross, it turns upside down and the site becomes the archive of a cult they must escape.
@@ -254,7 +261,7 @@ Small touches that make players feel watched. Most are cheap to build.
 | The Kiss | Thomas Wren's letter to Lucia: click the upside-down brass seal |
 | The Denial | Tosin's Lore dossier: click "Not yet." in his story |
 | The Trial | The Exposed: a knot in the red thread between the 1984 and 2009 clippings |
-| Peter's Cross | The Shepherds: Elias's shadow in his portrait frame |
+| Peter's Cross | The Shepherds: the cross at Elias's neck in his portrait (2011–present) |
 
 **Step 2: Rebuild the window.** When all six are placed, light pours through and a door appears: **The Way Out**.
 
