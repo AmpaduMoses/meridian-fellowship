@@ -37,14 +37,17 @@
   max-width: 14rem;
 }
 
-.am-root .am-shepherds__shadow {
+/* Over the pendant cross at Elias's neck. Percentages of the frame, tuned to
+   pastor.webp (1120x1400) cropped to the 3 / 4 frame with object-fit: cover. */
+.am-root .am-shepherds__neck-cross {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 33.333%;
+  left: 56.8%;
+  top: 75.4%;
+  width: 12%;
+  height: 15%;
   padding: 0;
   border: 0;
+  border-radius: 2px;
   background: transparent;
 }
 

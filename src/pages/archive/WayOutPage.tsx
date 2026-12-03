@@ -6,6 +6,7 @@ import {
   CornerSigil,
   EyeTriangle,
 } from '../../components/archive/Atmosphere'
+import { DoorCover } from '../../components/archive/Doors/DoorCover'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { TRIAL_DOORS, TRIAL_HUB_COPY } from '../../content/archive/trials'
@@ -56,17 +57,6 @@ function Scratches() {
   )
 }
 
-function HymnBook() {
-  return (
-    <svg className="am-wayout__hymn" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
-      <rect x="4" y="6" width="112" height="68" rx="3" fill="#3b2a22" />
-      <rect x="12" y="12" width="96" height="56" fill="#efe8d4" />
-      <rect x="24" y="22" width="72" height="36" fill="#1b1411" />
-      <path d="M60 28 v24 M52 36 h16" stroke="#6e5a2e" strokeWidth="2" opacity="0.5" />
-    </svg>
-  )
-}
-
 export default function WayOutPage() {
   usePageMeta(TRIAL_HUB_COPY.metaTitle, TRIAL_HUB_COPY.metaDescription)
   // Bound: Lucia's door is scratched through and cannot be opened again.
@@ -96,15 +86,13 @@ export default function WayOutPage() {
               ) : (
               <Link
                 to={archivePath(ROUTES[door.id])}
+                aria-label={door.number}
                 className={`am-wayout__door am-wayout__door--${door.id} am-atmo-host`}
               >
+                <DoorCover door={door} />
                 <AtmosphereLayer>
                   <EyeTriangle className="am-atmo-watermark am-atmo-watermark--center" opacity={0.1} />
                 </AtmosphereLayer>
-                <span className="am-wayout__number">{door.number}</span>
-                {door.id === 'lucia' && <Foxglove />}
-                {door.id === 'martha' && <HymnBook />}
-                <span className={`am-wayout__label am-wayout__label--${door.id}`}>{door.title}</span>
               </Link>
               )}
             </li>

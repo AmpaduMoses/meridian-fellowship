@@ -31,7 +31,7 @@ export interface DarkPortrait {
 /** The dark-side portraits (ceremonial dress). Alt text never contains the role. */
 export const DARK_PORTRAITS: Readonly<Record<LightbearerId, DarkPortrait>> = {
   elias: {
-    image: '/images/dark-elias.webp',
+    image: '/images/dark-elias.webp?v=2',
     alt: 'Portrait of Pastor Elias Wren in dark ceremonial robes, wearing a gold signet ring',
     width: 1122,
     height: 1402,

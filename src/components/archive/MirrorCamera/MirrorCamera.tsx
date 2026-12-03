@@ -122,6 +122,7 @@ export function MirrorCamera({
 
   let message = failure
   if (running && noHand) message = CAMERA_COPY.fallback.noHand
+  else if (running && signMessage) message = signMessage
 
   return (
     <div className="am-camera">
@@ -135,7 +136,7 @@ export function MirrorCamera({
         />
         <div className="am-camera__zones" aria-hidden="true">
           {LIGHTS.map((light) => {
-            const z = ZONES[light.touch]
+            const z = FALLBACK_ZONES[light.touch]
             return (
               <span
                 key={light.touch}

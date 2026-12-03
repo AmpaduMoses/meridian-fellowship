@@ -136,7 +136,15 @@
 
 .archives__accent { color: var(--am-blood, #d4161e); }
 
+/* Hosts for blood images, which sit in corners and are clipped to the card. */
+.am-root .archives__register {
+  position: relative;
+  overflow: clip;
+}
+
 .archives__ledger {
+  position: relative;
+  overflow: clip;
   max-width: 48rem;
   margin: 2.5rem auto 0;
 }

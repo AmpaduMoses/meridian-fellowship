@@ -1,32 +1,10 @@
 import { useId } from 'react'
-import { BloodDripsTop } from '../Atmosphere'
-import { DRIED, pick, seededRandom } from '../Atmosphere/seed'
+import { BloodAsset } from '../Atmosphere'
+import { BLOOD_PRESETS } from '../../../content/archive/blood'
 import { MOTTO } from '../../../content/archive/motto'
 import './Motto.css'
 
-const STREAK_COUNT = 9
-const VB_W = 100
-const VB_H = 100
-
-interface Streak {
-  readonly x: number
-  readonly len: number
-  readonly w: number
-  readonly fill: string
-}
-
-function makeStreaks(seed: number): Streak[] {
-  const rnd = seededRandom(seed)
-  const slot = VB_W / STREAK_COUNT
-  return Array.from({ length: STREAK_COUNT }, (_, i) => ({
-    x: +(slot * i + slot * (0.2 + rnd() * 0.6)).toFixed(2),
-    len: +(35 + rnd() * 60).toFixed(2),
-    w: +(0.35 + rnd() * 0.7).toFixed(2),
-    fill: pick(DRIED, rnd),
-  }))
-}
-
-const STREAKS = makeStreaks(41)
+const [drips] = BLOOD_PRESETS.motto
 
 export interface MottoProps {
   className?: string
@@ -51,21 +29,7 @@ export function Motto({ className }: MottoProps) {
         height={MOTTO.image.height}
       />
       <div className="am-motto__veil" aria-hidden="true" />
-      <svg
-        className="am-motto__streaks"
-        viewBox={`0 0 ${VB_W} ${VB_H}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {STREAKS.map((s) => (
-          <g key={s.x} fill={s.fill}>
-            <rect x={s.x - s.w / 2} y="0" width={s.w} height={s.len} />
-            <ellipse cx={s.x} cy={s.len} rx={s.w * 0.9} ry="1.6" />
-          </g>
-        ))}
-      </svg>
-      <BloodDripsTop className="am-motto__drips" seed={23} count={14} opacity={0.55} />
+      <BloodAsset kind="drips-top" className="am-motto__drips" rotate={drips.rotate} scale={drips.scale} />
 
       <svg className="am-motto__defs" width="0" height="0" aria-hidden="true" focusable="false">
         <filter id={filterId} x="-5%" y="-10%" width="110%" height="120%" colorInterpolationFilters="sRGB">

@@ -1,0 +1,71 @@
+/* Door covers on the Way Out hub. Text sits on a dark scrim (at least 4.5:1). */
+
+.am-root .am-door-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.am-root .am-door-cover__img,
+.am-root .am-door-cover__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.am-root .am-door-cover__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(11 7 8 / 0.92) 0%,
+    rgb(11 7 8 / 0.78) 38%,
+    rgb(11 7 8 / 0.2) 70%,
+    rgb(11 7 8 / 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.am-root .am-door-cover__number,
+.am-root .am-door-cover__text {
+  position: relative;
+  color: var(--am-bone, #e8e0d0);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+
+.am-root .am-door-cover__number {
+  font-family: var(--am-font-label);
+  font-size: 0.9rem;
+}
+
+.am-root .am-door-cover__text {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.am-root .am-door-cover__text--lucia {
+  font-family: var(--am-font-copper);
+  font-size: 1.9rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--am-bone, #e8e0d0) 18%, transparent);
+  -webkit-text-stroke: 0.8px var(--am-bone, #e8e0d0);
+  paint-order: stroke fill;
+}
+
+.am-root .am-door-cover__text--martha {
+  font-family: var(--am-font-biro);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #cbd8ff;
+}
+
+.am-root .am-door-cover__text--investigator {
+  font-family: var(--am-font-type);
+}

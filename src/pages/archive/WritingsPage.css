@@ -8,6 +8,7 @@
 
 .am-root .am-writings__form {
   position: relative;
+  overflow: clip;
   max-width: 56rem;
   margin: 3.5rem auto 0;
   padding: 2.5rem 1.75rem;

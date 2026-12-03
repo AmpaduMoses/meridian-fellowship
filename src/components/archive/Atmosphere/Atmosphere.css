@@ -198,3 +198,52 @@
   height: 92%;
   z-index: -1;
 }
+
+/* Blood images: static, decorative, never intercept input. Placed in corners and margins only. */
+.am-blood {
+  position: absolute;
+  display: block;
+  width: 7rem;
+  height: auto;
+  max-width: 40%;
+  pointer-events: none;
+  user-select: none;
+  animation: none;
+  transition: none;
+  z-index: 0;
+}
+.am-blood--drips-top {
+  width: 100%;
+  max-width: 100%;
+  left: 0;
+  top: 0;
+  transform-origin: top center;
+}
+.am-blood--smear {
+  width: 9rem;
+}
+.am-blood--tl {
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+.am-blood--tr {
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+}
+.am-blood--bl {
+  bottom: 0;
+  left: 0;
+  transform-origin: bottom left;
+}
+.am-blood--br {
+  bottom: 0;
+  right: 0;
+  transform-origin: bottom right;
+}
+.am-blood--edge-right {
+  top: 20%;
+  right: 0;
+  transform-origin: center right;
+}

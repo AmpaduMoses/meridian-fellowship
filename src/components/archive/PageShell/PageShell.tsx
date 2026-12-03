@@ -124,8 +124,12 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
         </>
       )}
 
-      <SoundToggle />
-      <EscapeControl />
+      {!morning && (
+        <>
+          <SoundToggle />
+          <EscapeControl />
+        </>
+      )}
     </div>
   )
 }

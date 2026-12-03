@@ -1,0 +1,454 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Audit existing assets and fonts": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746038
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262755615
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262796119
+      }
+    ],
+    "1.2 Add missing self-hosted fonts and the `fonts.test.ts` check": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746202
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262801331
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262969580
+      }
+    ],
+    "2.1 Create `BloodAsset` and blood placement presets": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746297
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262801531
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262972399
+      }
+    ],
+    "2.2 Update Motto and Lightbearers": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746397
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263606957
+      }
+    ],
+    "2.3 Add blood to paper documents": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746505
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263607045
+      }
+    ],
+    "2.4 Write blood tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746590
+      }
+    ],
+    "3.1 Add the dread-line rule and content": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746682
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262801807
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262972500
+      }
+    ],
+    "3.2 Create the `Bulletin` component": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746773
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262802622
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262972637
+      }
+    ],
+    "3.3 Extend `TrialGame` and its CSS": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746855
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263607157
+      }
+    ],
+    "3.4 Wire the three game pages": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262746942
+      }
+    ],
+    "3.5 Write game tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747021
+      }
+    ],
+    "4.1 Build `DoorCover` with SVG fallbacks": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747104
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263607321
+      }
+    ],
+    "4.2 Write door tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747204
+      }
+    ],
+    "5.1 Add pose zones and update the sign rule": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747288
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262803073
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262972733
+      }
+    ],
+    "5.2 Add the pose model file or record it missing": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747371
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262981444
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263514425
+      }
+    ],
+    "6.1 Add Pose tracking and the mirror drawing": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747465
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263607730
+      }
+    ],
+    "6.2 Add undo and mode switching to the page": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747549
+      }
+    ],
+    "6.3 Write Mirror Room tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747654
+      }
+    ],
+    "7.1 Update `FILES` and the shell lists": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747745
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262981615
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263513643
+      }
+    ],
+    "7.2 Read each page's file number from `fileLabel`": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262747853
+      }
+    ],
+    "7.3 Update existing tests and add the order test": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748021
+      }
+    ],
+    "8.1 Extend Exposed content": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748137
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262981980
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263515273
+      }
+    ],
+    "8.2 Re-lay the wall geometry": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748249
+      }
+    ],
+    "8.3 Create `CaseCard`": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748337
+      }
+    ],
+    "8.4 Rebuild `ExposedPage` around the board": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748441
+      }
+    ],
+    "8.5 Write Exposed tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748523
+      }
+    ],
+    "9.1 Add the clue timer rule": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748608
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262982779
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263513076
+      }
+    ],
+    "9.2 Add Martha clue content": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748703
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262983247
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263515648
+      }
+    ],
+    "9.3 Create the `MarthaPage` dialog": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748792
+      }
+    ],
+    "9.4 Wire the Martha page into the shell": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262748926
+      }
+    ],
+    "9.5 Write Martha page tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749046
+      }
+    ],
+    "10.1 Move the trigger to Elias's neck cross": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749151
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263524811
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263600221
+      }
+    ],
+    "10.2 Update every description of the old location": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749249
+      }
+    ],
+    "10.3 Write Peter's Cross tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749338
+      }
+    ],
+    "11.1 Hide the sound toggle and Escape for `morning`": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749435
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263524931
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263600818
+      }
+    ],
+    "11.2 Restyle `DaylightPage`": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749609
+      }
+    ],
+    "11.3 Write Daylight tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749692
+      }
+    ],
+    "12.1 Add cross-cutting safety tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749799
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262749917
+      }
+    ],
+    "14. Run `tsc`, tests, lint and build, then report": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262750043
+      }
+    ],
+    "1. Confirm assets and fonts": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796262969650
+      }
+    ],
+    "5. Mirror Room rules": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796263514491
+      }
+    ]
+  }
+}

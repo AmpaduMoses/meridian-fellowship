@@ -15,7 +15,7 @@ export const shepherdsContent = {
   intro: 'Five pastors have led the church since 6 June 1906. Their portraits hang in a row.',
   portraitCaption: 'Five names. One man. Look at the eyes, and the ring.',
   hiddenLine: 'One shepherd. Many names.',
-  shardAriaLabel: 'Shadow in the portrait frame',
+  shardAriaLabel: 'Portrait detail',
   frameLabelPrefix: 'Empty portrait frame: ',
 } as const;
 

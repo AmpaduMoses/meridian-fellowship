@@ -32,23 +32,33 @@ export const BRAND = {
 export interface NavItem {
   readonly to: string
   readonly title: string
+  /** False while the room is sealed. Omitted means open. */
+  readonly isOpen?: boolean
 }
 
-/** Main navigation: the first seven files (Archives to The Exposed). */
-export const NAV_ITEMS: readonly NavItem[] = FILES.slice(0, 7).map((f) => ({
+/** File VIII (The Way Out) stays sealed until all six shards are found. */
+const WAY_OUT_HREF = '/antimeridian/way-out'
+
+const fileItem = (f: (typeof FILES)[number]): NavItem => ({
   to: f.to,
   title: f.title,
-}))
+  isOpen: f.to !== WAY_OUT_HREF,
+})
 
-/** The Mirror Room is reachable only through the Way Out, so it is not listed. */
-const MIRROR_ROOM_HREF = '/antimeridian/mirror-room'
+/** Main navigation: the eight files, I Membership to VIII The Way Out. */
+export const NAV_ITEMS: readonly NavItem[] = FILES.map(fileItem)
 
-/** Footer "All rooms" navigation: The Window, then the files except the Mirror Room. */
+/** Footer "All rooms" navigation: The Window and Archives (unnumbered), then the eight files. */
 export const ALL_ROOMS: readonly NavItem[] = [
   { to: ARCHIVE_HOME, title: 'The Window' },
-  ...FILES.filter((f) => f.to !== MIRROR_ROOM_HREF).map((f) => ({ to: f.to, title: f.title })),
+  { to: '/antimeridian/archives', title: 'Archives' },
+  ...FILES.map(fileItem),
 ]
 
+/** Resolves sealed items: File VIII is open only once all six shards are found. */
+export function withOpenState(items: readonly NavItem[], allShardsFound: boolean): readonly NavItem[] {
+  return items.map((i) => (i.to === WAY_OUT_HREF ? { ...i, isOpen: allShardsFound } : i))
+}
 export const FOOTER = {
   addressLines: ['Beneath Church Street', 'Ashford Cross, Massachusetts'],
   schedule: 'Fridays 00:00 · Fridays 00:00 · Fridays 00:00 (members)',

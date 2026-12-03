@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AtmosphereLayer,
+  BloodPreset,
   BloodSplatter,
   CornerSigil,
   Pentagram,
@@ -118,6 +119,7 @@ export default function WritingsPage() {
               <span>{c.sealText}</span>
             </div>
           </footer>
+          <BloodPreset name="initiation" />
         </article>
         <p className="am-writings__link">
           <Link to={archivePath('membership')}>{c.cardLink}</Link>

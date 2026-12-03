@@ -7,9 +7,14 @@
  * most one HandSample. No frame is copied, stored or sent anywhere.
  */
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import type { HandLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision'
-import { MEDIAPIPE_MODEL_PATH, MEDIAPIPE_WASM_PATH } from '../../../content/archive/mirror'
-import type { HandSample } from '../rules/signOfCross'
+import type { HandLandmarker, NormalizedLandmark, PoseLandmarker } from '@mediapipe/tasks-vision'
+import {
+  MEDIAPIPE_MODEL_PATH,
+  MEDIAPIPE_POSE_MODEL_PATH,
+  MEDIAPIPE_WASM_PATH,
+} from '../../../content/archive/mirror'
+import { poseZones } from '../rules/poseZones'
+import { FALLBACK_ZONES, type HandSample, type ZoneSet } from '../rules/signOfCross'
 
 export type CameraStatus =
   | 'idle'
@@ -22,7 +27,8 @@ export type CameraStatus =
   | 'load-failed'
   | 'unsupported'
 
-export type SampleCallback = (sample: HandSample | null, nowMs: number) => void
+/** zones come from Pose when it is available, otherwise FALLBACK_ZONES. */
+export type SampleCallback = (sample: HandSample | null, nowMs: number, zones: ZoneSet) => void
 
 export interface HandTracker {
   status: CameraStatus
@@ -38,23 +44,19 @@ export interface HandTracker {
 /** About 15 frames per second. */
 const FRAME_INTERVAL_MS = 1000 / 15
 
-/** Wrist and the three knuckles: steadier than a fingertip. */
-const HAND_POINTS: readonly number[] = [0, 5, 9, 17]
+/** Landmark 8 is the tip of the index finger. */
+const INDEX_FINGERTIP = 8
 
-/** Mean of landmarks 0, 5, 9, 17, with x mirrored to match the mirrored preview. */
+/** Run Pose on every third hand frame; zones are reused in between. */
+const POSE_EVERY = 3
+
+/** Landmark 8 (index fingertip), with x mirrored to match the mirrored preview. */
 export function handSampleFromLandmarks(
   landmarks: readonly NormalizedLandmark[],
 ): HandSample | null {
-  let sx = 0
-  let sy = 0
-  for (const i of HAND_POINTS) {
-    const p = landmarks[i]
-    if (!p) return null
-    sx += p.x
-    sy += p.y
-  }
-  const n = HAND_POINTS.length
-  return { x: 1 - sx / n, y: sy / n }
+  const p = landmarks[INDEX_FINGERTIP]
+  if (!p) return null
+  return { x: 1 - p.x, y: p.y }
 }
 
 function errorName(err: unknown): string {
@@ -66,6 +68,7 @@ export function useHandTracker(): HandTracker {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const landmarkerRef = useRef<HandLandmarker | null>(null)
+  const poseRef = useRef<PoseLandmarker | null>(null)
   const callbackRef = useRef<SampleCallback | null>(null)
   const frameHandleRef = useRef<number | null>(null)
   const frameKindRef = useRef<'video' | 'raf' | null>(null)
@@ -99,6 +102,15 @@ export function useHandTracker(): HandTracker {
     if (landmarker) {
       try {
         landmarker.close()
+      } catch {
+        // Already closed.
+      }
+    }
+    const pose = poseRef.current
+    poseRef.current = null
+    if (pose) {
+      try {
+        pose.close()
       } catch {
         // Already closed.
       }
@@ -195,6 +207,31 @@ export function useHandTracker(): HandTracker {
         return
       }
       landmarkerRef.current = landmarker
+
+      // Pose is optional: a missing or broken model means FALLBACK_ZONES.
+      try {
+        const createPose = (delegate: 'GPU' | 'CPU'): Promise<PoseLandmarker> =>
+          vision.PoseLandmarker.createFromOptions(fileset, {
+            baseOptions: { modelAssetPath: MEDIAPIPE_POSE_MODEL_PATH, delegate },
+            numPoses: 1,
+            runningMode: 'VIDEO',
+          })
+        let pose: PoseLandmarker
+        try {
+          pose = await createPose('GPU')
+        } catch {
+          if (cancelled()) return
+          pose = await createPose('CPU')
+        }
+        if (cancelled()) {
+          pose.close()
+          return
+        }
+        poseRef.current = pose
+      } catch {
+        poseRef.current = null
+      }
+      if (cancelled()) return
     } catch {
       fail('load-failed')
       return
@@ -204,6 +241,8 @@ export function useHandTracker(): HandTracker {
     let lastRun = 0
     let lastVideoTime = -1
     let lastStamp = 0
+    let frames = 0
+    let zones: ZoneSet = FALLBACK_ZONES
     const tick = (): void => {
       if (cancelled()) return
       const video = videoRef.current
@@ -218,7 +257,18 @@ export function useHandTracker(): HandTracker {
         try {
           const result = landmarker.detectForVideo(video, stamp)
           const first = result.landmarks[0]
-          callbackRef.current?.(first ? handSampleFromLandmarks(first) : null, now)
+          const pose = poseRef.current
+          if (pose && frames % POSE_EVERY === 0) {
+            try {
+              const body = pose.detectForVideo(video, stamp).landmarks[0]
+              if (body) zones = poseZones(body)
+            } catch {
+              poseRef.current = null
+              zones = FALLBACK_ZONES
+            }
+          }
+          frames += 1
+          callbackRef.current?.(first ? handSampleFromLandmarks(first) : null, now, zones)
         } catch {
           fail('load-failed')
           return

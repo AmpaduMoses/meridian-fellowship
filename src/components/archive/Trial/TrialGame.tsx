@@ -2,12 +2,11 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { TrialId } from '../../../content/archive/trials'
 import { TRIAL_UI_COPY } from '../../../content/archive/trials'
-import {
-  AtmosphereLayer,
-  BloodDripsTop,
-  BloodSplatter,
-  Fingerprint,
-} from '../Atmosphere'
+import { BLOOD_PRESETS } from '../../../content/archive/blood'
+import type { BloodPlacement } from '../../../content/archive/blood'
+import type { DreadLineResult } from '../../../features/archive/rules/dreadLines'
+import { AtmosphereLayer, BloodAsset, Fingerprint } from '../Atmosphere'
+import { Bulletin } from './Bulletin'
 import './TrialGame.css'
 
 export interface TrialGameProps {
@@ -23,6 +22,14 @@ export interface TrialGameProps {
   readonly status?: string
   /** Optional KJV text per option, shown in a note region on hover or focus. */
   readonly referenceTexts?: Readonly<Record<string, string>>
+  /** 1-based question number for the Bulletin header. */
+  readonly questionNumber?: number
+  /** Total questions in this trial. */
+  readonly total?: number
+  /** Returns to the doors. The back button renders only when given. */
+  readonly onBack?: () => void
+  /** Dread line for this question (Martha and the investigator only). */
+  readonly dreadLine?: DreadLineResult | null
   /** Rendered under the status text (links). */
   readonly children?: ReactNode
 }
@@ -36,6 +43,10 @@ export function TrialGame({
   alert,
   status,
   referenceTexts,
+  questionNumber,
+  total,
+  onBack,
+  dreadLine,
   children,
 }: TrialGameProps) {
   const [shown, setShown] = useState<string | null>(null)
@@ -47,24 +58,15 @@ export function TrialGame({
     <div className={`am-trial am-trial--${owner}${owner === 'martha' ? '' : ' am-atmo-host'}`}>
       {owner !== 'martha' && (
         <AtmosphereLayer>
-          <BloodDripsTop
-            className="am-trial-drips"
-            count={heavy ? 16 : 7}
-            seed={heavy ? 11 : 5}
-            opacity={heavy ? 0.9 : 0.4}
-          />
-          <BloodSplatter
-            className="am-trial-splat am-trial-splat--tr"
-            count={heavy ? 6 : 2}
-            seed={heavy ? 3 : 8}
-            opacity={heavy ? 0.85 : 0.35}
-          />
-          <BloodSplatter
-            className="am-trial-splat am-trial-splat--bl"
-            count={heavy ? 6 : 2}
-            seed={heavy ? 9 : 4}
-            opacity={heavy ? 0.85 : 0.35}
-          />
+          {BLOOD_PRESETS[owner].map((b: BloodPlacement) => (
+            <BloodAsset
+              key={`${b.kind}-${b.rotate}`}
+              kind={b.kind}
+              className={'position' in b ? `am-blood--${b.position}` : undefined}
+              rotate={b.rotate}
+              scale={b.scale}
+            />
+          ))}
           <Fingerprint
             className="am-trial-print"
             seed={owner === 'lucia' ? 2 : 6}
@@ -72,7 +74,15 @@ export function TrialGame({
           />
         </AtmosphereLayer>
       )}
-      <p className="am-trial__progress">{progress}</p>
+      {onBack && (
+        <button type="button" className="am-trial__back" onClick={onBack}>
+          {TRIAL_UI_COPY.backLabel}
+        </button>
+      )}
+      {questionNumber !== undefined && <Bulletin owner={owner} number={questionNumber} />}
+      <p className="am-trial__progress" data-total={total}>
+        {progress}
+      </p>
       <h2 className="am-trial__question">{question}</h2>
       <div className="am-trial__options" role="group" aria-label={TRIAL_UI_COPY.optionsLabel}>
         {options.map((option, index) => (
@@ -90,6 +100,14 @@ export function TrialGame({
           </button>
         ))}
       </div>
+      {dreadLine && (
+        <p
+          key={dreadLine.text}
+          className={`am-trial__dread`}
+        >
+          {dreadLine.text}
+        </p>
+      )}
       {referenceTexts && (
         <p className="am-trial__reference" aria-live="off">
           {note && (

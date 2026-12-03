@@ -17,6 +17,10 @@ export interface TrialDoor {
   readonly number: string
   /** The text on the door itself. */
   readonly title: string
+  /** The text printed on the door cover on the hub (the cover's own punctuation). */
+  readonly coverText: string
+  /** Path of the cover photo. If it fails to load, the SVG fallback is shown. */
+  readonly coverImage: string
   /** Short description of the object, for authors and aria text. */
   readonly object: string
   readonly handwriting: TrialHandwriting
@@ -29,6 +33,8 @@ export const TRIAL_DOORS: readonly TrialDoor[] = [
     id: 'lucia',
     number: 'Door 1',
     title: 'The secret way. Trust me.',
+    coverText: 'The secret way. Trust me.',
+    coverImage: '/images/doors/door-lucia.webp',
     object: 'An unsigned note in outlined copperplate, with a sprig of foxglove in the corner.',
     handwriting: 'lucia',
     winnable: false,
@@ -37,6 +43,8 @@ export const TRIAL_DOORS: readonly TrialDoor[] = [
     id: 'martha',
     number: 'Door 2',
     title: "Martha's notebook",
+    coverText: "Martha's notebook.",
+    coverImage: '/images/doors/door-martha.webp',
     object: 'A hollowed-out hymn book. Blue biro, shaky handwriting.',
     handwriting: 'martha',
     winnable: true,
@@ -45,6 +53,8 @@ export const TRIAL_DOORS: readonly TrialDoor[] = [
     id: 'investigator',
     number: 'Door 3',
     title: "The investigator's file",
+    coverText: "The investigator's file.",
+    coverImage: '/images/doors/door-investigator.webp',
     object: 'A manila folder with a typed file tab. Typewriter text.',
     handwriting: 'investigator',
     winnable: true,
@@ -308,6 +318,31 @@ export const TRIAL_UI_COPY = {
   /** Label of the link shown after winning. */
   mirrorLink: 'Enter the Mirror Room',
   backLink: 'Back to the doors',
+  /** Label of the back control on each game screen. */
+  backLabel: '\u2190 Back to the doors',
   optionsLabel: 'Answers',
   referenceNoteLabel: 'The verse as written',
 } as const
+
+export interface DreadLine {
+  readonly question: number
+  readonly text: string
+  /** Rendered as a red stamp. */
+  readonly stamp?: boolean
+}
+
+/** Dread lines for the two true games. Questions 1 and 2 have none. */
+export const DREAD_LINES: Record<'martha' | 'investigator', readonly DreadLine[]> = {
+  martha: [
+    { question: 3, text: "You're being watched." },
+    { question: 4, text: 'Someone is on the stairs.' },
+    { question: 5, text: 'Hurry.' },
+    { question: 6, text: 'HURRY.' },
+  ],
+  investigator: [
+    { question: 3, text: 'Note: the corridor lamp just went out.' },
+    { question: 4, text: 'Someone has been in this file.' },
+    { question: 5, text: 'Finish it.' },
+    { question: 6, text: 'Now.', stamp: true },
+  ],
+}

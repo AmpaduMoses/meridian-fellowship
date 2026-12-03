@@ -3,6 +3,7 @@ import {
   AtmosphereLayer,
   BloodDripsTop,
   BloodEdge,
+  BloodPreset,
   BloodSplatter,
   CornerSigil,
   EyeTriangle,
@@ -24,6 +25,8 @@ import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ArchivesPage.css'
 
 const SEALED = FILES.slice(1)
+/** The member register exhibit, which carries the "register" blood preset. */
+const REGISTER_TITLE = 'The roll of members'
 
 export default function ArchivesPage() {
   usePageMeta(content.title, content.metaDescription)
@@ -79,7 +82,13 @@ export default function ArchivesPage() {
 
         <div className="archives__objects">
           {content.objects.map((object) => (
-            <Exhibit key={object.title} label={object.label} title={object.title}>
+            <Exhibit
+              key={object.title}
+              label={object.label}
+              title={object.title}
+              className={object.title === REGISTER_TITLE ? 'archives__register' : undefined}
+            >
+              {object.title === REGISTER_TITLE && <BloodPreset name="register" />}
               {object.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
@@ -105,6 +114,7 @@ export default function ArchivesPage() {
             <BloodEdge seed={5} count={7} opacity={0.4} />
             <BloodSplatter seed={11} count={3} opacity={0.3} className="am-atmo-splatter-corner" />
           </AtmosphereLayer>
+          <BloodPreset name="ledger" />
         </Exhibit>
 
         <div className="archives__grounds">

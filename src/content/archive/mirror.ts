@@ -55,6 +55,10 @@ export function touchProgress(count: number): string {
 /** Self-hosted MediaPipe assets, served from the app's own origin (Requirement 37.4). */
 export const MEDIAPIPE_WASM_PATH = '/mediapipe/wasm'
 export const MEDIAPIPE_MODEL_PATH = '/mediapipe/hand_landmarker.task'
+export const MEDIAPIPE_POSE_MODEL_PATH = '/mediapipe/pose_landmarker_lite.task'
+
+/** Shown when a touch is not the next one in the true order; the sequence restarts. */
+export const MIRROR_BEGIN_AGAIN = 'Begin again, as it was given.'
 
 /** Copy for the optional webcam sign of the cross (Requirement 37). */
 export const CAMERA_COPY = {

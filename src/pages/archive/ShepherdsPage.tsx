@@ -37,7 +37,7 @@ export default function ShepherdsPage() {
                   <ShardTrigger
                     id="peters-cross"
                     label={copy.shardAriaLabel}
-                    className="am-shepherds__shadow"
+                    className="am-shepherds__neck-cross"
                   />
                 )}
               </EmptyFrame>

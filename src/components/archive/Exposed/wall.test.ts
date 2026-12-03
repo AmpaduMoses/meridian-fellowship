@@ -9,9 +9,12 @@ const pin = (id: WallPin['id']): WallPin => {
 }
 
 describe('exposed wall', () => {
-  it('has exactly five threads, one per clipping, all ending at the hub', () => {
-    expect(THREADS).toHaveLength(5)
-    expect(THREADS.map((t) => t.from).sort()).toEqual(['c1931', 'c1958', 'c1983', 'c1984', 'c2009'])
+  it('has five red and three black threads, all ending at the hub', () => {
+    expect(THREADS).toHaveLength(8)
+    const from = (colour: 'red' | 'black') =>
+      THREADS.filter((t) => t.colour === colour).map((t) => t.from).sort()
+    expect(from('red')).toEqual(['c1931', 'c1958', 'c1983', 'c1984', 'c2009'])
+    expect(from('black')).toEqual(['s1918', 's1967', 's2003'])
     for (const thread of THREADS) expect(thread.to).toBe('sameMan')
   })
 

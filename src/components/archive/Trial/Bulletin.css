@@ -1,0 +1,42 @@
+.am-root .am-bulletin {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.am-root .am-bulletin__ornament {
+  flex: none;
+  display: inline-block;
+}
+
+.am-root .am-bulletin--lucia {
+  color: var(--am-ink);
+}
+
+.am-root .am-bulletin--lucia .am-bulletin__ornament {
+  color: #6b2a5c;
+}
+
+.am-root .am-bulletin--martha {
+  color: #1f3a8a;
+  font-family: var(--am-font-biro);
+  font-size: 1.25rem;
+}
+
+.am-root .am-bulletin--martha .am-bulletin__ornament {
+  transform: rotate(-3deg);
+}
+
+.am-root .am-bulletin--investigator {
+  color: #2b2b2b;
+  font-family: var(--am-font-type);
+  letter-spacing: 0.08em;
+}
+
+.am-root .am-bulletin__ornament--square {
+  font-size: 0.9em;
+  line-height: 1;
+}

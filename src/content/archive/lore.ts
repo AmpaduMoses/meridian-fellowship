@@ -10,19 +10,17 @@
 /** Where "To morning" goes: the church's public homepage. */
 export const CHURCH_HOME = '/';
 
-/** The nine files, in order. */
+/** The eight files, in order. The Window and Archives are rooms, not files; the Mirror Room is not a file. */
 export const FILES = [
-  { file: 'I', title: 'Archives', to: '/antimeridian/archives', note: "The archivist's desk. Everything else is filed from here." },
+  { file: 'I', title: 'Membership', to: '/antimeridian/membership', note: 'One card per member. None has ever been handed back.' },
   { file: 'II', title: 'Writings', to: '/antimeridian/writings', note: 'Your initiation record, typed before you arrived.' },
   { file: 'III', title: 'Rituals', to: '/antimeridian/rituals', note: 'The altar room. Four instruments and one order of service.' },
-  { file: 'IV', title: 'Correspondence', to: '/antimeridian/correspondence', note: 'Letters written here. Very few of them left the building.' },
-  { file: 'V', title: 'The Shepherds', to: '/antimeridian/shepherds', note: 'Five pastors. Five portraits. Look at the hands.' },
-  { file: 'VI', title: 'The Lightbearers', to: '/antimeridian/lightbearers', note: 'Seven who carry it. In ceremonial dress.' },
+  { file: 'IV', title: 'The Shepherds', to: '/antimeridian/shepherds', note: 'Five pastors. Five portraits. Look at the hands.' },
+  { file: 'V', title: 'The Lightbearers', to: '/antimeridian/lightbearers', note: 'Seven who carry it. In ceremonial dress.' },
+  { file: 'VI', title: 'Correspondence', to: '/antimeridian/correspondence', note: 'Letters written here. Very few of them left the building.' },
   { file: 'VII', title: 'The Exposed', to: '/antimeridian/exposed', note: 'Everything the town nearly worked out, pinned to one wall.' },
-  { file: 'VIII', title: 'The Mirror Room', to: '/antimeridian/mirror-room', note: 'Do not open. Do not look for long.' },
-  { file: 'IX', title: 'Membership', to: '/antimeridian/membership', note: 'One card per member. None has ever been handed back.' },
+  { file: 'VIII', title: 'The Way Out', to: '/antimeridian/way-out', note: 'Sealed until all six pieces are found.' },
 ] as const;
-
 export type FilePath = (typeof FILES)[number]['to'];
 
 export function fileLabel(to: FilePath): string {
