@@ -221,7 +221,7 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
 - [x] 18. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 19. Final verification and report
+- [x] 19. Final verification and report
   - [x] 19.1 Run `tsc -b` and fix every type error
     - Confirm no `any` in new code
     - _Requirements: 18.1, 18.5_
@@ -232,7 +232,7 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - _Requirements: 18.1, 18.5_
   - [x] 19.4 Run `vite build` and record the bundle sizes from its output
     - _Requirements: 18.1, 18.3_
-  - [-] 19.5 Write `docs/batch-c-report.md`
+  - [x] 19.5 Write `docs/batch-c-report.md`
     - List the bundle sizes from 19.4 and every brief item not completed, including optional tasks skipped and the manual layout check at 375, 768 and 1440 px
     - _Requirements: 14.8, 18.3, 18.4_
 

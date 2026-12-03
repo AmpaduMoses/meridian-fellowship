@@ -20,6 +20,8 @@ function initialStates(now: number): ClueStates {
   return states
 }
 
+const BRIEF_KEY = 'meridian.marthaBriefSeen'
+
 const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
 
 /**
@@ -33,6 +35,26 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const [now, setNow] = useState<number>(() => Date.now())
   const [states, setStates] = useState<ClueStates>(() => initialStates(Date.now()))
+  // The brief shows until the player dismisses it, then stays hidden for the visit.
+  const [showBrief, setShowBrief] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(BRIEF_KEY) !== '1'
+    } catch {
+      return true
+    }
+  })
+  const openBrief = useCallback(() => {
+    setShowBrief(true)
+    dialogRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+  const dismissBrief = useCallback(() => {
+    setShowBrief(false)
+    try {
+      window.sessionStorage.setItem(BRIEF_KEY, '1')
+    } catch {
+      // Storage unavailable: the brief simply comes back next time.
+    }
+  }, [])
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000)
@@ -96,8 +118,17 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
         <h2 id={titleId} className="am-martha__title">
           {MARTHA_PAGE_COPY.title}
         </h2>
-        <p className="am-martha__byline">{MARTHA_PAGE_COPY.byline}</p>
-        <p className="am-martha__intro">{MARTHA_PAGE_COPY.intro}</p>
+        {showBrief && (
+          <aside className="am-martha__brief" aria-label={MARTHA_PAGE_COPY.briefLabel}>
+            <p className="am-martha__brief-label">{MARTHA_PAGE_COPY.briefLabel}</p>
+            <p className="am-martha__byline">{MARTHA_PAGE_COPY.byline}</p>
+            <p className="am-martha__brief-role">{MARTHA_PAGE_COPY.briefRole}</p>
+            <p className="am-martha__intro">“{MARTHA_PAGE_COPY.intro}”</p>
+            <button type="button" className="am-martha__brief-dismiss" onClick={dismissBrief}>
+              {MARTHA_PAGE_COPY.briefDismiss}
+            </button>
+          </aside>
+        )}
         {unfound.length === 0 && <p className="am-martha__done">{MARTHA_PAGE_COPY.allFound}</p>}
         <ul className="am-martha__list">
           {MARTHA_CLUES.map((clue) =>
@@ -110,6 +141,17 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
             ),
           )}
         </ul>
+        {!showBrief && (
+          <button
+            type="button"
+            className="am-martha__help"
+            aria-label={MARTHA_PAGE_COPY.briefShowAria}
+            title={MARTHA_PAGE_COPY.briefLabel}
+            onClick={openBrief}
+          >
+            ?
+          </button>
+        )}
       </div>
     </div>
   )

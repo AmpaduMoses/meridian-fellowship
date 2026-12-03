@@ -34,14 +34,63 @@
   color: #1b3a8a;
 }
 
-.am-martha__byline {
-  margin: 0 0 0.25rem;
-  font-size: 1.15rem;
-}
-
-.am-martha__intro,
 .am-martha__done {
   margin: 0 0 1rem;
+}
+
+/* The brief: a plain, out-of-story card set apart from her handwriting,
+   like a short game briefing you can close. */
+.am-martha__brief {
+  position: relative;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.9rem 1rem 0.9rem;
+  font-family: var(--am-font-type, 'Special Elite', 'Courier New', monospace);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fbf8ef;
+  border: 1px solid rgba(26, 26, 26, 0.35);
+  border-left: 4px solid #1a1a1a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.am-martha__brief p {
+  margin: 0 0 0.4rem;
+}
+
+.am-martha__brief-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5a5248;
+}
+
+.am-martha__byline {
+  font-weight: 700;
+}
+
+.am-martha__intro {
+  font-style: italic;
+}
+
+.am-martha__brief-dismiss {
+  min-height: 44px;
+  margin-top: 0.25rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fbf8ef;
+  background: #1a1a1a;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.am-martha__brief-dismiss:focus-visible {
+  outline: 2px solid #1b3a8a;
+  outline-offset: 2px;
 }
 
 .am-martha__close {
@@ -112,4 +161,32 @@
 .am-martha__hint:focus-visible {
   outline: 2px solid #1b3a8a;
   outline-offset: 3px;
+}
+
+/* Small "?" pinned to the bottom-right of the page: brings the brief back. */
+.am-martha__help {
+  position: sticky;
+  bottom: 0;
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0.5rem 0 0 auto;
+  font-family: var(--am-font-type, 'Special Elite', 'Courier New', monospace);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #fbf8ef;
+  background: #1a1a1a;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.am-martha__help:hover {
+  background: #1b3a8a;
+}
+
+.am-martha__help:focus-visible {
+  outline: 2px solid #1b3a8a;
+  outline-offset: 2px;
 }

@@ -549,3 +549,57 @@
     gap: 0.35rem;
   }
 }
+
+/* Dock layout: four equal slots spread across the bottom of the screen,
+   one control centred in each, all the same height, font and frame. */
+.am-root .am-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.am-root .am-dock .am-float,
+.am-root .am-dock .am-martha-tab,
+.am-root .am-dock .am-shard-counter {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  font-family: var(--am-font-label);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--am-gold-bright);
+  background-color: color-mix(in oklab, var(--am-abyss) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
+  border-radius: 2px;
+}
+
+.am-root .am-dock .am-shard-counter {
+  margin: 0;
+}
+
+.am-root .am-dock .am-shard-counter__button {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+@media (max-width: 40rem) {
+  .am-root .am-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .am-root .am-dock .am-float,
+  .am-root .am-dock .am-martha-tab,
+  .am-root .am-dock .am-shard-counter {
+    width: 100%;
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+  }
+}
