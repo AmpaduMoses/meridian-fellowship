@@ -87,11 +87,11 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - Copy, four labels, focus in and return on Escape, confirmation, `fetch` not called
     - _Requirements: 1.1 to 1.8_
 
-- [ ] 6. Prayer page, form and archive payoff
+- [x] 6. Prayer page, form and archive payoff
   - [x] 6.1 Build prayer components in `src/components/Prayer`
     - `Candle` (CSS flicker, static under reduced motion), `PrayerCard` (tick, optional Answered_Stamp), `PrayerWall`, `PrayerForm`, `PrayerHomeCard`
     - _Requirements: 2.3, 2.4, 2.8, 2.9, 2.10, 3.1 to 3.5, 3.11_
-  - [-] 6.2 Create `src/pages/PrayerPage.tsx`
+  - [x] 6.2 Create `src/pages/PrayerPage.tsx`
     - Read the saved prayer and bound state once; player card first; ten pre-existing cards otherwise
     - _Requirements: 2.1, 2.5, 3.4, 3.7, 3.8, 3.9, 3.11_
   - [x] 6.3 Create `PrayerLedgerPanel` and add it to `CorrespondencePage`
@@ -141,14 +141,14 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - _Requirements: 9.4 to 9.14_
 
 - [ ] 11. Navbar, Homepage, Layout and App wiring
-  - [~] 11.1 Update `Navbar`
+  - [-] 11.1 Update `Navbar`
     - Anchor links as `Link to={{ pathname: '/', hash }}`; `NavLink` for Prayer with `aria-current`; host `SoundToggleLight`
     - _Requirements: 2.2, 15.2_
-  - [~] 11.2 Compose the Homepage and add hash scrolling
+  - [-] 11.2 Compose the Homepage and add hash scrolling
     - Section order: Gatherings, Events, HomeVisits, PrayerHomeCard, Testimonials, StayConnected, FAQ, Martha note
     - Scroll to `location.hash` after navigation; `behavior: 'auto'` under reduced motion
     - _Requirements: 1.1, 2.3, 5.1, 7.1, 8.1_
-  - [~] 11.3 Render `CookieBanner` in `Layout`
+  - [-] 11.3 Render `CookieBanner` in `Layout`
     - Not on `/reveal` or `/antimeridian/*`
     - _Requirements: 6.1, 6.7_
   - [~] 11.4 Update `App.tsx`

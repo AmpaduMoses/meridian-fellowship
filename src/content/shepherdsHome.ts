@@ -102,9 +102,9 @@ export const lifePhotos: readonly LifePhoto[] = [
     label: 'Pastoral Care',
     caption:
       "Deacon Earl Whitlock visiting Mrs. Agnes Pell, 84, the week after her husband's funeral. He brought a casserole, stayed for tea, and wrote down everything she'd need.",
-    image: null,
-    alt: 'Deacon Earl Whitlock visiting one of our members at home',
-    width: 1600,
-    height: 900,
+    image: '/images/life-earl-visit.webp',
+    alt: 'Deacon Earl Whitlock, notebook on his knee, talking with an elderly woman over tea in her living room',
+    width: 1536,
+    height: 1024,
   },
 ];

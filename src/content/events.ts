@@ -14,7 +14,7 @@ export interface EventContent {
 
 export const eventsHeading = 'Upcoming Events';
 
-/** Order matters: Sunday, Thursday, Saturday, Friday. */
+/** Order matters: Sunday, Tuesday, Saturday, Friday. */
 export const EVENTS: readonly EventContent[] = [
   {
     id: 'sunday',
@@ -28,9 +28,9 @@ export const EVENTS: readonly EventContent[] = [
   {
     id: 'choir',
     title: 'Choir Practice',
-    weekday: 4,
-    time: '19:00 to 20:30',
-    line: 'Led by Brother Dmitri. No experience needed.',
+    weekday: 2,
+    time: '19:30 to 21:00',
+    line: 'Led by Brother Dmitri. No audition, just commitment.',
     image: '/images/life-choir.webp',
     imageAlt: 'The Meridian choir rehearsing',
   },
