@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Modal } from '../Modal/Modal';
 import { GIVING_AMOUNTS, givingContent } from '../../content/contactGrid';
 
@@ -11,9 +11,11 @@ export interface GivingModalProps {
 export function GivingModal({ open, onClose }: GivingModalProps): React.ReactElement {
   const [chosen, setChosen] = useState(false);
 
-  useEffect(() => {
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (prevOpen !== open) {
+    setPrevOpen(open);
     if (!open) setChosen(false);
-  }, [open]);
+  }
 
   return (
     <Modal open={open} title={givingContent.title} closeLabel={givingContent.closeLabel} onClose={onClose}>

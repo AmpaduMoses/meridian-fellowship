@@ -26,16 +26,14 @@ function hasDemoParam(search: string): boolean {
  */
 export function JudgeProvider({ children }: { children: ReactNode }) {
   const { search } = useLocation()
-  const [stored, setStored] = useState<boolean>(() => readJudgeFlag())
   const [showShards, setShowShards] = useState(false)
   const fromUrl = hasDemoParam(search)
-  const judge = stored || fromUrl
+  // The flag is read from sessionStorage on each render (the location change
+  // on navigation re-renders this provider), so no state mirror is needed.
+  const judge = fromUrl || readJudgeFlag()
 
   useEffect(() => {
-    if (fromUrl) {
-      writeJudgeFlag()
-      setStored(true)
-    }
+    if (fromUrl) writeJudgeFlag()
   }, [fromUrl])
 
   useEffect(() => {

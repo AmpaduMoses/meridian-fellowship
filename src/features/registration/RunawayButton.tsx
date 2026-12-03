@@ -44,7 +44,9 @@ export function RunawayButton({ label, onFocusRedirect, className }: RunawayButt
   const [offset, setOffset] = useState<Spot>({ x: 0, y: 0 })
   const [settling, setSettling] = useState(false)
   const offsetRef = useRef<Spot>(offset)
-  offsetRef.current = offset
+  useEffect(() => {
+    offsetRef.current = offset
+  }, [offset])
 
   // When the pointer has moved well away (or left the page) and stayed away,
   // the button quietly slides back into the row, as if nothing happened.

@@ -424,6 +424,11 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796331344684
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332617757
       }
     ],
     "17.1 Create `.kiro/steering/lore.md`": [
@@ -465,6 +470,16 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327543555
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332622314
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332720573
       }
     ],
     "19.1 Run `tsc -b` and fix every type error": [
@@ -472,6 +487,16 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327543670
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332726614
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332827816
       }
     ],
     "19.2 Run `vitest --run` and fix every failure": [
@@ -479,6 +504,16 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327543842
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332829642
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332919843
       }
     ],
     "19.3 Run `eslint .` and fix every error": [
@@ -486,6 +521,16 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327544016
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332726838
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332828727
       }
     ],
     "19.4 Run `vite build` and record the bundle sizes from its output": [
@@ -493,6 +538,16 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327544257
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332920417
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332961282
       }
     ],
     "19.5 Write `docs/batch-c-report.md`": [
@@ -500,6 +555,11 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796327544414
+      },
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332962033
       }
     ],
     "1. Safe storage foundation": [
@@ -612,6 +672,13 @@
         "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
         "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
         "timestamp": 1796331340824
+      }
+    ],
+    "16. CSS fallbacks, touch targets and routing checks": [
+      {
+        "executionId": "3ba96ce3-6beb-4683-b3c3-b3357f410ffd",
+        "chatSessionId": "sess_e0e08d07-2172-46e7-b03f-edc66d25aaea",
+        "timestamp": 1796332617937
       }
     ]
   }

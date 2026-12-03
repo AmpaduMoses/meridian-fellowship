@@ -21,8 +21,11 @@ function formatCountdown(ms: number): string {
   const days = Math.floor(totalMinutes / 1440);
   const hours = Math.floor((totalMinutes % 1440) / 60);
   const minutes = totalMinutes % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${days}d ${pad(hours)}h ${pad(minutes)}m`;
+  const parts: string[] = [];
+  if (days > 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
+  if (hours > 0) parts.push(`${hours} ${hours === 1 ? 'hr' : 'hrs'}`);
+  if (days === 0) parts.push(`${minutes} min`);
+  return `Starts in ${parts.join(', ')}`;
 }
 
 /**

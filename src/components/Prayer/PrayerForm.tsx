@@ -3,6 +3,7 @@ import { prayerPageContent } from '../../content/prayer';
 import {
   isPrayerTextValid,
   normalisePrayer,
+  readPrayer,
   savePrayer,
   type PlayerPrayer,
 } from '../../features/prayer/prayerStorage';
@@ -18,6 +19,8 @@ export function PrayerForm({ onSubmitted }: PrayerFormProps): React.ReactElement
   const [firstName, setFirstName] = React.useState('');
   const [error, setError] = React.useState(false);
   const [confirmed, setConfirmed] = React.useState(false);
+  // One candle per visitor. Once lit (this visit or earlier in the session), the form is gone.
+  const [lit, setLit] = React.useState<boolean>(() => readPrayer() !== undefined);
   const textRef = React.useRef<HTMLTextAreaElement>(null);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
@@ -39,12 +42,24 @@ export function PrayerForm({ onSubmitted }: PrayerFormProps): React.ReactElement
     setConfirmed(true);
     setText('');
     setFirstName('');
+    setLit(true);
     onSubmitted(prayer);
   };
+
+  if (lit) {
+    return (
+      <div className="prayer-form prayer-form--lit" role="status">
+        <h2 className="prayer-form__heading">{prayerPageContent.litHeading}</h2>
+        <p className="prayer-form__confirmation">{prayerPageContent.confirmation}</p>
+        <p className="prayer-form__rule">{prayerPageContent.litRule}</p>
+      </div>
+    );
+  }
 
   return (
     <form className="prayer-form" onSubmit={handleSubmit} noValidate>
       <h2 className="prayer-form__heading">{prayerPageContent.formHeading}</h2>
+      <p className="prayer-form__fiction-note">{prayerPageContent.fictionNote}</p>
 
       <label className="prayer-form__label label-caps" htmlFor="prayer-text">
         {prayerPageContent.textLabel}

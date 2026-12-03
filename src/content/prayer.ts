@@ -51,6 +51,11 @@ export const prayerPageContent = {
   submitLabel: 'Light a candle',
   emptyError: 'Please write your prayer request first.',
   confirmation: "We'll be praying for you, and we'll remember.",
+  /** One candle per visitor: after lighting it, the form is gone. */
+  litHeading: 'Your candle is lit.',
+  litRule: 'One candle each. We pray over every one, every night, until it is answered.',
+  /** Out-of-story note: fiction, so nothing real or personal. */
+  fictionNote: "This site is a work of fiction. Please don't write anything real or personal here. Nothing is sent anywhere.",
   answeredLabel: 'Answered',
   yourCardBy: 'You',
   noNameBy: 'anonymous',

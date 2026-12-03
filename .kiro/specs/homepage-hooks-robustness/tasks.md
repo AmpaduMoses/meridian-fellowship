@@ -192,8 +192,8 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - `getUserMedia` not called before Begin; never-resolving load fails at 10 s with fake timers; GPU failure falls back to CPU; unmount stops every track; no `fetch`
     - _Requirements: 13.1 to 13.5_
 
-- [ ] 16. CSS fallbacks, touch targets and routing checks
-  - [-] 16.1 Add fallbacks and touch target sizes across all stylesheets
+- [x] 16. CSS fallbacks, touch targets and routing checks
+  - [x] 16.1 Add fallbacks and touch target sizes across all stylesheets
     - Plain hex or rgba before every `oklch(` and `color-mix(`; `@supports` pattern for custom property tokens; `100vh` before `100dvh` and `svh`; move SVG attribute `color-mix` in `LuciaNotes.tsx` and `Paperclip.tsx` to hex plus a CSS class
     - `min-height` and `min-width` of 44px on new interactive controls
     - _Requirements: 14.5, 14.6, 14.7, 9.16_
@@ -218,21 +218,21 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - `lore.md` has the required dates, names, shard ids and file references; each hook parses with the expected trigger and a "Report only" agent prompt
     - _Requirements: 10.2 to 10.9, 11.1 to 11.9_
 
-- [~] 18. Checkpoint - Ensure all tests pass
+- [x] 18. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 19. Final verification and report
-  - [~] 19.1 Run `tsc -b` and fix every type error
+  - [x] 19.1 Run `tsc -b` and fix every type error
     - Confirm no `any` in new code
     - _Requirements: 18.1, 18.5_
-  - [~] 19.2 Run `vitest --run` and fix every failure
+  - [x] 19.2 Run `vitest --run` and fix every failure
     - Confirm the existing `encoding.test.ts` passes on new and changed files
     - _Requirements: 18.1, 18.2, 18.6_
-  - [~] 19.3 Run `eslint .` and fix every error
+  - [x] 19.3 Run `eslint .` and fix every error
     - _Requirements: 18.1, 18.5_
-  - [~] 19.4 Run `vite build` and record the bundle sizes from its output
+  - [x] 19.4 Run `vite build` and record the bundle sizes from its output
     - _Requirements: 18.1, 18.3_
-  - [~] 19.5 Write `docs/batch-c-report.md`
+  - [-] 19.5 Write `docs/batch-c-report.md`
     - List the bundle sizes from 19.4 and every brief item not completed, including optional tasks skipped and the manual layout check at 375, 768 and 1440 px
     - _Requirements: 14.8, 18.3, 18.4_
 

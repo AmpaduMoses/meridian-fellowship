@@ -292,3 +292,22 @@
     animation: none;
   }
 }
+
+.prayer-form__fiction-note {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #3d3a35;
+  background: #f1ece0;
+  border-left: 3px solid #b8954a;
+  border-radius: 2px;
+}
+
+.prayer-form__rule {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.9rem;
+  color: #6b6358;
+}

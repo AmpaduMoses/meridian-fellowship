@@ -70,6 +70,23 @@ Each one must fail silently if the browser doesn't support it, and must follow t
    - if one tab is on the light side and the other on the dark side: the light-side tab's title changes to "He's in the other room." until it gains focus.
    Show it once per tab per session. No sound. If BroadcastChannel is missing, do nothing.
 
+## 4c. The email that arrives inside the site (hidden reward for newsletter subscribers)
+
+Nothing is ever sent. No real email, no network request.
+
+- **Remember the subscription:** when the newsletter form in "Stay connected." succeeds, save meridian.subscribed = "1" in sessionStorage (in try/catch), and keep the typed address only in memory, in a tiny module-level store (src/features/newsletter/subscriber.ts, with setSubscriberEmail / getSubscriberEmail). The address is never written to storage. If it is lost (a page reload), the email falls back to the player's first name, then to "you".
+- **When it arrives:** only if meridian.subscribed is set, only on the dark side, and only once per session (meridian.mailShown). It arrives after the player has opened 3 different archive pages, or after 90 seconds in the archive, whichever comes first. Never on the Reveal, inside a game, in the Mirror Room, on the Daylight page or during the jumpscare; if one of those is open, wait until the player leaves it.
+- **The notification:** a small card that slides in at the bottom-right, just above the dock: an envelope icon, "1 new message" in bold and "The Meridian Messenger" in italic. Plain dark paper style with a thin gold border. It stays until clicked or dismissed (×). No sound unless sound is on, and then only a single soft chime (reuse the existing audio system, very low volume). With reduced motion it fades in instead of sliding.
+- **The email:** clicking it opens an accessible dialog (focus trapped, Escape closes, focus returns) styled like an old desktop mail window: a grey title bar reading "Inbox: The Meridian Messenger", then header rows and the body in a typewriter font on off-white:
+  - From: Pastor Elias Wren
+  - To: {the address they typed, or their first name, or "you"}
+  - Subject: We noticed you were reading.
+  - Body: "{firstName}, thank you for subscribing. We see you've found the older files. Most people never look that far. There's no need to be frightened; we only want to know you better. Your seat is saved for Friday."
+  - Signed: "E.W."
+  The only button is "Close". (There is no Reply. There is no Unsubscribe.)
+- If the player never subscribed, none of this ever appears.
+- Add it to the README under "Hidden details", and to the console layer: once the email has been read, martha() first logs "He writes to all of them. Don't answer." and then the usual riddle.
+
 ## 5. Credits
 
 Add a "Credits" section to README.md listing the two Freesound sources (hardwareshaba, "synthesised choir", sound 427410; nomiqbomi, "choir sting 10", sound 578334) with their licences, and the Prince Valiant font credit.

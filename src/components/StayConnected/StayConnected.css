@@ -218,3 +218,85 @@
   outline: 2px solid #f8f5ee;
   outline-offset: 2px;
 }
+
+.newsletter-card__intro {
+  margin-bottom: 16px;
+}
+
+.newsletter-card__fiction {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: #6b6358;
+}
+
+.newsletter-card__done .stay-card__line {
+  margin-top: 8px;
+}
+
+.newsletter-card__thanks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* A preview of the next issue, like a folded church bulletin. */
+.newsletter-issue {
+  margin: 16px 0 4px;
+  padding: 18px 20px 14px;
+  background: #fbf8f0;
+  border: 1px solid #d9c9a3;
+  border-top: 3px double #b8954a;
+}
+
+.newsletter-issue__masthead {
+  margin: 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.newsletter-issue__meta {
+  margin: 2px 0 12px;
+  padding-bottom: 10px;
+  text-align: center;
+  font-family: var(--font-label, 'Cinzel', serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #85651f;
+  border-bottom: 1px solid #e4d8bb;
+}
+
+.newsletter-issue__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.newsletter-issue__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dotted #d9c9a3;
+  padding-bottom: 6px;
+}
+
+.newsletter-issue__list li:last-child {
+  border-bottom: none;
+}
+
+.newsletter-issue__list em {
+  font-family: var(--font-quote, 'Cormorant Garamond', serif);
+  font-size: 1.05rem;
+  color: #3d3a35;
+}
+
+.newsletter-issue__you {
+  color: #85651f !important;
+  font-weight: 600;
+}
