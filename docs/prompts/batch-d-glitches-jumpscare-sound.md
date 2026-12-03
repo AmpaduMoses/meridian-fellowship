@@ -87,6 +87,16 @@ Nothing is ever sent. No real email, no network request.
 - If the player never subscribed, none of this ever appears.
 - Add it to the README under "Hidden details", and to the console layer: once the email has been read, martha() first logs "He writes to all of them. Don't answer." and then the usual riddle.
 
+## 4d. Hooks that make visitors want to join (light side)
+
+A visitor who knows nothing should still feel pulled toward "Become a member". All of these follow the safety rules above (no flashing, reduced motion respected) and none appear on the archive or the Reveal.
+
+1. **Martha's sticky note.** On the homepage hero, tucked beside the main join button and slightly rotated (about -4deg), a small yellow sticky note in Martha's blue biro font: "Don't join. Whatever they tell you. — M." Only shown to visitors who haven't joined yet. It is a button: tapping it shows one more line beneath it in the same handwriting, "Sister Martha has been with us since 1958. She worries." (tap again to hide). It must not cover the join button or the hero text, and on phones it sits just below the button instead of beside it. At least 44px tall.
+2. **Quiz-style join button.** The hero's main button reads "Find where you belong" with a small second line "2-minute welcome" (same button, two lines, same /join link). The navbar's "Become a member" stays as it is.
+3. **The counter ticks while you watch.** For visitors who haven't joined, the members banner first shows 114,202, then after 12 seconds of the banner being in view (IntersectionObserver), it counts up once to 114,203 with a short, gentle number roll (no flashing), and a small line fades in under it for 4 seconds: "Someone just joined." It happens once per visit. So the player who joins next becomes 114,204, which matches the membership card. Joined players simply see the current number, as now. With reduced motion, the number just changes.
+4. **The logo cross flips.** In the light-side navbar logo, the small cross turns upside down for 200ms, then back. At most 3 times per visit, at random intervals between 25 and 50 seconds, never within 6 seconds of another glitch (share the glitch scheduler from section 1). Never with reduced motion.
+5. **The footer line.** At the top of the light-side footer, above the contact grid, one centred line in italic serif: "Leaving so soon? 114,203 people stayed." Once the player is bound, it changes to "We knew you'd stay, {firstName}."
+
 ## 5. Credits
 
 Add a "Credits" section to README.md listing the two Freesound sources (hardwareshaba, "synthesised choir", sound 427410; nomiqbomi, "choir sting 10", sound 578334) with their licences, and the Prince Valiant font credit.

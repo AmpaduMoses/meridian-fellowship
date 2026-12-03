@@ -179,6 +179,7 @@
 }
 
 .am-root .am-mirror__reset {
+  min-height: 44px;
   margin-top: 1rem;
   padding: 0.5rem 0.75rem;
   border: 0;

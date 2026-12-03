@@ -18,6 +18,7 @@
 
 .footer__brand {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 10px;
   text-decoration: none;

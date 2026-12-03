@@ -1,0 +1,4 @@
+param($f)
+$t=Get-Content $f -Raw; $m=[regex]::Match($t,'(?s)### Result\s*\n"(.*?)"\s*\n### Ran'); $o=[regex]::Unescape($m.Groups[1].Value)|ConvertFrom-Json
+$o.PSObject.Properties | ?{$_.Value -is [string] -or $_.Value -is [int]} | % { "$($_.Name) => $($_.Value)" }
+foreach($k in 'hscroll','offscreen','small','clipped','overlaps'){ "=== $k"; $o.PSObject.Properties | ?{$_.Value -isnot [string] -and $_.Value -isnot [int]} | % { $n=$_.Name; $tag=($n -split ' ')[0]; $val=$_.Value.$k; if($k -eq 'hscroll' -and $val){ "$n hscroll $($val|ConvertTo-Json -Compress)" } elseif($k -ne 'hscroll'){ @($val)|?{$_} | % {"$tag | $($n.Substring($tag.Length+1)) | $_"} } } | ?{$_ -match '\|'} | Group-Object { ($_ -split ' \| ',3)[0]+' | '+($_ -split ' \| ',3)[2] } | % { "$($_.Count)x $($_.Name)  [first: $(($_.Group[0] -split ' \| ')[1])]" } }

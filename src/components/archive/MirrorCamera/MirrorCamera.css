@@ -89,6 +89,7 @@
 }
 
 .am-root .am-camera__button {
+  min-height: 44px;
   margin-top: 1rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--am-gold-bright);

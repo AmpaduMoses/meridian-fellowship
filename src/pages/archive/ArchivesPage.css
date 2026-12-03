@@ -179,3 +179,10 @@
 }
 
 .archives__scripture { margin-top: 6rem; }
+
+/* Link at the end of an object card: a 44px tap target. */
+.am-root .am-exhibit-card__body > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
