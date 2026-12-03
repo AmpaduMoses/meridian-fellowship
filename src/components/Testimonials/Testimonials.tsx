@@ -25,6 +25,48 @@ function memberName(fullName: string | undefined, firstName: string): string {
 import { ArchTop, RoseWindow, TraceryDivider } from './TestimonialsDecor';
 import './Testimonials.css';
 
+/** Width (px) of the white place card inside the 96px photo, and the font size limits. */
+const SEAT_CARD_WIDTH = 38;
+const SEAT_MAX_FONT = 15;
+const SEAT_MIN_FONT = 10;
+
+/**
+ * The player's name handwritten on the place card, measured with the script
+ * font: long names shrink to fit the card, and a name too
+ * long even at the smallest readable size becomes its initial ("C.").
+ */
+function fitSeatName(name: string): { text: string; size: number } {
+  const ctx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+  if (!ctx) return { text: name, size: name.length > 8 ? SEAT_MIN_FONT : SEAT_MAX_FONT };
+  ctx.font = `${SEAT_MAX_FONT}px "Pinyon Script", "Petit Formal Script", cursive`;
+  const width = ctx.measureText(name).width || 1;
+  const size = Math.min(SEAT_MAX_FONT, (SEAT_MAX_FONT * SEAT_CARD_WIDTH) / width);
+  return size >= SEAT_MIN_FONT ? { text: name, size } : { text: `${name.charAt(0).toUpperCase()}.`, size: SEAT_MAX_FONT };
+}
+
+function SeatName({ name }: { name: string }): React.ReactElement {
+  // Measure again once the handwriting font has loaded, since fallback fonts are a different width.
+  const [fontsReady, setFontsReady] = useState(false);
+  React.useEffect(() => {
+    let cancelled = false;
+    document.fonts?.ready
+      .then(() => {
+        if (!cancelled) setFontsReady(true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const fit = React.useMemo(() => fitSeatName(name), [name, fontsReady]);
+
+  return (
+    <span className="testimonials__seat-name" aria-hidden="true" style={{ fontSize: `${fit.size}px` }}>
+      {fit.text}
+    </span>
+  );
+}
+
 export function Testimonials(): React.ReactElement {
   const [photo, setPhoto] = useState<TestimonialItem | null>(null);
   // Bound ending: a new first card for the player, "member since tonight".
@@ -51,14 +93,7 @@ export function Testimonials(): React.ReactElement {
                 aria-label={fillTemplate(boundContent.testimonialPhotoAlt, { firstName: boundName })}
               >
                 <img className="testimonials__photo" src={boundContent.testimonialPhoto} alt="" width={480} height={480} />
-                <span
-                  className="testimonials__seat-name"
-                  aria-hidden="true"
-                  // Shrink longer names so they always fit on the little card.
-                  style={{ fontSize: `${Math.max(8, Math.min(15, 40 / (boundName.length * 0.45)))}px` }}
-                >
-                  {boundName}
-                </span>
+                <SeatName name={boundName} />
               </div>
               <blockquote className="testimonials__quote">
                 <p className="testimonials__quote-text quote-italic">"{boundContent.testimonialQuote}"</p>

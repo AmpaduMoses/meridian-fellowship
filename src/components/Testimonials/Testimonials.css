@@ -229,14 +229,10 @@
   position: absolute;
   left: 53%;
   top: 50%;
-  max-width: 40%;
   transform: translate(-50%, -50%) rotate(-3deg);
   font-family: 'Pinyon Script', 'Petit Formal Script', cursive;
-  font-size: 15px;
   line-height: 1;
   color: #2a2420;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
   pointer-events: none;
 }

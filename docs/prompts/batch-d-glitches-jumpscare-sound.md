@@ -107,6 +107,31 @@ A visitor who knows nothing should still feel pulled toward "Become a member". A
 
 The bound player's testimonial card on the homepage is already finished (src/components/Testimonials, the saved-seat photo with their name on the place card, and the bio line "Came for one evening · member since tonight"). Don't change it.
 
+## 4f. When the player fails (bound): a note, then the lesson
+
+Replace Martha's homepage line "Not like that, child. Try again." (src/components/MarthaNote) with this. Remove that line and its section completely.
+
+- **The note:** when a bound player is on the light homepage, after 4 seconds a small card slides in on the **right side** of the screen (fixed, vertically centred, about 300px wide; on phones it sits at the bottom above the cookie bar, full width minus margins). Plain, calm, out-of-story styling: off-white card, thin dark border, normal body font, no blood. Content:
+  - Heading: "You didn't get out."
+  - Line: "{firstName}, Lucia's “secret way” was the trap. You were kept."
+  - A short list under the line, headed "Look around. Things have changed:", each item a link that scrolls to (or opens) the spot so nobody misses it. Only list items that are true for this player:
+    - "You're in What Our Members Say now." (scrolls to the testimonials, to their saved-seat card)
+    - "The member count has gone up by one. That one is you." (scrolls to the members banner)
+    - "Friday's Vigil has saved you a seat." (scrolls to the Upcoming Events vigil card)
+    - "Your prayer has been answered." (only if they left a prayer; opens /prayer)
+    - "Lucia's door is scratched shut." (opens The Way Out)
+    When the player follows a link, the target gets a soft gold outline for 2 seconds (no flashing), so they see exactly what changed.
+  - Primary button: "What really happened →" (goes to the Daylight page in its bound version, below).
+  - Secondary text button: "Try another door" (goes to The Way Out; Lucia's door stays scratched through, the other two can still be played).
+  - A small × to close it. Closing hides it for the visit (meridian.failNoteClosed). It is a dialog only in style: it doesn't trap focus or block the page. Reduced motion: it fades in instead of sliding.
+- **The Daylight page, bound version** (same route, same page, same warning signs and the same real-world help callout, so the lesson is identical either way). Only these parts change when the player is bound:
+  - Eyebrow: "YOU DIDN'T GET OUT" (instead of "YOU GOT OUT").
+  - Title: "It felt like a way out. It was a trap."
+  - Replace the first two intro paragraphs with: "Meridian isn't real. The people who build places like it are." and "Look at how it ended. A kind voice offered you a quicker way out, and you took it. That is the fifth warning sign below: a “way out” that is really another trap. In real life, it works because by then you're tired, frightened and grateful to anyone who seems to help." Keep the third intro paragraph, the warning signs, the callout and the closing as they are.
+  - No "To morning" button and no jumpscare. Instead two buttons at the end: "Try another door" (The Way Out) and "Back to the church" (the light homepage, where the saved-seat testimonial is waiting).
+  - The Daylight page must be reachable for a bound player (don't let the progress guard send them away).
+- The escape ending (not bound) stays exactly as it is, including "To morning" and the jumpscare.
+
 ## 5. Credits
 
 Add a "Credits" section to README.md listing the two Freesound sources (hardwareshaba, "synthesised choir", sound 427410; nomiqbomi, "choir sting 10", sound 578334) with their licences, and the Prince Valiant font credit.
