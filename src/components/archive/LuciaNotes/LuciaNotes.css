@@ -67,6 +67,7 @@
   width: 4rem;
   height: 1rem;
   transform: translate(-50%, -50%) rotate(-12deg);
+  background: rgba(232, 224, 208, 0.45);
   background: color-mix(in oklab, var(--am-foreground) 45%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }

@@ -238,12 +238,15 @@
   font-family: var(--am-font-label);
   font-size: 1rem;
   font-weight: 400;
+  border-top: 2px solid rgba(37, 22, 20, 0.6);
   border-top: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+  border-bottom: 2px solid rgba(37, 22, 20, 0.6);
   border-bottom: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
 }
 
 .am-root .am-rituals__table td {
   padding: 1rem 0.75rem 1rem 0;
+  border-bottom: 1px dotted rgba(37, 22, 20, 0.5);
   border-bottom: 1px dotted color-mix(in oklab, var(--am-ink) 50%, transparent);
 }
 

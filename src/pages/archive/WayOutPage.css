@@ -63,7 +63,10 @@
 /* Door 1: unsigned copperplate note, cream paper, foxglove in the corner. */
 .am-root .am-wayout__door--lucia {
   color: var(--am-ink);
+  background-color: #eadfc2;
   background-color: color-mix(in oklab, var(--am-paper) 45%, oklch(0.96 0.03 92));
+  box-shadow: inset 0 0 50px rgba(146, 103, 61, 0.35),
+    var(--am-shadow-deep);
   box-shadow:
     inset 0 0 50px color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
     var(--am-shadow-deep);
@@ -79,6 +82,7 @@
   font-family: var(--am-font-copper);
   font-size: 1.9rem;
   line-height: 1.5;
+  color: rgba(37, 22, 20, 0.12);
   color: color-mix(in oklab, var(--am-ink) 12%, transparent);
   -webkit-text-stroke: 0.7px var(--am-ink);
   paint-order: stroke fill;

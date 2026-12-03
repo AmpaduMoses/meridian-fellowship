@@ -9,44 +9,44 @@
   --am-radius: 0.25rem;
 
   /* Surfaces and text */
-  --am-background: oklch(0.135 0.008 359.9); /* near-black #0B0708 */
-  --am-foreground: oklch(0.909 0.023 84.6); /* bone #E8E0D0 */
-  --am-card: oklch(0.175 0.014 10.2);
-  --am-card-foreground: oklch(0.909 0.023 84.6);
-  --am-muted: oklch(0.239 0.026 15);
-  --am-muted-foreground: oklch(0.74 0.03 82); /* secondary text */
-  --am-border: oklch(0.477 0.067 85.4 / 45%);
+  --am-background: #0b0708; /* near-black #0B0708 */
+  --am-foreground: #e8e0d0; /* bone #E8E0D0 */
+  --am-card: #160e0f;
+  --am-card-foreground: #e8e0d0;
+  --am-muted: #2a1a1b;
+  --am-muted-foreground: #b4a996; /* secondary text */
+  --am-border: rgba(110, 90, 46, 0.45);
 
   /* Reds */
-  --am-primary: oklch(0.423 0.15 26.6); /* deep red #8E1B1B */
-  --am-blood: oklch(0.554 0.217 27); /* bright red #D4161E: borders, glows, large display only */
-  --am-blood-text: oklch(0.68 0.18 25); /* small red text, 6.41:1 on #0B0708 */
+  --am-primary: #8e1c1b; /* deep red #8E1B1B */
+  --am-blood: #d4161e; /* bright red #D4161E: borders, glows, large display only */
+  --am-blood-text: #f3625d; /* small red text, 6.41:1 on #0B0708 */
 
   /* Golds */
-  --am-gold: oklch(0.477 0.067 85.4); /* tarnished #6E5A2E: borders only */
-  --am-gold-bright: oklch(0.72 0.09 87.9); /* readable gold for text */
+  --am-gold: #6e5a2e; /* tarnished #6E5A2E: borders only */
+  --am-gold-bright: #bca260; /* readable gold for text */
 
   /* Materials */
-  --am-paper: oklch(0.839 0.053 89);
-  --am-paper-stain: oklch(0.55 0.08 65);
-  --am-ink: oklch(0.22 0.025 30);
-  --am-candle: oklch(0.72 0.14 62);
-  --am-abyss: oklch(0.09 0.005 0);
-  --am-stone: oklch(0.21 0.01 55);
+  --am-paper: #d8c9a3;
+  --am-paper-stain: #92673d;
+  --am-ink: #251614;
+  --am-candle: #e28e3a;
+  --am-abyss: #030202;
+  --am-stone: #1c1714;
 
   /* Inks */
-  --am-ink-blue: oklch(0.36 0.13 262);
-  --am-biro: oklch(0.4 0.15 255);
+  --am-ink-blue: #123780;
+  --am-biro: #004495;
 
   /* Stained glass, for the restored window only */
-  --am-glass-ruby: oklch(0.58 0.23 25);
-  --am-glass-amber: oklch(0.8 0.16 78);
-  --am-glass-emerald: oklch(0.66 0.17 155);
-  --am-glass-sapphire: oklch(0.55 0.19 258);
-  --am-glass-violet: oklch(0.55 0.2 305);
-  --am-glass-rose: oklch(0.7 0.17 5);
+  --am-glass-ruby: #e31029;
+  --am-glass-amber: #f5af20;
+  --am-glass-emerald: #00af61;
+  --am-glass-sapphire: #156cdd;
+  --am-glass-violet: #8e47cd;
+  --am-glass-rose: #f26a90;
 
-  --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
+  --am-shadow-deep: 0 24px 50px -20px rgba(0, 0, 0, 0.85);
 
   /* Fonts (no blackletter font is used) */
   --am-font-display: "Prince Valiant", serif;
@@ -88,6 +88,11 @@
 
 /* Blackletter headings: a subtle engraved red shadow. */
 .am-root .am-engraved {
+  text-shadow: 1px 1px 0 #48110f,
+    2px 2px 0 var(--am-primary),
+    3px 3px 0 #5f1514,
+    4px 4px 0 #330c0b,
+    0 0 42px rgba(142, 28, 27, 0.5);
   text-shadow:
     1px 1px 0 color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)),
     2px 2px 0 var(--am-primary),
@@ -98,6 +103,10 @@
 
 /* Smaller engraving for headings set on paper or in tight spots. */
 .am-root .am-engraved-sm {
+  text-shadow: 1px 1px 0 var(--am-paper),
+    2px 2px 0 rgba(142, 28, 27, 0.7),
+    3px 3px 0 var(--am-paper),
+    4px 4px 0 rgba(142, 28, 27, 0.45);
   text-shadow:
     1px 1px 0 var(--am-paper),
     2px 2px 0 color-mix(in oklab, var(--am-primary) 70%, transparent),
@@ -109,6 +118,22 @@
 .am-root .am-paper {
   color: var(--am-ink);
   background-color: var(--am-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.16 0 0 0 0 0.07 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(
+      ellipse at 12% 8%,
+      rgba(146, 103, 61, 0.45),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 92% 96%,
+      rgba(146, 103, 61, 0.6),
+      transparent 46%
+    ),
+    radial-gradient(
+      ellipse at 70% 30%,
+      rgba(146, 103, 61, 0.18),
+      transparent 30%
+    );
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.26 0 0 0 0 0.16 0 0 0 0 0.07 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(
@@ -126,6 +151,9 @@
       color-mix(in oklab, var(--am-paper-stain) 18%, transparent),
       transparent 30%
     );
+  box-shadow: inset 0 0 70px rgba(146, 103, 61, 0.7),
+    inset 0 0 8px rgba(37, 22, 20, 0.5),
+    var(--am-shadow-deep);
   box-shadow:
     inset 0 0 70px color-mix(in oklab, var(--am-paper-stain) 70%, transparent),
     inset 0 0 8px color-mix(in oklab, var(--am-ink) 50%, transparent),
@@ -135,7 +163,18 @@
 /* Lined airmail paper: pale blue, ruled, with a red-and-blue chevron edge. */
 .am-root .am-airmail {
   color: var(--am-ink-blue);
+  background-color: #d8d9cb;
   background-color: color-mix(in oklab, var(--am-paper) 55%, oklch(0.93 0.03 240));
+  background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.35rem,
+      rgba(18, 55, 128, 0.28) 2.35rem calc(2.35rem + 1px)
+    ),
+    radial-gradient(
+      ellipse at 90% 95%,
+      rgba(146, 103, 61, 0.4),
+      transparent 45%
+    );
   background-image:
     repeating-linear-gradient(
       to bottom,
@@ -162,12 +201,20 @@
 /* Cream letter paper, cleaner than the archive stock. */
 .am-root .am-cream {
   color: var(--am-ink);
+  background-color: #eadfc2;
   background-color: color-mix(in oklab, var(--am-paper) 45%, oklch(0.96 0.03 92));
+  background-image: radial-gradient(
+    ellipse at 88% 94%,
+    rgba(146, 103, 61, 0.35),
+    transparent 45%
+  );
   background-image: radial-gradient(
     ellipse at 88% 94%,
     color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
     transparent 45%
   );
+  box-shadow: inset 0 0 50px rgba(146, 103, 61, 0.35),
+    var(--am-shadow-deep);
   box-shadow:
     inset 0 0 50px color-mix(in oklab, var(--am-paper-stain) 35%, transparent),
     var(--am-shadow-deep);
@@ -179,6 +226,7 @@
   font-size: 22px;
   line-height: 1.8;
   color: var(--am-ink);
+  text-shadow: 0 0 2px rgba(216, 201, 163, 0.75);
   text-shadow: 0 0 2px color-mix(in oklab, var(--am-paper) 75%, transparent);
 }
 
@@ -196,10 +244,12 @@
 }
 
 .am-root .am-shard-trigger:hover {
+  filter: drop-shadow(0 0 2px rgba(232, 224, 208, 0.24));
   filter: drop-shadow(0 0 2px color-mix(in oklab, var(--am-foreground) 24%, transparent));
 }
 
 .am-root .am-shard-trigger:focus-visible {
+  outline: 1px solid rgba(188, 162, 96, 0.45);
   outline: 1px solid color-mix(in oklab, var(--am-gold-bright) 45%, transparent);
   outline-offset: 2px;
 }
@@ -212,6 +262,11 @@ html[data-show-shards='true'] [data-shard-target] {
 }
 
 .am-root .am-daylight-glow {
+  background-image: radial-gradient(
+    ellipse 75% 32rem at 50% 0%,
+    rgba(226, 142, 58, 0.58),
+    transparent 75%
+  );
   background-image: radial-gradient(
     ellipse 75% 32rem at 50% 0%,
     color-mix(in oklab, var(--am-candle) 58%, transparent),
@@ -234,6 +289,11 @@ html[data-show-shards='true'] [data-shard-target] {
 .am-root .am-frame-void {
   background-image: radial-gradient(
     ellipse at 50% 35%,
+    #1b120c,
+    var(--am-abyss) 85%
+  );
+  background-image: radial-gradient(
+    ellipse at 50% 35%,
     color-mix(in oklab, var(--am-paper-stain) 22%, var(--am-abyss)),
     var(--am-abyss) 85%
   );
@@ -242,6 +302,7 @@ html[data-show-shards='true'] [data-shard-target] {
 
 /* The daylight ending's slow fade to white. */
 .am-root .am-to-white {
+  background-color: #ffffff;
   background-color: oklch(1 0 0);
   transition: opacity 1.5s ease;
 }
@@ -266,6 +327,14 @@ html[data-show-shards='true'] [data-shard-target] {
     135deg,
     var(--am-gold-bright) 0%,
     var(--am-gold) 28%,
+    #2d2313 52%,
+    var(--am-gold) 74%,
+    var(--am-gold-bright) 100%
+  );
+  background-image: linear-gradient(
+    135deg,
+    var(--am-gold-bright) 0%,
+    var(--am-gold) 28%,
     color-mix(in oklab, var(--am-gold) 45%, var(--am-abyss)) 52%,
     var(--am-gold) 74%,
     var(--am-gold-bright) 100%
@@ -278,9 +347,18 @@ html[data-show-shards='true'] [data-shard-target] {
   background-image: linear-gradient(
     180deg,
     var(--am-gold-bright) 0%,
+    #a68d52 55%,
+    var(--am-gold-bright) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    var(--am-gold-bright) 0%,
     color-mix(in oklab, var(--am-gold-bright) 72%, var(--am-gold)) 55%,
     var(--am-gold-bright) 100%
   );
+  box-shadow: inset 0 1px 0 rgba(232, 224, 208, 0.55),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.7);
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, var(--am-foreground) 55%, transparent),
     inset 0 -2px 3px oklch(0 0 0 / 0.35),
@@ -293,8 +371,17 @@ html[data-show-shards='true'] [data-shard-target] {
     circle at 34% 28%,
     var(--am-blood) 0%,
     var(--am-primary) 46%,
+    #48110f 100%
+  );
+  background-image: radial-gradient(
+    circle at 34% 28%,
+    var(--am-blood) 0%,
+    var(--am-primary) 46%,
     color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)) 100%
   );
+  box-shadow: inset 0 2px 3px rgba(232, 224, 208, 0.35),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.6);
   box-shadow:
     inset 0 2px 3px color-mix(in oklab, var(--am-foreground) 35%, transparent),
     inset 0 -6px 10px oklch(0 0 0 / 0.55),
@@ -303,6 +390,21 @@ html[data-show-shards='true'] [data-shard-target] {
 
 /* Faint candle glow at the screen edges. */
 .am-root .am-candle-glow {
+  background-image: radial-gradient(
+      ellipse 38% 60% at 0% 55%,
+      rgba(226, 142, 58, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 38% 60% at 100% 45%,
+      rgba(226, 142, 58, 0.17),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 30% at 50% 100%,
+      rgba(142, 28, 27, 0.22),
+      transparent 75%
+    );
   background-image:
     radial-gradient(
       ellipse 38% 60% at 0% 55%,
@@ -342,6 +444,13 @@ html[data-show-shards='true'] [data-shard-target] {
 
 .am-root .am-stone-floor {
   background-color: var(--am-abyss);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='72'%3E%3Cpath d='M0 1H320M0 37H320M1 0V36M161 36V72' fill='none' stroke='%23000' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to bottom,
+      #3f3934 0,
+      var(--am-stone) 5%,
+      var(--am-abyss) 100%
+    );
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='72'%3E%3Cpath d='M0 1H320M0 37H320M1 0V36M161 36V72' fill='none' stroke='%23000' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
     linear-gradient(
@@ -350,11 +459,27 @@ html[data-show-shards='true'] [data-shard-target] {
       var(--am-stone) 5%,
       var(--am-abyss) 100%
     );
+  box-shadow: inset 0 14px 22px -10px rgba(0, 0, 0, 0.9);
   box-shadow: inset 0 14px 22px -10px oklch(0 0 0 / 0.9);
 }
 
 /* Low fog drifting across the floor. */
 .am-root .am-fog {
+  background-image: radial-gradient(
+      ellipse 30% 50% at 20% 75%,
+      rgba(232, 224, 208, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36% 45% at 58% 85%,
+      rgba(232, 224, 208, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 28% 55% at 92% 70%,
+      rgba(232, 224, 208, 0.22),
+      transparent 70%
+    );
   background-image:
     radial-gradient(
       ellipse 30% 50% at 20% 75%,
@@ -384,6 +509,12 @@ html[data-show-shards='true'] [data-shard-target] {
 .am-root .am-light-flood {
   background-image: radial-gradient(
     ellipse 95% 75% at 50% 28%,
+    rgba(226, 142, 58, 0.46),
+    rgba(188, 162, 96, 0.16) 60%,
+    transparent 100%
+  );
+  background-image: radial-gradient(
+    ellipse 95% 75% at 50% 28%,
     color-mix(in oklab, var(--am-candle) 46%, transparent),
     color-mix(in oklab, var(--am-gold-bright) 16%, transparent) 60%,
     transparent 100%
@@ -396,6 +527,7 @@ html[data-show-shards='true'] [data-shard-target] {
  */
 .am-root .am-flood-flash {
   opacity: 0;
+  background-color: #432a15;
   background-color: color-mix(in oklab, var(--am-candle) 35%, var(--am-abyss));
   animation: am-flood-flash 3.2s ease-in-out 1.8s both;
 }
@@ -404,14 +536,27 @@ html[data-show-shards='true'] [data-shard-target] {
   border-color: var(--am-gold);
   background-image: linear-gradient(
     90deg,
+    #260908,
+    #110505 50%,
+    #260908
+  );
+  background-image: linear-gradient(
+    90deg,
     color-mix(in oklab, var(--am-primary) 30%, var(--am-abyss)),
     color-mix(in oklab, var(--am-primary) 14%, var(--am-abyss)) 50%,
     color-mix(in oklab, var(--am-primary) 30%, var(--am-abyss))
   );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
   box-shadow: inset 0 0 18px oklch(0 0 0 / 0.8);
 }
 
 .am-root .am-door-light {
+  background-image: radial-gradient(
+    ellipse at 50% 60%,
+    var(--am-foreground),
+    var(--am-candle) 55%,
+    #4e3118 100%
+  );
   background-image: radial-gradient(
     ellipse at 50% 60%,
     var(--am-foreground),
@@ -433,17 +578,27 @@ html[data-show-shards='true'] [data-shard-target] {
   text-transform: uppercase;
   text-align: center;
   color: var(--am-foreground);
+  border: 1px solid rgba(188, 162, 96, 0.7);
   border: 1px solid color-mix(in oklab, var(--am-gold-bright) 70%, transparent);
   border-radius: 2px;
+  background-image: linear-gradient(
+    180deg,
+    #981c1c,
+    #5f1514
+  );
   background-image: linear-gradient(
     180deg,
     color-mix(in oklab, var(--am-primary) 85%, var(--am-blood)),
     color-mix(in oklab, var(--am-primary) 70%, var(--am-abyss))
   );
+  box-shadow: inset 0 0 0 3px #48110f,
+    inset 0 0 0 4px rgba(188, 162, 96, 0.45),
+    0 12px 30px -12px rgba(212, 22, 30, 0.7);
   box-shadow:
     inset 0 0 0 3px color-mix(in oklab, var(--am-primary) 55%, var(--am-abyss)),
     inset 0 0 0 4px color-mix(in oklab, var(--am-gold-bright) 45%, transparent),
     0 12px 30px -12px color-mix(in oklab, var(--am-blood) 70%, transparent);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
   text-shadow: 0 1px 0 oklch(0 0 0 / 0.6);
   transition: filter 0.2s ease;
 }
@@ -464,6 +619,12 @@ html[data-show-shards='true'] [data-shard-target] {
 .am-root .am-scene-calm {
   background-image: radial-gradient(
     ellipse 40% 80% at 50% 50%,
+    rgba(11, 7, 8, 0.85),
+    rgba(11, 7, 8, 0.4) 65%,
+    transparent 100%
+  );
+  background-image: radial-gradient(
+    ellipse 40% 80% at 50% 50%,
     color-mix(in oklab, var(--am-background) 85%, transparent),
     color-mix(in oklab, var(--am-background) 40%, transparent) 65%,
     transparent 100%
@@ -473,7 +634,11 @@ html[data-show-shards='true'] [data-shard-target] {
 /* A dark card for an object to examine. */
 .am-root .am-exhibit {
   border: 1px solid var(--am-border);
+  background-color: rgba(22, 14, 15, 0.88);
   background-color: color-mix(in oklab, var(--am-card) 88%, transparent);
+  box-shadow: inset 0 0 0 4px rgba(3, 2, 2, 0.8),
+    inset 0 0 0 5px rgba(110, 90, 46, 0.45),
+    var(--am-shadow-deep);
   box-shadow:
     inset 0 0 0 4px color-mix(in oklab, var(--am-abyss) 80%, transparent),
     inset 0 0 0 5px color-mix(in oklab, var(--am-gold) 45%, transparent),
@@ -482,6 +647,19 @@ html[data-show-shards='true'] [data-shard-target] {
 
 /* Square gilded picture frame. */
 .am-root .am-gilt {
+  background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0 5px,
+      rgba(3, 2, 2, 0.3) 5px 6px
+    ),
+    linear-gradient(
+      135deg,
+      var(--am-gold-bright) 0%,
+      var(--am-gold) 30%,
+      #322816 52%,
+      var(--am-gold) 72%,
+      var(--am-gold-bright) 100%
+    );
   background-image:
     repeating-linear-gradient(
       45deg,
@@ -496,6 +674,10 @@ html[data-show-shards='true'] [data-shard-target] {
       var(--am-gold) 72%,
       var(--am-gold-bright) 100%
     );
+  box-shadow: inset 0 2px 0 rgba(232, 224, 208, 0.45),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 6px rgba(3, 2, 2, 0.35),
+    var(--am-shadow-deep);
   box-shadow:
     inset 0 2px 0 color-mix(in oklab, var(--am-foreground) 45%, transparent),
     inset 0 -3px 5px oklch(0 0 0 / 0.55),
@@ -505,6 +687,21 @@ html[data-show-shards='true'] [data-shard-target] {
 
 /* Faint smoke rising through the page. */
 .am-root .am-smoke {
+  background-image: radial-gradient(
+      ellipse 18% 40% at 14% 60%,
+      rgba(232, 224, 208, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 16% 45% at 86% 40%,
+      rgba(232, 224, 208, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 30% 30% at 55% 85%,
+      rgba(232, 224, 208, 0.05),
+      transparent 70%
+    );
   background-image:
     radial-gradient(
       ellipse 18% 40% at 14% 60%,
@@ -616,19 +813,20 @@ html[data-show-shards='true'] [data-shard-target] {
 /* Morning variant: overrides only these tokens. */
 .am-root.am-morning {
   color-scheme: light;
-  --am-background: oklch(0.973 0.009 85);
-  --am-foreground: oklch(0.235 0.014 55);
-  --am-card: oklch(0.99 0.004 91.5);
-  --am-muted: oklch(0.94 0.01 91.5);
-  --am-muted-foreground: oklch(0.43 0.02 65);
-  --am-border: oklch(0.84 0.025 80);
-  --am-gold: oklch(0.72 0.09 87.9);
-  --am-gold-bright: oklch(0.62 0.08 85);
-  --am-candle: oklch(0.93 0.07 92);
+  --am-background: #f9f6ef;
+  --am-foreground: #231c18;
+  --am-card: #fdfcf9;
+  --am-muted: #edebe4;
+  --am-muted-foreground: #584e45;
+  --am-border: #d3c9b9;
+  --am-gold: #bca260;
+  --am-gold-bright: #9c834b;
+  --am-candle: #f9e7b3;
 }
 
 /* Dark page background so overscroll never shows ivory. */
 body.am-body {
+  background: #0b0708;
   background: oklch(0.135 0.008 359.9);
 }
 
@@ -674,5 +872,90 @@ body.am-body {
   .am-root .am-to-white,
   .am-root .am-shard-trigger {
     transition: none;
+  }
+}
+
+/*
+ * Modern colour tokens (Requirement 14.5). The base blocks above hold plain hex or rgba
+ * values for browsers without oklch(). Browsers that support oklch() take these instead.
+ */
+@supports (color: oklch(0 0 0)) {
+  .am-root {
+  
+  --am-background: oklch(0.135 0.008 359.9);
+  
+  --am-foreground: oklch(0.909 0.023 84.6);
+  
+  --am-card: oklch(0.175 0.014 10.2);
+  
+  --am-card-foreground: oklch(0.909 0.023 84.6);
+  
+  --am-muted: oklch(0.239 0.026 15);
+  
+  --am-muted-foreground: oklch(0.74 0.03 82);
+  
+  --am-border: oklch(0.477 0.067 85.4 / 45%);
+  
+  --am-primary: oklch(0.423 0.15 26.6);
+  
+  --am-blood: oklch(0.554 0.217 27);
+  
+  --am-blood-text: oklch(0.68 0.18 25);
+  
+  --am-gold: oklch(0.477 0.067 85.4);
+  
+  --am-gold-bright: oklch(0.72 0.09 87.9);
+  
+  --am-paper: oklch(0.839 0.053 89);
+  
+  --am-paper-stain: oklch(0.55 0.08 65);
+  
+  --am-ink: oklch(0.22 0.025 30);
+  
+  --am-candle: oklch(0.72 0.14 62);
+  
+  --am-abyss: oklch(0.09 0.005 0);
+  
+  --am-stone: oklch(0.21 0.01 55);
+  
+  --am-ink-blue: oklch(0.36 0.13 262);
+  
+  --am-biro: oklch(0.4 0.15 255);
+  
+  --am-glass-ruby: oklch(0.58 0.23 25);
+  
+  --am-glass-amber: oklch(0.8 0.16 78);
+  
+  --am-glass-emerald: oklch(0.66 0.17 155);
+  
+  --am-glass-sapphire: oklch(0.55 0.19 258);
+  
+  --am-glass-violet: oklch(0.55 0.2 305);
+  
+  --am-glass-rose: oklch(0.7 0.17 5);
+  
+
+  --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
+  }
+
+  .am-root.am-morning {
+  
+  --am-background: oklch(0.973 0.009 85);
+  
+  --am-foreground: oklch(0.235 0.014 55);
+  
+  --am-card: oklch(0.99 0.004 91.5);
+  
+  --am-muted: oklch(0.94 0.01 91.5);
+  
+  --am-muted-foreground: oklch(0.43 0.02 65);
+  
+  --am-border: oklch(0.84 0.025 80);
+  
+  --am-gold: oklch(0.72 0.09 87.9);
+  
+  --am-gold-bright: oklch(0.62 0.08 85);
+  
+  --am-candle: oklch(0.93 0.07 92);
   }
 }

@@ -55,6 +55,7 @@
   font-family: var(--am-font-copper);
   font-size: 1.9rem;
   line-height: 1.4;
+  color: rgba(232, 224, 208, 0.18);
   color: color-mix(in oklab, var(--am-bone, #e8e0d0) 18%, transparent);
   -webkit-text-stroke: 0.8px var(--am-bone, #e8e0d0);
   paint-order: stroke fill;

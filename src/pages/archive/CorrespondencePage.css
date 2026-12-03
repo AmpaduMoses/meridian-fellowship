@@ -91,6 +91,7 @@
   margin: 0;
   font-family: var(--am-font-label);
   font-size: 1rem;
+  color: rgba(37, 22, 20, 0.7);
   color: color-mix(in oklab, var(--am-ink) 70%, transparent);
 }
 
@@ -112,14 +113,18 @@
   font-family: var(--am-font-label);
   font-size: 1rem;
   font-weight: 400;
+  color: rgba(37, 22, 20, 0.7);
   color: color-mix(in oklab, var(--am-ink) 70%, transparent);
+  border-top: 2px solid rgba(37, 22, 20, 0.6);
   border-top: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
+  border-bottom: 2px solid rgba(37, 22, 20, 0.6);
   border-bottom: 2px solid color-mix(in oklab, var(--am-ink) 60%, transparent);
 }
 
 .am-root .am-corr__table td {
   padding: 0.75rem 0.5rem;
   vertical-align: top;
+  border-bottom: 1px solid rgba(37, 22, 20, 0.3);
   border-bottom: 1px solid color-mix(in oklab, var(--am-ink) 30%, transparent);
 }
 
@@ -141,6 +146,7 @@
   display: block;
   height: 0.75rem;
   border-radius: 999px;
+  background: rgba(37, 22, 20, 0.45);
   background: color-mix(in oklab, var(--am-ink) 45%, transparent);
   filter: blur(1.5px);
 }
@@ -176,6 +182,7 @@
   align-items: center;
   padding-bottom: 1.25rem;
   text-align: center;
+  border-bottom: 1px solid rgba(37, 22, 20, 0.4);
   border-bottom: 1px solid color-mix(in oklab, var(--am-ink) 40%, transparent);
 }
 
@@ -195,6 +202,7 @@
   margin: 0;
   font-family: var(--am-font-label);
   font-size: 1rem;
+  color: rgba(37, 22, 20, 0.75);
   color: color-mix(in oklab, var(--am-ink) 75%, transparent);
 }
 
@@ -267,6 +275,7 @@
 
 .am-root .am-corr__cover {
   padding: 1rem;
+  background: #3a0e0d;
   background: color-mix(in oklab, var(--am-primary) 45%, var(--am-abyss));
   border-radius: 0.25rem;
   box-shadow: var(--am-shadow-deep);
@@ -445,6 +454,7 @@
 
 .am-root .am-corr__wax-sigil {
   height: 2rem;
+  color: rgba(232, 224, 208, 0.85);
   color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
 }
 

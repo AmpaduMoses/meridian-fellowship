@@ -16,6 +16,7 @@
   transform: rotate(-0.5deg);
 }
 .am-root .am-kept__border {
+  border: 4px double rgba(37, 22, 20, 0.7);
   border: 4px double color-mix(in oklch, var(--am-ink) 70%, transparent);
   padding: 3rem 1.5rem;
   color: var(--am-ink);
@@ -34,6 +35,7 @@
 .am-root .am-kept__label {
   font-family: var(--am-font-label);
   font-size: 1rem;
+  color: rgba(37, 22, 20, 0.8);
   color: color-mix(in oklch, var(--am-ink) 80%, transparent);
   margin: 0;
 }
@@ -79,6 +81,7 @@
   gap: 1.5rem;
   margin-top: 3rem;
   padding-top: 2rem;
+  border-top: 1px solid rgba(37, 22, 20, 0.4);
   border-top: 1px solid color-mix(in oklch, var(--am-ink) 40%, transparent);
   text-align: left;
 }
@@ -104,6 +107,7 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
+  background: #ffffff;
   background: oklch(1 0 0);
   opacity: 0;
   transition-property: opacity;

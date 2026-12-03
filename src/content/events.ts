@@ -22,8 +22,8 @@ export const EVENTS: readonly EventContent[] = [
     weekday: 0,
     time: '10:00 to 11:30',
     line: 'O come, let us worship and bow down. (Psalm 95:6)',
-    image: '/images/congregation-light.webp',
-    imageAlt: 'A congregation gathered for Sunday worship',
+    image: '/images/event-sunday.webp',
+    imageAlt: 'Empty pews in morning sunlight, with an open hymnal and a folded card reserving one seat',
   },
   {
     id: 'choir',
@@ -40,8 +40,8 @@ export const EVENTS: readonly EventContent[] = [
     weekday: 6,
     time: '18:00 to 21:00',
     line: 'Come for dinner. Just once.',
-    image: '/images/life-prayer-field.webp',
-    imageAlt: 'Young people at prayer in a field',
+    image: '/images/event-youth.webp',
+    imageAlt: 'A long dinner table set in the church basement under string lights, with a high-backed chair at its head',
   },
   {
     id: 'vigil',

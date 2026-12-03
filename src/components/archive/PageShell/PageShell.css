@@ -90,12 +90,22 @@
   height: 100%;
   background-image: radial-gradient(
     ellipse 90% 70% at 50% 0%,
+    #1b0706,
+    var(--am-abyss) 80%
+  );
+  background-image: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
     color-mix(in oklab, var(--am-primary) 22%, var(--am-abyss)),
     var(--am-abyss) 80%
   );
 }
 
 .am-root .am-scene--rise .am-scene__placeholder {
+  background-image: radial-gradient(
+    ellipse 90% 70% at 50% 100%,
+    #1b0706,
+    var(--am-abyss) 80%
+  );
   background-image: radial-gradient(
     ellipse 90% 70% at 50% 100%,
     color-mix(in oklab, var(--am-primary) 22%, var(--am-abyss)),
@@ -123,8 +133,10 @@
   color: var(--am-gold-bright);
   text-decoration: none;
   cursor: pointer;
+  border: 1px solid rgba(188, 162, 96, 0.6);
   border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
   border-radius: 2px;
+  background-color: rgba(3, 2, 2, 0.88);
   background-color: color-mix(in oklab, var(--am-abyss) 88%, transparent);
 }
 
@@ -159,8 +171,10 @@
   padding: 1rem;
   text-align: center;
   color: var(--am-foreground);
+  border: 1px solid rgba(188, 162, 96, 0.6);
   border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
   border-radius: 2px;
+  background-color: rgba(3, 2, 2, 0.96);
   background-color: color-mix(in oklab, var(--am-abyss) 96%, transparent);
 }
 
@@ -179,6 +193,7 @@
   font-family: var(--am-font-type);
   color: var(--am-foreground);
   cursor: pointer;
+  border: 1px solid rgba(188, 162, 96, 0.6);
   border: 1px solid color-mix(in oklab, var(--am-gold-bright) 60%, transparent);
   border-radius: 2px;
   background: transparent;
@@ -230,6 +245,7 @@
 .am-root .am-header {
   position: relative;
   z-index: 20;
+  background-color: rgba(11, 7, 8, 0.75);
   background-color: color-mix(in oklab, var(--am-background) 75%, transparent);
   backdrop-filter: blur(4px);
 }
@@ -269,6 +285,7 @@
 
 .am-root .am-nav__link,
 .am-root .am-footer__link {
+  color: rgba(232, 224, 208, 0.9);
   color: color-mix(in oklab, var(--am-foreground) 90%, transparent);
   text-decoration: none;
   padding: 0.25rem 0;
@@ -312,6 +329,7 @@
 .am-root .am-mote {
   position: absolute;
   border-radius: 9999px;
+  background-color: rgba(226, 142, 58, 0.7);
   background-color: color-mix(in oklab, var(--am-candle) 70%, transparent);
 }
 
@@ -356,6 +374,7 @@
 .am-root .am-footer__address {
   margin-top: 1.75rem;
   font-size: 1rem;
+  color: rgba(232, 224, 208, 0.85);
   color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
 }
 
@@ -428,6 +447,7 @@
   font-family: var(--am-font-type);
   font-size: 1rem;
   line-height: 1.6;
+  color: rgba(232, 224, 208, 0.85);
   color: color-mix(in oklab, var(--am-foreground) 85%, transparent);
 }
 
