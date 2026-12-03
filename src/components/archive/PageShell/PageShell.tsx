@@ -1,9 +1,14 @@
+import { useCallback, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { cx } from '../../../features/archive/cx'
-import { A11Y_LABELS, ALL_ROOMS, FOOTER, NAV_ITEMS } from '../../../content/archive/shell'
+import { MARTHA_PAGE_COPY } from '../../../content/archive/marthaClues'
+import { A11Y_LABELS, ALL_ROOMS, FOOTER, NAV_ITEMS, withOpenState } from '../../../content/archive/shell'
+import { windowProgress } from '../../../features/archive/rules/shatteredWindow'
 import { DiamondRule, GoldRule } from '../Ornaments'
+import { MarthaPage } from '../Shards/MarthaPage'
 import { ShardCounter } from '../Shards/ShardCounter'
+import { useShards } from '../Shards/ShardsContext'
 import { Brand } from './Brand'
 import { EscapeControl } from './EscapeControl'
 import { Scene } from './Scene'
@@ -29,6 +34,21 @@ export interface PageShellProps {
 }
 
 export function PageShell({ children, scene, morning = false }: PageShellProps) {
+  const { found } = useShards()
+  const [marthaOpen, setMarthaOpen] = useState(false)
+  const counterRef = useRef<HTMLButtonElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const openMartha = useCallback((opener: HTMLElement) => {
+    openerRef.current = opener
+    setMarthaOpen(true)
+  }, [])
+  const closeMartha = useCallback(() => {
+    setMarthaOpen(false)
+    openerRef.current?.focus()
+  }, [])
+  const allShardsFound = windowProgress(found).restored
+  const navItems = withOpenState(NAV_ITEMS, allShardsFound)
+  const allRooms = withOpenState(ALL_ROOMS, allShardsFound)
   return (
     <div className={cx('am-root', 'am-shell', morning && 'am-morning')}>
       <a href={`#${MAIN_ID}`} className="am-skip-link">
@@ -40,15 +60,21 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
           <div className="am-header__inner">
             <Brand />
             <nav aria-label={A11Y_LABELS.mainNav} className="am-nav">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) => cx('am-nav__link', isActive && 'am-nav__link--active')}
-                >
-                  {item.title}
-                </NavLink>
-              ))}
+              {navItems.map((item) =>
+                item.isOpen === false ? (
+                  <span key={item.to} className="am-nav__link am-nav__link--sealed" aria-disabled="true">
+                    {item.title} (sealed)
+                  </span>
+                ) : (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) => cx('am-nav__link', isActive && 'am-nav__link--active')}
+                  >
+                    {item.title}
+                  </NavLink>
+                ),
+              )}
             </nav>
           </div>
           <DiamondRule className="am-header__rule" />
@@ -67,7 +93,11 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
 
       {!morning && (
         <>
-          <ShardCounter />
+          <ShardCounter ref={counterRef} onOpen={() => counterRef.current && openMartha(counterRef.current)} />
+          <button type="button" className="am-martha-tab" onClick={(e) => openMartha(e.currentTarget)}>
+            {MARTHA_PAGE_COPY.tabLabel}
+          </button>
+          {marthaOpen && <MarthaPage onClose={closeMartha} />}
           <div className="am-candle-glow am-overlay" aria-hidden="true" />
           <div className="am-smoke am-overlay" aria-hidden="true" />
           <div className="am-overlay am-overlay--clip" aria-hidden="true">
@@ -102,18 +132,24 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
                   <p className="am-footer__schedule">{FOOTER.schedule}</p>
                 </div>
                 <nav aria-label={A11Y_LABELS.allRoomsNav} className="am-footer__rooms">
-                  {ALL_ROOMS.map((room) => (
-                    <NavLink
-                      key={room.to}
-                      to={room.to}
-                      end
-                      className={({ isActive }) =>
-                        cx('am-footer__link', isActive && 'am-footer__link--active')
-                      }
-                    >
-                      {room.title}
-                    </NavLink>
-                  ))}
+                  {allRooms.map((room) =>
+                    room.isOpen === false ? (
+                      <span key={room.to} className="am-footer__link am-footer__link--sealed" aria-disabled="true">
+                        {room.title} (sealed)
+                      </span>
+                    ) : (
+                      <NavLink
+                        key={room.to}
+                        to={room.to}
+                        end
+                        className={({ isActive }) =>
+                          cx('am-footer__link', isActive && 'am-footer__link--active')
+                        }
+                      >
+                        {room.title}
+                      </NavLink>
+                    ),
+                  )}
                 </nav>
                 <p className="am-footer__disclaimer">{FOOTER.disclaimer}</p>
               </div>
@@ -133,3 +169,4 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
     </div>
   )
 }
+

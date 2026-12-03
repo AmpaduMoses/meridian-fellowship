@@ -40,3 +40,45 @@
     transition: none;
   }
 }
+
+/* Opener controls: the counter becomes a button; the tab sits to its left. */
+.am-shard-counter__button,
+.am-martha-tab {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.am-shard-counter__button:focus-visible,
+.am-martha-tab:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 3px;
+}
+
+.am-martha-tab {
+  position: fixed;
+  right: 9rem;
+  bottom: 1rem;
+  z-index: 40;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--am-font-label);
+  font-size: 0.85rem;
+  color: var(--am-gold-bright);
+  background: color-mix(in oklab, var(--am-background) 85%, transparent);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius);
+}
+
+@media (max-width: 30rem) {
+  .am-martha-tab {
+    right: 7rem;
+    bottom: 3.2rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}

@@ -208,7 +208,6 @@
   max-width: 40%;
   pointer-events: none;
   user-select: none;
-  animation: none;
   transition: none;
   z-index: 0;
 }

@@ -24,7 +24,7 @@ import { UNRECORDED_NAME, formatJoinedAt } from '../../features/archive/rules/me
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import './ArchivesPage.css'
 
-const SEALED = FILES.slice(1)
+const SEALED = FILES
 /** The member register exhibit, which carries the "register" blood preset. */
 const REGISTER_TITLE = 'The roll of members'
 

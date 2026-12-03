@@ -76,7 +76,7 @@ The seven Lightbearers are the inner circle, but they don't run the church alone
 - The 1958 river-baptism photo: more people go under the water than come up.
 - The 1931 register page with names marked "Departed" before their disappearance dates.
 - The 1906 Calloway farm on an old map of the church grounds, under the foundation.
-- His shadow falls toward the light in every portrait on The Shepherds page.
+- He has worn a cross at his throat in every face: the cross at Elias's neck in the last portrait on The Shepherds page.
 - The wounds that trace back to him: Earl's fire, and Ruth, the bait that brought Tosin. Lucia is the one he never needed to break; the twins found him. The player can connect them by reading every Lore file.
 
 ## Deacon Oluwatosin "Tosin" Akintola · The Hand of the Shepherd

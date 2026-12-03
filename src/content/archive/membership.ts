@@ -3,6 +3,7 @@
  * run (e.g. "not required.") in red. The only input is a made-up full name.
  */
 
+import { fileLabel } from './lore'
 import { MOTTO } from './motto'
 
 export interface MembershipListLine {
@@ -34,7 +35,7 @@ export const membershipContent: MembershipContent = {
   metaTitle: 'Member No. 114204',
   metaDescription:
     "File IX. A membership card bearing the visitor's full name and the time recorded by their own device. Leaves: never.",
-  eyebrow: 'File IX · Membership',
+  eyebrow: `${fileLabel('/antimeridian/membership')} · Membership`,
   title: 'Your Card',
   intro: 'Issued the moment you joined. It cannot be lost, lent or handed back.',
   nameLabel: 'Full name',

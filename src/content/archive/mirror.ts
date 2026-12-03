@@ -22,7 +22,7 @@ export const LIGHTS: readonly MirrorLight[] = [
 ]
 
 export const MIRROR_HEADING = {
-  eyebrow: 'File VIII \u00B7 Final test',
+  eyebrow: 'Final test',
   title: 'The Mirror Room',
   intro: 'Make the sign of the cross, the true way.',
 } as const
@@ -44,7 +44,11 @@ export const MIRROR_COPY = {
   /** Live-region text after four touches that match neither ending. */
   nothingAnswers: 'Nothing answers. That was not a sign.',
   /** Visible label for the reset control. */
-  reset: 'Lower your hand and begin again',
+  reset: 'Start again',
+  /** Instruction line shown above the mirror. */
+  instruction: 'Touch your forehead, your chest, your left shoulder, then your right.',
+  /** Control in click mode that switches to the camera and starts it. */
+  useCamera: 'Use my camera after all',
 } as const
 
 /** Live-region progress text, e.g. "2 of 4". */

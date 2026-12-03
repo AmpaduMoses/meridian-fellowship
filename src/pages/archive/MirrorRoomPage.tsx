@@ -5,6 +5,7 @@ import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import {
   LIGHTS,
+  MIRROR_BEGIN_AGAIN,
   MIRROR_COPY,
   MIRROR_HEADING,
   touchProgress,
@@ -17,19 +18,33 @@ import { usePageMeta } from '../../features/archive/usePageMeta'
 import { setBound } from '../../features/registration/storage'
 import './MirrorRoomPage.css'
 
+type MirrorMode = 'camera' | 'click'
+
 export default function MirrorRoomPage() {
   usePageMeta(MIRROR_HEADING.title, MIRROR_COPY.description)
   const navigate = useNavigate()
   // addTouch is the single entry point; a MirrorCamera appends through it too.
-  const { touches, outcome, addTouch, setSequence, reset } = useMirrorTouches()
+  const { touches, outcome, addTouch, setSequence, reset, undoLast } = useMirrorTouches()
   // Camera first: the lights are locked until the camera fails or the player opts out.
-  const [manual, setManual] = useState(false)
+  const [mode, setMode] = useState<MirrorMode>('camera')
+  const [autoBegin, setAutoBegin] = useState(false)
+  const [resetNote, setResetNote] = useState(false)
   const [preview, setPreview] = useState<readonly Touch[]>([])
-  const unlock = useCallback(() => setManual(true), [])
+  const toClick = useCallback(() => {
+    setAutoBegin(false)
+    setPreview([])
+    setMode('click')
+  }, [])
+  const toCamera = useCallback(() => {
+    setAutoBegin(true)
+    setMode('camera')
+  }, [])
   const resetAll = useCallback(() => {
     setPreview([])
     reset()
+    setResetNote(true)
   }, [reset])
+  const manual = mode === 'click'
   const shown = touches.length > 0 ? touches : preview
 
   useEffect(() => {
@@ -54,6 +69,8 @@ export default function MirrorRoomPage() {
           {MIRROR_HEADING.intro}
         </PageHeading>
 
+        <p className="am-mirror__instruction">{MIRROR_COPY.instruction}</p>
+
         <div className="am-mirror__frame am-brass">
           <div className="am-mirror__inner">
             <div className="am-mirror__rim am-brass">
@@ -72,7 +89,11 @@ export default function MirrorRoomPage() {
                       aria-disabled={!manual}
                       aria-pressed={lit}
                       aria-label={lit ? `${light.label}, touch ${order + 1}` : light.label}
-                      onClick={() => addTouch(light.touch)}
+                      onClick={() => {
+                        setResetNote(false)
+                        if (lit) undoLast(light.touch)
+                        else addTouch(light.touch)
+                      }}
                     >
                       <span
                         className={`am-mirror__dot${lit ? ' is-lit' : ' am-shard'}`}
@@ -95,23 +116,33 @@ export default function MirrorRoomPage() {
         <p className="am-mirror__no-camera">
           {manual ? MIRROR_COPY.noCamera : MIRROR_COPY.cameraFirst}
         </p>
+        {mode === 'camera' && (
         <MirrorCamera
           onSequence={setSequence}
           complete={touches.length >= 4}
           onProgress={setPreview}
-          onUnavailable={unlock}
+          onUnavailable={toClick}
+          autoBegin={autoBegin}
         />
-        {!manual && (
-          <button type="button" className="am-mirror__reset" onClick={unlock}>
+        )}
+        {mode === 'camera' ? (
+          <button type="button" className="am-mirror__reset" onClick={toClick}>
             {MIRROR_COPY.noCameraLink}
+          </button>
+        ) : (
+          <button type="button" className="am-mirror__reset" onClick={toCamera}>
+            {MIRROR_COPY.useCamera}
           </button>
         )}
 
         <p className="am-mirror__status" aria-live="polite">
           {status}
         </p>
+        <p className="am-mirror__status" aria-live="polite">
+          {resetNote && touches.length === 0 ? MIRROR_BEGIN_AGAIN : ''}
+        </p>
 
-        {touches.length > 0 && (
+        {manual && (
           <button type="button" className="am-mirror__reset" onClick={resetAll}>
             {MIRROR_COPY.reset}
           </button>

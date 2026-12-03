@@ -170,7 +170,8 @@ describe('the bound ending', () => {
     setProgress('riteDone')
     const { container } = renderArchive('/antimeridian/kept')
     const button = await screen.findByRole('button', { name: 'Return to your seat' }, { timeout: 15000 })
-    expect(isBound()).toBe(true)
+    // setBound runs in a passive effect, which can flush after the button appears under fake timers.
+    await vi.waitFor(() => expect(isBound()).toBe(true))
     expect(window.sessionStorage.getItem('meridian.bound')).toBe('true')
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     await user.click(button)

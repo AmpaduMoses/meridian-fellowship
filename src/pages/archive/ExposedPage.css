@@ -7,6 +7,15 @@
 .am-root .am-exposed__wall {
   position: relative;
   margin-top: 4rem;
+  padding: 1.5rem;
+  border: 6px solid #2a1a10;
+  background-color: #3a2718;
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.5 0.06 60 / 0.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 60%, oklch(0.2 0.04 50 / 0.45) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 45% 85%, oklch(0.55 0.05 70 / 0.3) 0 1px, transparent 1.5px);
+  background-size: 23px 23px, 31px 31px, 17px 17px;
+  box-shadow: inset 0 0 60px oklch(0 0 0 / 0.6);
 }
 
 .am-root .am-exposed__threads {
@@ -21,7 +30,8 @@
   list-style: none;
 }
 
-@media (min-width: 640px) {
+/* Below about 700px the clues stack in one column and the threads stay hidden. */
+@media (min-width: 700px) {
   .am-root .am-exposed__list {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -119,7 +129,7 @@
   height: 2.5rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 700px) {
   .am-root .am-exposed__knot-item {
     grid-column: 1 / -1;
   }
@@ -140,6 +150,134 @@
   stroke-width: 2;
 }
 
+/* A faint glint on hover only. No resting highlight, no animation. */
+.am-root .am-exposed__knot:hover .am-exposed__knot-icon {
+  filter: drop-shadow(0 0 3px oklch(0.85 0.1 85 / 0.6));
+}
+
+.am-root .am-exposed__knot:focus-visible {
+  outline: 3px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Clipping extras: pencil date, marker circle, sticky note, pinned photo. */
+.am-root .am-exposed__clipping {
+  position: relative;
+}
+
+.am-root .am-exposed__pencil {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--am-font-type);
+  font-size: 11px;
+  color: #4a4a4a;
+  transform: rotate(-2deg);
+}
+
+.am-root .am-exposed__circle {
+  position: absolute;
+  top: 1.5rem;
+  left: 8%;
+  width: 84%;
+  height: auto;
+  fill: none;
+  stroke: #c1121f;
+  stroke-width: 2.5;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.am-root .am-exposed__sticky {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.75rem;
+  z-index: 12;
+  max-width: 7rem;
+  padding: 0.5rem 0.625rem;
+  background: #f1dc7a;
+  color: #2b2b2b;
+  font-family: var(--am-font-type);
+  font-size: 11px;
+  line-height: 1.3;
+  box-shadow: 0 3px 6px oklch(0 0 0 / 0.5);
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+
+.am-root .am-exposed__photo {
+  position: absolute;
+  left: -0.5rem;
+  bottom: -0.75rem;
+  z-index: 11;
+  width: 38%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 4px solid #f3efe4;
+  box-shadow: 0 3px 6px oklch(0 0 0 / 0.5);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.am-root .am-exposed__scrap,
+.am-root .am-exposed__map {
+  display: block;
+  width: 100%;
+  padding: 1.5rem 0.75rem 0.75rem;
+  border: 0;
+  border-radius: 2px;
+  font-family: var(--am-font-type);
+  color: #2b2b2b;
+  text-align: left;
+  cursor: pointer;
+}
+
+.am-root .am-exposed__scrap:focus-visible,
+.am-root .am-exposed__map:focus-visible {
+  outline: 3px solid var(--am-gold-bright);
+  outline-offset: 2px;
+}
+
+.am-root .am-exposed__scrap-year,
+.am-root .am-exposed__map-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.am-root .am-exposed__scrap-lines {
+  display: block;
+  height: 2.25rem;
+  margin-top: 0.5rem;
+  background: repeating-linear-gradient(to bottom, #555 0 1px, transparent 1px 0.75rem);
+  opacity: 0.5;
+}
+
+.am-root .am-exposed__map-field {
+  position: relative;
+  display: block;
+  height: 5rem;
+  margin-top: 0.5rem;
+  border: 1px dashed #6b5a3a;
+  background: #e6d9b8;
+}
+
+.am-root .am-exposed__map-pin {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  background: #b3141b;
+}
+
+.am-root .am-exposed__thread--red {
+  stroke: var(--am-blood);
+}
+
+.am-root .am-exposed__thread--black {
+  stroke: #0a0a0a;
+}
+
 @media (min-width: 1024px) {
   .am-root .am-exposed__wall {
     aspect-ratio: 4 / 5;
@@ -156,7 +294,6 @@
   }
 
   .am-root .am-exposed__thread {
-    stroke: var(--am-blood);
     stroke-width: 2;
     filter: drop-shadow(0 2px 2px oklch(0 0 0 / 0.8));
   }

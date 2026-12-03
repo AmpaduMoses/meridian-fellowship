@@ -2,6 +2,7 @@
  * Copy for the Rituals page, File III (Requirement 14). Strings are taken
  * character for character from the reference rituals.tsx.
  */
+import { fileLabel } from './lore';
 
 export interface Instrument {
   readonly name: string;
@@ -23,28 +24,28 @@ export const instruments: readonly Instrument[] = [
     numeral: 'I',
     use: 'Passed to the left',
     note: 'Tarnished silver, never polished. Wine only. That is what the ledger says.',
-    image: null,
+    image: '/images/rituals/ritual-chalice.webp',
   },
   {
     name: 'The Dagger',
     numeral: 'II',
     use: 'Shown, never drawn',
     note: 'Kept sheathed. The sheath is a good deal newer than the blade.',
-    image: null,
+    image: '/images/rituals/ritual-dagger.webp',
   },
   {
     name: 'The Bell',
     numeral: 'III',
     use: 'Rung once',
     note: 'Count the echoes afterwards. There is always one more than there should be.',
-    image: null,
+    image: '/images/rituals/ritual-bell.webp',
   },
   {
     name: 'The Hourglass',
     numeral: 'IV',
     use: 'Turned by the newest',
     note: 'Red sand, and it runs upward. Turned in 1906 and, by every account, still running.',
-    image: null,
+    image: '/images/rituals/ritual-hourglass.webp',
   },
 ];
 
@@ -80,7 +81,7 @@ export const ritualsPage = {
   metaTitle: 'Rituals',
   metaDescription:
     'File III. The altar room: four instruments, the Midnight Vigil, the Rite of Departure and the 1931 register.',
-  eyebrow: 'File III \u00B7 The altar room \u00B7 Fridays, 00:00',
+  eyebrow: `${fileLabel('/antimeridian/rituals')} \u00B7 The altar room \u00B7 Fridays, 00:00`,
   title: 'Rituals',
   intro:
     'Four instruments on a red cloth. Each is used once a week, and has been every week since 6 June 1906.',

@@ -2,6 +2,7 @@
  * Copy and wall geometry for the Exposed page, File VII (Requirements 17 and 18).
  * Clipping text is taken character for character from the reference exposed.tsx.
  */
+import { fileLabel } from './lore'
 
 export type WallPinId =
   | 'c1931'
@@ -24,25 +25,52 @@ export interface WallPin {
   readonly t: number;
   /** Width, percent of the wall box. */
   readonly w: number;
+  /** Approximate rendered height, percent of the wall box. */
+  readonly h: number;
   /** Tilt in degrees. */
   readonly tilt: number;
 }
 
+/**
+ * The Hub sits in the centre. Its box includes the five-portrait strip with the red
+ * circles. The clues ring around it: three down each side, one above and one below.
+ * Every straight thread from a pin to the Hub centre clears every other card (see wall.test.ts).
+ */
 export const PINS: readonly WallPin[] = [
-  { id: 'c1931', l: 2, t: 1, w: 24, tilt: -2 }, // top left
-  { id: 'c1958', l: 74, t: 1, w: 24, tilt: 1 }, // top right
-  { id: 'c1983', l: 2, t: 34, w: 24, tilt: -1 }, // Ruth, left
-  { id: 'sameMan', l: 36, t: 36, w: 28, tilt: -1 }, // the hub, centre
-  { id: 'c1984', l: 66, t: 58, w: 24, tilt: 2 }, // Daniel Price, lower right
-  { id: 'c2009', l: 34, t: 68, w: 24, tilt: -2 }, // bottom
-  { id: 's1918', l: 34, t: 8, w: 18, tilt: 1 }, // scrap, top centre
-  { id: 's1967', l: 4, t: 68, w: 18, tilt: -1 }, // scrap, bottom left
-  { id: 's2003', l: 78, t: 32, w: 18, tilt: 2 }, // scrap, right
+  { id: 'c1931', l: 2, t: 2, w: 18, h: 24, tilt: -2 }, // top left
+  { id: 's1918', l: 43, t: 2, w: 14, h: 12, tilt: 1 }, // scrap, top centre
+  { id: 'c1958', l: 80, t: 2, w: 18, h: 24, tilt: 1 }, // top right
+  { id: 'c1983', l: 2, t: 34, w: 18, h: 24, tilt: -1 }, // Ruth, left
+  { id: 'sameMan', l: 35, t: 36, w: 30, h: 22, tilt: -1 }, // the hub and portrait strip, centre
+  { id: 's2003', l: 84, t: 34, w: 14, h: 12, tilt: 2 }, // scrap, right
+  { id: 's1967', l: 4, t: 66, w: 14, h: 12, tilt: -1 }, // scrap, bottom left
+  { id: 'c2009', l: 41, t: 72, w: 18, h: 24, tilt: -2 }, // bottom
+  { id: 'c1984', l: 70, t: 66, w: 18, h: 24, tilt: 2 }, // Daniel Price, lower right
+  { id: 'map', l: 20, t: 80, w: 18, h: 16, tilt: -2 }, // hand-drawn map of Ashford Cross, bottom left
 ];
 
-/** Approximate rendered height of the hub card, percent of the wall box. */
-export const HUB_HEIGHT = 14;
+/** Handwritten extras on the wall. Decorative, so each one is hidden from assistive tech. */
+export const STICKY_NOTES: Readonly<Partial<Record<WallPinId, string>>> = {
+  c1931: 'Three gone. Same church.',
+  c1983: 'Who wrote \u201CBring him\u201D?',
+  c2009: 'She got out. Why her?',
+};
 
+/** Pinned photos sit on the corner of their clipping. */
+export const PINNED_PHOTOS: Readonly<Partial<Record<WallPinId, { readonly src: string; readonly alt: string }>>> = {
+  c1958: { src: '/images/eleanor-marsh-1958.webp', alt: 'Eleanor Marsh, 1958' },
+  c1983: { src: '/images/ruth-akintola-1983.webp', alt: 'Ruth Akintola, 1983' },
+  c1984: { src: '/images/daniel-price-1984.webp', alt: 'Daniel Price outside the church, June \u201984' },
+};
+
+export const MAP_COPY = {
+  title: 'Ashford Cross',
+  openLabel: 'Open the hand-drawn map of Ashford Cross',
+  intro: 'A hand-drawn map of Ashford Cross, with a pin in each place a thread touches.',
+} as const;
+
+/** Approximate rendered height of the hub card with its portrait strip, percent of the wall box. */
+export const HUB_HEIGHT = 22;
 export type ThreadColour = 'red' | 'black';
 
 export interface WallThread {
@@ -270,7 +298,7 @@ export const THREAD_KNOT: ThreadKnotCopy = {
 };
 
 export const EXPOSED_HEADING = {
-  eyebrow: 'File VII \u00B7 The east corridor',
+  eyebrow: `${fileLabel('/antimeridian/exposed')} \u00B7 The east corridor`,
   title: 'The Exposed',
   intro:
     'One wall, clippings from The Ashford Cross Gazette, and a spool of red thread. Somebody got very close.',

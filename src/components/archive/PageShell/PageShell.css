@@ -480,3 +480,9 @@
 .am-root .am-exhibit-card__body > * + * {
   margin-top: 0.75rem;
 }
+
+.am-root .am-nav__link--sealed,
+.am-root .am-footer__link--sealed {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

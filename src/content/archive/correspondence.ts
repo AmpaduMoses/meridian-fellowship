@@ -4,6 +4,7 @@
  * correspondence.tsx, including the scripture lines, which are deliberately
  * paraphrased or misquoted in the source. Do not "correct" them.
  */
+import { fileLabel } from './lore';
 
 export interface LuciaNote {
   readonly body: string;
@@ -31,7 +32,7 @@ export const LUCIA_NOTES: readonly LuciaNote[] = [
 /* ------------------------------------------------------------------ */
 
 export const CORRESPONDENCE_HEADING = {
-  eyebrow: 'File IV · Opened, read, kept',
+  eyebrow: `${fileLabel('/antimeridian/correspondence')} · Opened, read, kept`,
   title: 'Correspondence',
   intro:
     'Five hands. One could not post her letter, one kept a ledger, one is lying, one made an offer, and one wrote it all down anyway.',

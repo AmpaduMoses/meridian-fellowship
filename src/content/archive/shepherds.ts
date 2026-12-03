@@ -3,6 +3,7 @@
  * character for character from the reference shepherds.tsx. The SHEPHERDS
  * data itself lives in lore.ts. The John 10:11 scripture lives in verses.ts.
  */
+import { fileLabel } from './lore'
 
 export const shepherdsContent = {
   meta: {
@@ -10,7 +11,7 @@ export const shepherdsContent = {
     description:
       'File V. Five empty portrait frames for the five pastors of the church in Ashford Cross, 1906 to the present.',
   },
-  eyebrow: 'File V \u00B7 The portrait hall',
+  eyebrow: `${fileLabel('/antimeridian/shepherds')} \u00B7 The portrait hall`,
   title: 'The Shepherds',
   intro: 'Five pastors have led the church since 6 June 1906. Their portraits hang in a row.',
   portraitCaption: 'Five names. One man. Look at the eyes, and the ring.',

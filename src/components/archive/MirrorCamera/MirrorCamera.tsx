@@ -4,10 +4,11 @@ import { useHandTracker, type CameraStatus } from '../../../features/archive/cam
 import type { Touch } from '../../../features/archive/rules/mirrorRite'
 import {
   cameraTouches,
+  FALLBACK_ZONES,
   INITIAL_SIGN,
   stepSign,
-  ZONES,
   type SignState,
+  type ZoneSet,
 } from '../../../features/archive/rules/signOfCross'
 import { PentagramLoader } from '../PentagramLoader'
 import './MirrorCamera.css'
@@ -21,6 +22,8 @@ export interface MirrorCameraProps {
   readonly onProgress?: (touches: readonly Touch[]) => void
   /** Called when the camera is denied, missing, unsupported or fails to load. */
   readonly onUnavailable?: () => void
+  /** Start the camera as soon as the component mounts (used by "Use my camera after all"). */
+  readonly autoBegin?: boolean
 }
 
 /** Time without a hand before the "raise your hand" hint appears. */
@@ -49,10 +52,15 @@ export function MirrorCamera({
   complete,
   onProgress,
   onUnavailable,
+  autoBegin = false,
 }: MirrorCameraProps) {
   const { status, videoRef, begin, stop, onSample } = useHandTracker()
   const [noHand, setNoHand] = useState(false)
   const [loaderSettled, setLoaderSettled] = useState(false)
+  const [signMessage, setSignMessage] = useState<string | null>(null)
+  const signMessageRef = useRef<string | null>(null)
+  const dotRef = useRef<HTMLSpanElement | null>(null)
+  const zoneRefs = useRef<Partial<Record<Touch, HTMLSpanElement | null>>>({})
   const signRef = useRef<SignState>(INITIAL_SIGN)
   const lastHandRef = useRef(0)
   const noHandRef = useRef(false)
@@ -80,7 +88,29 @@ export function MirrorCamera({
   }, [status])
 
   useEffect(() => {
-    onSample((sample, nowMs) => {
+    const placeZones = (zones: ZoneSet): void => {
+      for (const light of LIGHTS) {
+        const el = zoneRefs.current[light.touch]
+        if (!el) continue
+        const z = zones[light.touch]
+        el.style.left = `${(z.cx - z.rx) * 100}%`
+        el.style.top = `${(z.cy - z.ry) * 100}%`
+        el.style.width = `${z.rx * 200}%`
+        el.style.height = `${z.ry * 200}%`
+      }
+    }
+    onSample((sample, nowMs, zones) => {
+      placeZones(zones)
+      const dot = dotRef.current
+      if (dot) {
+        if (sample) {
+          dot.style.left = `${sample.x * 100}%`
+          dot.style.top = `${sample.y * 100}%`
+          dot.style.opacity = '1'
+        } else {
+          dot.style.opacity = '0'
+        }
+      }
       if (completeRef.current) return
       if (sample) lastHandRef.current = nowMs
       else if (lastHandRef.current === 0) lastHandRef.current = nowMs
@@ -90,8 +120,12 @@ export function MirrorCamera({
         setNoHand(hint)
       }
       const prevCount = signRef.current.touches.length
-      const next = stepSign(signRef.current, sample, nowMs)
+      const next = stepSign(signRef.current, sample, nowMs, zones)
       signRef.current = next
+      if (next.message !== signMessageRef.current) {
+        signMessageRef.current = next.message
+        setSignMessage(next.message)
+      }
       if (next.touches.length >= 4) {
         completeRef.current = true
         onSequenceRef.current(cameraTouches(next.touches))
@@ -114,11 +148,21 @@ export function MirrorCamera({
     signRef.current = INITIAL_SIGN
     lastHandRef.current = 0
     noHandRef.current = false
+    signMessageRef.current = null
+    setSignMessage(null)
     setNoHand(false)
     setLoaderSettled(false)
     onProgressRef.current?.([])
     void begin()
   }
+
+  const handleBeginRef = useRef(handleBegin)
+  useEffect(() => {
+    handleBeginRef.current = handleBegin
+  })
+  useEffect(() => {
+    if (autoBegin) handleBeginRef.current()
+  }, [autoBegin])
 
   let message = failure
   if (running && noHand) message = CAMERA_COPY.fallback.noHand
@@ -140,6 +184,9 @@ export function MirrorCamera({
             return (
               <span
                 key={light.touch}
+                ref={(el) => {
+                  zoneRefs.current[light.touch] = el
+                }}
                 className="am-camera__zone"
                 style={{
                   left: `${(z.cx - z.rx) * 100}%`,
@@ -150,7 +197,9 @@ export function MirrorCamera({
               />
             )
           })}
+          <span ref={dotRef} className="am-camera__dot" />
         </div>
+        <div className="am-camera__vignette" aria-hidden="true" />
       </div>
 
       {(status === 'loading' || (running && !loaderSettled)) && (

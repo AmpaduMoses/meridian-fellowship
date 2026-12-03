@@ -4,6 +4,7 @@
  */
 
 import type { QuestionKey } from '../signup'
+import { fileLabel } from './lore'
 
 export interface RecordField {
   label: string;
@@ -56,7 +57,7 @@ export interface WritingsContent {
 export const writingsContent: WritingsContent = {
   metaTitle: 'Subject Record 114204',
   metaDescription: 'File II. A typed initiation record from the archive of The Antimeridian.',
-  eyebrow: 'File II · Writings',
+  eyebrow: `${fileLabel('/antimeridian/writings')} · Writings`,
   title: 'Initiation Record',
   formOrg: 'The Antimeridian',
   formOffice: 'Office of Records · Form 6-B',

@@ -27,7 +27,7 @@ export type CameraStatus =
   | 'load-failed'
   | 'unsupported'
 
-/** zones come from Pose when it is available, otherwise FALLBACK_ZONES. */
+/** `zones` come from Pose when it is available, otherwise FALLBACK_ZONES. */
 export type SampleCallback = (sample: HandSample | null, nowMs: number, zones: ZoneSet) => void
 
 export interface HandTracker {

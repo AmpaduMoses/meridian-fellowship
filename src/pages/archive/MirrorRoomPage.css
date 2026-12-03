@@ -126,6 +126,15 @@
   color: var(--am-gold-bright);
 }
 
+.am-root .am-mirror__instruction {
+  max-width: 36rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--am-font-type);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--am-foreground) 90%, transparent);
+}
+
 .am-root .am-mirror__order-hint {
   max-width: 36rem;
   margin-top: 3.5rem;

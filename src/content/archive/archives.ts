@@ -22,12 +22,12 @@ export interface ObjectExhibit {
 export type LedgerLine = readonly [date: string, entry: string];
 
 export const archivesContent = {
-  eyebrow: 'File I \u00B7 Beneath the church \u00B7 Members only',
+  eyebrow: 'Beneath the church \u00B7 Members only',
   title: 'Archives',
   intro:
     'Everything the Fellowship never showed you is kept on this desk, under seal. Break one.',
   metaDescription:
-    "File I. The archivist's desk: sealed files, a brass key, an engraving, the church grounds and a drawer that is never locked.",
+    "The archivist's desk: sealed files, a brass key, an engraving, the church grounds and a drawer that is never locked.",
   deskHeading: 'Also on the desk',
   folder: {
     tabPrefix: 'File',

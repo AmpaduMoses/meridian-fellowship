@@ -9,6 +9,8 @@ export interface MirrorTouches {
   /** Replaces the sequence with a finished one from the camera (at most four touches). */
   readonly setSequence: (touches: readonly Touch[]) => void
   readonly reset: () => void
+  /** Removes the last touch, only when `touch` is the most recent one. */
+  readonly undoLast: (touch: Touch) => void
 }
 
 /**
@@ -26,5 +28,9 @@ export function useMirrorTouches(): MirrorTouches {
   }, [])
   const reset = useCallback(() => setTouches([]), [])
 
-  return { touches, outcome: riteOutcome(touches), addTouch, setSequence, reset }
+  const undoLast = useCallback((touch: Touch) => {
+    setTouches((prev) => (prev.length > 0 && prev[prev.length - 1] === touch ? prev.slice(0, -1) : prev))
+  }, [])
+
+  return { touches, outcome: riteOutcome(touches), addTouch, setSequence, reset, undoLast }
 }

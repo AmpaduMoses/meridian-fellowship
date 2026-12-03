@@ -1,13 +1,13 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import {
   AtmosphereLayer,
   BloodDripsTop,
-  BloodEdge,
+  BloodPreset,
   CornerSigil,
   Handprint,
   Pentagram,
 } from '../../components/archive/Atmosphere'
-import { Lightbox } from '../../components/Lightbox/Lightbox'
+import { CaseCard } from '../../components/archive/Exposed/CaseCard'
 import { hubPoint, pinPoint, knotPoint } from '../../components/archive/Exposed/wall'
 import { Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { Exhibit } from '../../components/archive/PageShell/Exhibit'
@@ -16,15 +16,21 @@ import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { useShards } from '../../components/archive/Shards/ShardsContext'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
 import {
+  CASE_CARDS,
   CLIPPING_LIGHTBOX,
   CLIPPING_MASTHEAD,
   CLIPPINGS,
   EXPOSED_HEADING,
+  MAP_COPY,
+  MAP_PINS,
+  PINNED_PHOTOS,
   PINS,
   SAME_MAN,
+  STICKY_NOTES,
   TABLE_EXHIBITS,
   THREAD_KNOT,
   THREADS,
+  type CaseCard as CaseCardEntry,
   type Clipping,
   type WallPin,
   type WallPinId,
@@ -36,11 +42,39 @@ import './ExposedPage.css'
 const META_DESCRIPTION =
   'File VII. A wall of Ashford Cross Gazette clippings joined by red thread: everything the town nearly worked out.'
 
+/** Clippings that carry a blood preset (Requirement 1.10). */
+const BLOOD_PRESET_FOR: Readonly<Partial<Record<WallPinId, 'gazette1931' | 'gazette1984'>>> = {
+  c1931: 'gazette1931',
+  c1984: 'gazette1984',
+}
+
 function findPin(id: WallPinId): WallPin {
   const pin = PINS.find((item) => item.id === id)
   if (!pin) throw new Error(`Unknown wall pin: ${id}`)
   return pin
 }
+
+/** The card that a pin opens. Clippings without written case text fall back to their own text. */
+function cardFor(id: WallPinId): CaseCardEntry | null {
+  const written = CASE_CARDS.find((card) => card.id === id)
+  if (written) return written
+  if (id === 'map') {
+    return {
+      id,
+      title: MAP_COPY.title,
+      paragraphs: [MAP_COPY.intro, ...MAP_PINS.map((pin) => pin.label)],
+    }
+  }
+  const clipping = CLIPPINGS.find((item) => item.id === id)
+  if (!clipping) return null
+  return {
+    id,
+    title: clipping.headline,
+    paragraphs: [`${CLIPPING_MASTHEAD} \u00B7 ${clipping.date}`, ...(clipping.body ? [clipping.body] : [])],
+  }
+}
+
+type OpenCard = (id: WallPinId, event: MouseEvent<HTMLButtonElement>) => void
 
 function Pinned({ id, children }: { id: WallPinId; children: ReactNode }) {
   const pin = findPin(id)
@@ -58,8 +92,25 @@ function Pinned({ id, children }: { id: WallPinId; children: ReactNode }) {
   )
 }
 
-function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: (clipping: Clipping) => void }) {
-  const stained = clipping.id === 'c1931' || clipping.id === 'c1984'
+function Extras({ id }: { id: WallPinId }) {
+  const photo = PINNED_PHOTOS[id]
+  const note = STICKY_NOTES[id]
+  return (
+    <>
+      {photo && (
+        <img className="am-exposed__photo" src={photo.src} alt="" aria-hidden="true" loading="lazy" />
+      )}
+      {note && (
+        <span className="am-exposed__sticky" aria-hidden="true">
+          {note}
+        </span>
+      )}
+    </>
+  )
+}
+
+function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: OpenCard }) {
+  const preset = BLOOD_PRESET_FOR[clipping.id]
   return (
     <Pinned id={clipping.id}>
       <article className="am-paper am-exposed__clipping">
@@ -73,7 +124,8 @@ function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: (clipp
           type="button"
           className="am-exposed__scan-btn"
           aria-label={`${CLIPPING_LIGHTBOX.viewLabel} ${clipping.headline}, ${clipping.date}`}
-          onClick={() => onOpen(clipping)}
+          aria-haspopup="dialog"
+          onClick={(event) => onOpen(clipping.id, event)}
         >
           <img
             className="am-exposed__scan"
@@ -84,18 +136,62 @@ function ClippingCard({ clipping, onOpen }: { clipping: Clipping; onOpen: (clipp
             loading="lazy"
           />
         </button>
-        {stained && (
-          <BloodEdge
-            className="am-atmo-hang"
-            seed={clipping.id === 'c1931' ? 41 : 43}
-            count={4}
-            opacity={0.45}
-          />
-        )}
+        <span className="am-exposed__pencil" aria-hidden="true">
+          {clipping.date}
+        </span>
+        {preset && <BloodPreset name={preset} />}
       </article>
+      <svg className="am-exposed__circle" viewBox="0 0 100 40" aria-hidden="true" focusable="false">
+        <ellipse cx="50" cy="20" rx="46" ry="16" />
+      </svg>
+      <Extras id={clipping.id} />
     </Pinned>
   )
 }
+
+function ScrapCard({ id, onOpen }: { id: WallPinId; onOpen: OpenCard }) {
+  const card = cardFor(id)
+  if (!card) return null
+  return (
+    <Pinned id={id}>
+      <button
+        type="button"
+        className="am-paper am-exposed__scrap"
+        aria-haspopup="dialog"
+        onClick={(event) => onOpen(id, event)}
+      >
+        <span className="am-exposed__scrap-year">{card.title}</span>
+        <span className="am-exposed__scrap-lines" aria-hidden="true" />
+      </button>
+    </Pinned>
+  )
+}
+
+function MapCard({ onOpen }: { onOpen: OpenCard }) {
+  return (
+    <Pinned id="map">
+      <button
+        type="button"
+        className="am-paper am-exposed__map"
+        aria-label={MAP_COPY.openLabel}
+        aria-haspopup="dialog"
+        onClick={(event) => onOpen('map', event)}
+      >
+        <span className="am-exposed__map-title">{MAP_COPY.title}</span>
+        <span className="am-exposed__map-field" aria-hidden="true">
+          {MAP_PINS.map((pin) => (
+            <span
+              key={pin.label}
+              className="am-exposed__map-pin"
+              style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+            />
+          ))}
+        </span>
+      </button>
+    </Pinned>
+  )
+}
+
 function SameManCard() {
   return (
     <Pinned id="sameMan">
@@ -126,12 +222,18 @@ function ThreadKnot() {
 
 export default function ExposedPage() {
   usePageMeta(EXPOSED_HEADING.title, META_DESCRIPTION)
-  const [open, setOpen] = useState<Clipping | null>(null)
+  const [openId, setOpenId] = useState<WallPinId | null>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const onOpen: OpenCard = (id, event) => {
+    openerRef.current = event.currentTarget
+    setOpenId(id)
+  }
   const clipping = (id: Clipping['id']) => {
     const found = CLIPPINGS.find((item) => item.id === id)
     if (!found) throw new Error(`Unknown clipping: ${id}`)
-    return <ClippingCard clipping={found} onOpen={setOpen} />
+    return <ClippingCard clipping={found} onOpen={onOpen} />
   }
+  const openCard = openId ? cardFor(openId) : null
   return (
     <PageShell>
       <section className="am-exposed am-atmo-host">
@@ -160,7 +262,7 @@ export default function ExposedPage() {
               return (
                 <line
                   key={`${thread.from}-${thread.to}`}
-                  className="am-exposed__thread"
+                  className={`am-exposed__thread am-exposed__thread--${thread.colour}`}
                   x1={a.x}
                   y1={a.y}
                   x2={b.x}
@@ -172,12 +274,16 @@ export default function ExposedPage() {
           </svg>
           <ul className="am-exposed__list">
             {clipping('c1931')}
+            <ScrapCard id="s1918" onOpen={onOpen} />
             {clipping('c1958')}
             {clipping('c1983')}
             <SameManCard />
+            <ScrapCard id="s2003" onOpen={onOpen} />
+            <ScrapCard id="s1967" onOpen={onOpen} />
+            <MapCard onOpen={onOpen} />
+            {clipping('c2009')}
             {clipping('c1984')}
             <ThreadKnot />
-            {clipping('c2009')}
           </ul>
         </div>
 
@@ -197,15 +303,7 @@ export default function ExposedPage() {
 
         <Scripture verse={VERSES.matthew10_26} className="am-exposed__scripture" />
       </section>
-      {open && (
-        <Lightbox
-          src={open.image}
-          alt={open.alt}
-          caption={`${open.headline}, ${open.date}`}
-          closeLabel={CLIPPING_LIGHTBOX.closeLabel}
-          onClose={() => setOpen(null)}
-        />
-      )}
+      {openCard && <CaseCard card={openCard} openerRef={openerRef} onClose={() => setOpenId(null)} />}
     </PageShell>
   )
 }

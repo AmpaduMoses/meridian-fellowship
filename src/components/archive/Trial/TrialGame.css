@@ -10,6 +10,7 @@
   position: relative;
   max-width: 40rem;
   margin: 2.5rem auto 0;
+  box-sizing: border-box;
   padding: 2.25rem 1.75rem;
   color: var(--am-ink);
   box-shadow: var(--am-shadow-deep);
@@ -24,20 +25,26 @@
 .am-root .am-trial__question {
   margin: 0.75rem 0 0;
   font-family: inherit;
+  max-width: 60ch;
   font-size: 1.5rem;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.6;
   color: inherit;
+  overflow-wrap: anywhere;
 }
 
 .am-root .am-trial__options {
   display: grid;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 .am-root .am-trial__option {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
   padding: 0.75rem 1rem;
+  line-height: 1.6;
   font: inherit;
   text-align: left;
   color: inherit;
@@ -53,12 +60,19 @@
 }
 
 .am-root .am-trial__option:focus-visible,
+.am-root .am-trial__back:focus-visible,
 .am-root .am-trial__link:focus-visible {
   outline: 2px solid var(--am-gold-bright);
   outline-offset: 3px;
 }
 
+.am-root .am-trial__note {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
 .am-root .am-trial__reference {
+  max-width: 60ch;
   min-height: 3.5em;
   margin: 1rem 0 0;
   font-size: 0.95rem;
@@ -100,19 +114,24 @@
 }
 
 .am-root .am-trial--lucia .am-trial__question,
-.am-root .am-trial--lucia .am-trial__option,
 .am-root .am-trial--lucia .am-trial__status,
-.am-root .am-trial--lucia .am-trial__note,
-.am-root .am-trial--lucia .am-trial__link {
-  color: color-mix(in oklab, var(--am-ink) 12%, transparent);
-  -webkit-text-stroke: 0.7px var(--am-ink);
+.am-root .am-trial--lucia .am-trial__note {
+  font-family: var(--am-font-copper);
+  color: #000;
+  -webkit-text-stroke: 0.4px #c9c9c9;
   paint-order: stroke fill;
+}
+
+.am-root .am-trial--lucia .am-trial__option,
+.am-root .am-trial--lucia .am-trial__link {
+  font-family: var(--am-font-serif);
+  color: #1a1410;
+  background-color: oklch(0.96 0.03 92);
 }
 
 .am-root .am-trial--lucia .am-trial__option {
   border-color: var(--am-ink);
 }
-
 .am-root .am-trial--lucia .am-trial__reference {
   font-family: var(--am-font-serif);
 }
@@ -161,27 +180,7 @@
   color: #7a1010;
 }
 
-/* Atmosphere: confined to the sheet's padding (edges and corners), never in the text column. */
-.am-root .am-trial-drips {
-  top: 0;
-  height: 1.6rem;
-}
-.am-root .am-trial--lucia .am-trial-drips {
-  height: 2rem;
-}
-.am-root .am-trial-splat {
-  inset: auto;
-  width: 2.25rem;
-  height: 2.25rem;
-}
-.am-root .am-trial-splat--tr {
-  top: 0;
-  right: 0;
-}
-.am-root .am-trial-splat--bl {
-  bottom: 0;
-  left: 0;
-}
+/* Atmosphere: blood assets sit in the sheet's margins and corners (see Atmosphere.css), never in the text column. */
 .am-root .am-trial-print {
   position: absolute;
   right: 0.75rem;
@@ -189,8 +188,77 @@
   width: 1.5rem;
 }
 
+
+
+.am-root .am-trial__back {
+  display: inline-block;
+  min-height: 44px;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+  border-radius: 2px;
+}
+
+.am-root .am-trial__back:hover {
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+/* Dread lines: opacity only, no transforms, no flashing. */
+.am-root .am-trial__dread {
+  max-width: 60ch;
+  min-height: 1.6em;
+  margin: 1.25rem 0 0;
+  line-height: 1.6;
+  animation: am-trial-dread-in 600ms ease-out both;
+}
+
+.am-root .am-trial--martha .am-trial__dread {
+  font-family: var(--am-font-biro);
+  font-size: 1.6rem;
+  color: #1f3a8a;
+}
+
+.am-root .am-trial--investigator .am-trial__dread {
+  font-family: var(--am-font-type);
+  color: #2b2b2b;
+}
+
+.am-root .am-trial__dread--stamp {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--am-font-type);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #b3141b;
+  border: 2px solid #b3141b;
+}
+
+@keyframes am-trial-dread-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .am-root .am-trial__option {
     transition: none;
+  }
+  .am-root .am-trial__dread {
+    animation-duration: 1500ms;
+  }
+}
+
+@media (max-width: 480px) {
+  .am-root .am-trial {
+    padding: 1.75rem 1rem;
   }
 }

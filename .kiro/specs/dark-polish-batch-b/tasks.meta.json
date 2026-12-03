@@ -62,6 +62,11 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263606957
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264596458
       }
     ],
     "2.3 Add blood to paper documents": [
@@ -74,6 +79,11 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263607045
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264596617
       }
     ],
     "2.4 Write blood tests": [
@@ -81,6 +91,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262746590
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265688213
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265796140
       }
     ],
     "3.1 Add the dread-line rule and content": [
@@ -127,6 +147,11 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263607157
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264597189
       }
     ],
     "3.4 Wire the three game pages": [
@@ -134,6 +159,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262746942
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264916998
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265213391
       }
     ],
     "3.5 Write game tests": [
@@ -141,6 +176,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262747021
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265689028
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265798710
       }
     ],
     "4.1 Build `DoorCover` with SVG fallbacks": [
@@ -153,6 +198,11 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263607321
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264597808
       }
     ],
     "4.2 Write door tests": [
@@ -160,6 +210,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262747204
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265689813
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265796989
       }
     ],
     "5.1 Add pose zones and update the sign rule": [
@@ -206,6 +266,11 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263607730
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264598519
       }
     ],
     "6.2 Add undo and mode switching to the page": [
@@ -213,6 +278,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262747549
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265220346
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265682985
       }
     ],
     "6.3 Write Mirror Room tests": [
@@ -220,6 +295,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262747654
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265690618
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265795205
       }
     ],
     "7.1 Update `FILES` and the shell lists": [
@@ -244,6 +329,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262747853
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264917669
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265212763
       }
     ],
     "7.3 Update existing tests and add the order test": [
@@ -251,6 +346,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748021
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265220461
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265683777
       }
     ],
     "8.1 Extend Exposed content": [
@@ -275,6 +380,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748249
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264606240
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264908138
       }
     ],
     "8.3 Create `CaseCard`": [
@@ -282,6 +397,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748337
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264606961
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264906325
       }
     ],
     "8.4 Rebuild `ExposedPage` around the board": [
@@ -289,6 +414,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748441
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265220588
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265682174
       }
     ],
     "8.5 Write Exposed tests": [
@@ -296,6 +431,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748523
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265691378
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265797842
       }
     ],
     "9.1 Add the clue timer rule": [
@@ -337,6 +482,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748792
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264607711
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264906513
       }
     ],
     "9.4 Wire the Martha page into the shell": [
@@ -344,6 +499,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262748926
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265220737
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265684639
       }
     ],
     "9.5 Write Martha page tests": [
@@ -351,6 +516,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749046
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265802210
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298786408
       }
     ],
     "10.1 Move the trigger to Elias's neck cross": [
@@ -375,6 +550,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749249
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264608524
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264907291
       }
     ],
     "10.3 Write Peter's Cross tests": [
@@ -382,6 +567,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749338
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265803058
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298788418
       }
     ],
     "11.1 Hide the sound toggle and Escape for `morning`": [
@@ -406,6 +601,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749609
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264609244
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796264908798
       }
     ],
     "11.3 Write Daylight tests": [
@@ -413,6 +618,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749692
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265803890
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298787481
       }
     ],
     "12.1 Add cross-cutting safety tests": [
@@ -420,6 +635,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749799
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298791881
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298975449
       }
     ],
     "13. Final checkpoint - Ensure all tests pass": [
@@ -427,6 +652,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262749917
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298978957
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796299288297
       }
     ],
     "14. Run `tsc`, tests, lint and build, then report": [
@@ -434,6 +669,16 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796262750043
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796299288901
+      },
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796299458455
       }
     ],
     "1. Confirm assets and fonts": [
@@ -448,6 +693,76 @@
         "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
         "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
         "timestamp": 1796263514491
+      }
+    ],
+    "7. File order": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265683864
+      }
+    ],
+    "6. Mirror Room components": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265795355
+      }
+    ],
+    "2. Blood assets": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265796245
+      }
+    ],
+    "4. Door covers": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265797078
+      }
+    ],
+    "8. The Exposed board": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265797932
+      }
+    ],
+    "3. Game screens": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796265798818
+      }
+    ],
+    "9. Martha's page": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298786519
+      }
+    ],
+    "11. Daylight page": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298787573
+      }
+    ],
+    "10. Peter's Cross": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298788537
+      }
+    ],
+    "12. Safety and regression tests": [
+      {
+        "executionId": "508fb8fa-140e-4398-934a-f08ed7657483",
+        "chatSessionId": "sess_c59006a6-25b8-49b0-9b42-728695e94f25",
+        "timestamp": 1796298975597
       }
     ]
   }

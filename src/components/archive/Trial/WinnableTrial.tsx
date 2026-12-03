@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   TRIAL_COPY,
   TRIAL_PAGE_COPY,
@@ -9,6 +9,7 @@ import type { TrialId, WinnableTrialQuestion } from '../../../content/archive/tr
 import { setProgress } from '../../../features/archive/progress'
 import { archivePath } from '../../../features/archive/routes'
 import { answerTrial, createTrial, trialProgress } from '../../../features/archive/rules/trials'
+import { dreadLine } from '../../../features/archive/rules/dreadLines'
 import type { TrialState } from '../../../features/archive/rules/trials'
 import { PageHeading } from '../PageShell/PageHeading'
 import { PageShell } from '../PageShell/PageShell'
@@ -25,6 +26,8 @@ interface WinnableTrialProps {
 export function WinnableTrial({ owner, title, questions }: WinnableTrialProps) {
   const page = TRIAL_PAGE_COPY[owner]
   usePageMeta(page.metaTitle, page.metaDescription)
+  const navigate = useNavigate()
+  const onBack = () => navigate(archivePath('way-out'))
   const [state, setState] = useState<TrialState>(() => createTrial(questions, Math.random))
   const current = state.questions[state.index]
 
@@ -35,6 +38,7 @@ export function WinnableTrial({ owner, title, questions }: WinnableTrialProps) {
   }
 
   const won = state.status === 'won'
+  const questionNumber = state.index + 1
 
   return (
     <PageShell>
@@ -47,6 +51,10 @@ export function WinnableTrial({ owner, title, questions }: WinnableTrialProps) {
             question={current.question}
             options={current.options}
             onAnswer={onAnswer}
+            questionNumber={questionNumber}
+            total={questions.length}
+            onBack={onBack}
+            dreadLine={dreadLine(owner, questionNumber)}
             alert={state.noticed ? TRIAL_COPY.noticed : undefined}
           />
         )}

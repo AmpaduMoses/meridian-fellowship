@@ -56,3 +56,19 @@ export const MARTHA_CLUES: readonly MarthaClue[] = [
     place: "The Shepherds → the cross at Elias's neck in the last portrait.",
   },
 ]
+
+/** UI labels for Martha's page. */
+export const MARTHA_PAGE_COPY = {
+  title: "Martha's page",
+  intro: 'A torn page from my notebook. I wrote down what I could.',
+  closeLabel: 'Close',
+  closeAriaLabel: "Close Martha's page",
+  openAriaLabel: "Open Martha's page",
+  tabLabel: "Martha's page",
+  hintLabel: 'Another hint',
+  showLabel: 'Show me',
+  allFound: 'Every piece is back in the window.',
+  foundSuffix: 'found',
+  waitNote: 'The next hint comes in a minute.',
+} as const
+

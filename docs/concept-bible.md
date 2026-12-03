@@ -73,7 +73,7 @@ Ten questions turn from gentle to concrete at question 6. Their answers come bac
 | 1 | What's your full name? (The full name goes on the membership card; read-back lines use the first name.) | Text | "I have called thee by thy name, {name}; thou art mine." | Reveal |
 | 2 | What brings you to Meridian? | Curiosity / A friend invited me / Looking for community / Not sure yet | "Your friend joined us last spring. They asked us to save you a seat." | Late archive |
 | 3 | What does belonging mean to you? | Accepted as I am / People who need me / Never alone again | "We accept you exactly as you are. We will make the changes ourselves." | Initiation record |
-| 4 | Things beyond human understanding? | Yes / Sometimes / No | "You were right. There are." | Initiation record |
+| 4 | Do you believe in things beyond human understanding? | Yes / Sometimes / No | "You were right. There are." | Initiation record |
 | 5 | Would you trust someone who promised to guide you? | Yes, completely / If they earned it / No | "We have been earning it since 1906." | Initiation record |
 | 6 | Do you live alone? | Yes / No | "You live alone. That makes this so much easier." | Reveal |
 | 7 | Who would you call in an emergency? | Family / A friend / No one | "Your family will receive a letter. It will be in your handwriting." | Membership card |

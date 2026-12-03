@@ -23,11 +23,11 @@ export interface TrialGameProps {
   /** Optional KJV text per option, shown in a note region on hover or focus. */
   readonly referenceTexts?: Readonly<Record<string, string>>
   /** 1-based question number for the Bulletin header. */
-  readonly questionNumber?: number
+  readonly questionNumber: number
   /** Total questions in this trial. */
-  readonly total?: number
-  /** Returns to the doors. The back button renders only when given. */
-  readonly onBack?: () => void
+  readonly total: number
+  /** Returns to the doors. */
+  readonly onBack: () => void
   /** Dread line for this question (Martha and the investigator only). */
   readonly dreadLine?: DreadLineResult | null
   /** Rendered under the status text (links). */
@@ -79,7 +79,7 @@ export function TrialGame({
           {TRIAL_UI_COPY.backLabel}
         </button>
       )}
-      {questionNumber !== undefined && <Bulletin owner={owner} number={questionNumber} />}
+      <Bulletin owner={owner} number={questionNumber} />
       <p className="am-trial__progress" data-total={total}>
         {progress}
       </p>

@@ -7,6 +7,8 @@
  * - Only Lucia's scripture-matching questions carry `referenceTexts`.
  * - The correct index refers to the options as authored (unshuffled).
  */
+import { fileLabel } from './lore'
+
 export type TrialId = 'lucia' | 'martha' | 'investigator'
 
 export type TrialHandwriting = 'lucia' | 'martha' | 'investigator'
@@ -288,7 +290,7 @@ export const LUCIA_COPY = {
 export const TRIAL_HUB_COPY = {
   metaTitle: 'The Way Out',
   metaDescription: 'Three doors in candlelight. The player picks one.',
-  eyebrow: 'The window is whole',
+  eyebrow: `${fileLabel('/antimeridian/way-out')} \u00B7 The window is whole`,
   title: 'The Way Out',
   intro: 'Three doors in candlelight. Pick one.',
   doorsLabel: 'The three doors',

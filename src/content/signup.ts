@@ -95,7 +95,7 @@ export const SIGNUP_QUESTIONS: readonly SignupQuestion[] = [
   },
   {
     key: 'beyond',
-    prompt: 'Things beyond human understanding?',
+    prompt: 'Do you believe in things beyond human understanding?',
     kind: 'choice',
     options: [
       { id: 'yes', label: 'Yes' },

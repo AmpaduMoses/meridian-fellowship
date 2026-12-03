@@ -42,6 +42,53 @@ function Reveal({ children, still }: RevealProps) {
   )
 }
 
+/** Simple line icons, one per warning sign. Decorative only. */
+const SIGN_ICON_PATHS: readonly ReactNode[] = [
+  // Heart: too much love, too fast.
+  <path key="heart" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+  // Two people drifting apart: cut off.
+  <g key="apart">
+    <circle cx="6" cy="8" r="2.5" />
+    <circle cx="18" cy="8" r="2.5" />
+    <path d="M2 19c0-2.5 1.8-4.5 4-4.5M22 19c0-2.5-1.8-4.5-4-4.5" />
+  </g>,
+  // A single figure above the crowd: one leader who can't be questioned.
+  <g key="leader">
+    <circle cx="12" cy="7" r="3" />
+    <path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6M12 1.5v1" />
+  </g>,
+  // Padlock: secrets.
+  <g key="lock">
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </g>,
+  // Door ajar: leaving becomes frightening.
+  <g key="door">
+    <path d="M6 21V4h9v17M3 21h18" />
+    <path d="M12 12h.01" />
+  </g>,
+]
+
+function SignIcon({ index }: { index: number }) {
+  return (
+    <svg
+      className="am-daylight__icon"
+      viewBox="0 0 24 24"
+      width="32"
+      height="32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {SIGN_ICON_PATHS[index % SIGN_ICON_PATHS.length]}
+    </svg>
+  )
+}
+
 export default function DaylightPage() {
   usePageMeta(copy.meta.title, copy.meta.description)
   const navigate = useNavigate()
@@ -89,16 +136,24 @@ export default function DaylightPage() {
           <Reveal still={still}>
             <h2 className="am-daylight__heading">{copy.warningSignsHeading}</h2>
           </Reveal>
-          <div className="am-daylight__signs">
-            {WARNING_SIGNS.map((sign) => (
-              <Reveal key={sign.title} still={still}>
-                <section className="am-daylight__sign">
-                  <h3>{sign.title}</h3>
-                  <p>{sign.line}</p>
-                </section>
-              </Reveal>
+          <ol className="am-daylight__signs">
+            {WARNING_SIGNS.map((sign, index) => (
+              <li key={sign.title} className="am-daylight__sign-item">
+                <Reveal still={still}>
+                  <div className="am-daylight__sign">
+                    <span className="am-daylight__badge" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <div className="am-daylight__sign-text">
+                      <h3>{sign.title}</h3>
+                      <p>{sign.line}</p>
+                    </div>
+                    <SignIcon index={index} />
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
           <Reveal still={still}>
             <aside className="am-daylight__callout">
               <p>{copy.callout}</p>

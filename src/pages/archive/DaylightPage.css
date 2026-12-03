@@ -6,6 +6,22 @@
   margin: 0 auto;
   padding: 5rem 1.5rem 5rem;
   color: var(--am-foreground);
+  isolation: isolate;
+}
+
+/* Soft dot grid, warm gradients and paper grain. Decorative, behind content. */
+.am-daylight::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+    radial-gradient(circle, oklch(0.6 0.03 70 / 22%) 1px, transparent 1.5px),
+    linear-gradient(160deg, oklch(0.96 0.03 85 / 90%) 0%, transparent 55%),
+    linear-gradient(20deg, oklch(0.95 0.03 60 / 70%) 0%, transparent 50%);
+  background-size: 200px 200px, 24px 24px, 100% 100%, 100% 100%;
 }
 
 .am-daylight__eyebrow {
@@ -19,7 +35,7 @@
   margin-top: 1.5rem;
   font-family: var(--am-font-daylight);
   font-size: clamp(2.5rem, 8vw, 3.75rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
 }
 
@@ -42,12 +58,38 @@
 .am-daylight__signs {
   display: grid;
   gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .am-daylight__sign {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
   border: 1px solid var(--am-border);
+  border-radius: 0.5rem;
   background: var(--am-card);
   padding: 1.25rem;
+}
+
+.am-daylight__badge {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--am-foreground);
+  color: var(--am-background);
+  font-family: var(--am-font-daylight);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.am-daylight__icon {
+  color: var(--am-muted-foreground);
+  flex-shrink: 0;
 }
 
 .am-daylight__sign h3 {
@@ -63,7 +105,12 @@
 .am-daylight__callout {
   border-left: 4px solid var(--am-gold);
   background: var(--am-card);
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
+  font-family: var(--am-font-daylight);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .am-daylight__be {
@@ -148,10 +195,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .am-daylight__reveal,
-  .am-daylight__button {
+  .am-daylight *,
+  .am-daylight__cover,
+  .am-daylight__white {
+    transition: none !important;
+  }
+
+  .am-daylight__reveal {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }

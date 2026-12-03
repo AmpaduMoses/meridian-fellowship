@@ -1,0 +1,100 @@
+/* Martha's page: torn notebook paper, blue biro. No blood, no occult marks. */
+.am-martha__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(11, 7, 8, 0.72);
+}
+
+.am-martha {
+  position: relative;
+  width: min(32rem, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem 1.5rem 1.5rem;
+  color: #1b3a8a;
+  font-family: var(--am-font-biro, 'Reenie Beanie', 'Bradley Hand', cursive);
+  font-size: 1.4rem;
+  line-height: 1.35;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 1.7rem, rgba(70, 110, 190, 0.25) 1.7rem, rgba(70, 110, 190, 0.25) calc(1.7rem + 1px)),
+    #f3ecd8;
+  clip-path: polygon(0 1%, 6% 0, 14% 1.5%, 24% 0.3%, 38% 1.2%, 52% 0, 66% 1.4%, 80% 0.2%, 92% 1.3%, 100% 0, 99% 40%, 100% 72%, 98.5% 100%, 88% 98.8%, 74% 100%, 60% 98.6%, 44% 100%, 30% 98.9%, 16% 100%, 6% 98.7%, 0 100%, 1% 60%);
+}
+
+.am-martha__title {
+  margin: 0 0 0.25rem;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #1b3a8a;
+}
+
+.am-martha__intro,
+.am-martha__done {
+  margin: 0 0 1rem;
+}
+
+.am-martha__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: #1b3a8a;
+  background: transparent;
+  border: 1px solid #1b3a8a;
+  cursor: pointer;
+}
+
+.am-martha__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.am-martha__entry {
+  margin: 0 0 1rem;
+}
+
+.am-martha__entry--found {
+  opacity: 0.75;
+}
+
+.am-martha__riddle,
+.am-martha__nudge,
+.am-martha__place {
+  margin: 0 0 0.25rem;
+}
+
+.am-martha__nudge,
+.am-martha__place {
+  padding-left: 1rem;
+}
+
+.am-martha__hint {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  color: #1b3a8a;
+  background: transparent;
+  border: 1px dashed #1b3a8a;
+  cursor: pointer;
+}
+
+.am-martha__hint:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.am-martha__close:focus-visible,
+.am-martha__hint:focus-visible {
+  outline: 2px solid #1b3a8a;
+  outline-offset: 3px;
+}

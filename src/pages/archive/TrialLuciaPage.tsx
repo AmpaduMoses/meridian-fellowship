@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { TrialGame } from '../../components/archive/Trial/TrialGame'
-import { LUCIA_QUESTIONS, TRIAL_PAGE_COPY, TRIAL_DOORS } from '../../content/archive/trials'
+import { LUCIA_QUESTIONS, TRIAL_PAGE_COPY, TRIAL_DOORS, TRIAL_UI_COPY } from '../../content/archive/trials'
 import { archivePath } from '../../features/archive/routes'
 import { answerLucia, createLucia, luciaProgress } from '../../features/archive/rules/trials'
 import type { LuciaState } from '../../features/archive/rules/trials'
@@ -21,6 +21,8 @@ export default function TrialLuciaPage() {
 
 function LuciaGame() {
   usePageMeta(page.metaTitle, page.metaDescription)
+  const navigate = useNavigate()
+  const onBack = () => navigate(archivePath('way-out'))
   const [state, setState] = useState<LuciaState>(() => createLucia())
 
   return (
@@ -36,9 +38,15 @@ function LuciaGame() {
             referenceTexts={LUCIA_QUESTIONS[state.index]?.referenceTexts}
             status={state.reply ?? undefined}
             onAnswer={() => setState((s) => answerLucia(s))}
+            questionNumber={state.index + 1}
+            total={LUCIA_QUESTIONS.length}
+            onBack={onBack}
           />
         ) : (
           <div className="am-trial am-trial--lucia">
+            <button type="button" className="am-trial__back" onClick={onBack}>
+              {TRIAL_UI_COPY.backLabel}
+            </button>
             <p className="am-trial__progress">{state.label}</p>
             <p className="am-trial__status" role="status" aria-live="polite">
               {state.reply}

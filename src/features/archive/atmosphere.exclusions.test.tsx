@@ -60,13 +60,13 @@ describe('atmosphere exclusions', () => {
   it("puts lighter blood on the investigator's folder", async () => {
     const { container } = renderAt('/antimeridian/way-out/investigator')
     await screen.findByRole('heading', { level: 2 })
-    const lucia = renderAt('/antimeridian/way-out/lucia')
-    await screen.findAllByRole('heading', { level: 2 })
-    expect(container.querySelectorAll('.am-trial--investigator .am-atmo').length).toBeGreaterThan(0)
-    const drips = (root: HTMLElement, owner: string) =>
-      root.querySelectorAll(`.am-trial--${owner} .am-atmo-drips-top rect`).length
-    expect(drips(container, 'investigator')).toBeLessThan(drips(lucia.container, 'lucia'))
+    const folder = container.querySelector('.am-trial--investigator')
+    expect(folder).not.toBeNull()
+    expect(folder?.querySelectorAll('img.am-blood--splatter-2, img.am-blood--splatter-1')).toHaveLength(1)
+    expect(folder?.querySelectorAll('img.am-blood--smear')).toHaveLength(1)
+    expect(folder?.querySelectorAll('img.am-blood')).toHaveLength(2)
   })
+
 
   it("puts no blood or occult marks on Martha's notebook", async () => {
     const { container } = renderAt('/antimeridian/correspondence')
