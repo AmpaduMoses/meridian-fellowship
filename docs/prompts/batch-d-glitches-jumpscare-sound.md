@@ -10,16 +10,22 @@ Use docs/concept-bible.md (Act 2: the glitches; Extras and Easter eggs) as the s
 
 ## 1. The glitch system (light side only, before joining)
 
-The story rule: the church site is a front running on top of the cult's archive, and the archive keeps bleeding through. Build one small glitch controller (src/features/glitch/) that fires rare, brief glitches on the light-side pages. They start rare (the first no sooner than 20 seconds after the page loads) and get a little more frequent the longer the player stays, and especially during Join.
+The story rule: the church site is a front running on top of the cult's archive, and the archive bleeds through, but only a little. Glitches must feel like "did I just see that?", never like the site is broken or nagging. Build one small glitch controller (src/features/glitch/) with these rules:
 
-Glitches (pick at random, never the same one twice in a row):
+- **Each glitch happens at most once per visit.** Keep a played list in sessionStorage (meridian.glitchesPlayed). Once all of them have played, the controller stops for good.
+- **Only when the player can see it.** A glitch fires only while its own target element is on screen (IntersectionObserver, at least 60% visible) and has stayed in view for at least 2 seconds, so the player is actually looking at it. If the target scrolls away before it fires, it waits for the next time it is in view.
+- **Spacing:** the first glitch no sooner than 20 seconds after the page loads, and at least 12 seconds between any two glitches (the logo cross flip in section 4d counts as one of them).
+- **Never** while the tab is hidden, while a dialog or menu is open, on the Join flow, on the Reveal, or with prefers-reduced-motion (then none of them play at all).
+- Each lasts 250ms or less, with no repeated flashing.
+
+Glitches (each plays once, in whatever order their targets come into view):
 1. The congregation photo in the hero flashes its dark twin (congregation-dark.webp) for at most 250ms.
 2. The navigation briefly reads "ARCHIVE · SUBJECTS · INITIATION" instead of its usual links.
 3. In "A faith that is truly lived.", the word "lived" flips to "devil" for a split second.
 4. Pastor Elias's bio line flickers "Why hasn't he aged?" for a split second.
 5. A shepherd portrait on the homepage flashes red eyes (dark-elias.webp) for at most 150ms.
 
-During Join, step 7 already has its "SUBJECT RECORD 007" flash; don't add other glitches during Join steps.
+During Join, step 7 already has its "SUBJECT RECORD 007" flash; no other glitches during Join.
 
 ## 2. Small extras from the concept bible
 
@@ -94,8 +100,12 @@ A visitor who knows nothing should still feel pulled toward "Become a member". A
 1. **Martha's sticky note.** On the homepage hero, tucked beside the main join button and slightly rotated (about -4deg), a small yellow sticky note in Martha's blue biro font: "Don't join. Whatever they tell you. — M." Only shown to visitors who haven't joined yet. It is a button: tapping it shows one more line beneath it in the same handwriting, "Sister Martha has been with us since 1958. She worries." (tap again to hide). It must not cover the join button or the hero text, and on phones it sits just below the button instead of beside it. At least 44px tall.
 2. **Quiz-style join button.** The hero's main button reads "Find where you belong" with a small second line "2-minute welcome" (same button, two lines, same /join link). The navbar's "Become a member" stays as it is.
 3. **The counter ticks while you watch.** For visitors who haven't joined, the members banner first shows 114,202, then after 12 seconds of the banner being in view (IntersectionObserver), it counts up once to 114,203 with a short, gentle number roll (no flashing), and a small line fades in under it for 4 seconds: "Someone just joined." It happens once per visit. So the player who joins next becomes 114,204, which matches the membership card. Joined players simply see the current number, as now. With reduced motion, the number just changes.
-4. **The logo cross flips.** In the light-side navbar logo, the small cross turns upside down for 200ms, then back. At most 3 times per visit, at random intervals between 25 and 50 seconds, never within 6 seconds of another glitch (share the glitch scheduler from section 1). Never with reduced motion.
+4. **The logo cross flips.** In the light-side navbar logo, the small cross turns upside down for 200ms, then back. **Once per visit**, handled by the same glitch controller and rules as section 1 (it counts as one of the glitches, needs the navbar logo in view, and keeps the 12-second spacing). Never with reduced motion.
 5. **The footer line.** At the top of the light-side footer, above the contact grid, one centred line in italic serif: "Leaving so soon? 114,203 people stayed." Once the player is bound, it changes to "We knew you'd stay, {firstName}."
+
+## 4e. The bound testimonial (already built by hand)
+
+The bound player's testimonial card on the homepage is already finished (src/components/Testimonials, the saved-seat photo with their name on the place card, and the bio line "Came for one evening · member since tonight"). Don't change it.
 
 ## 5. Credits
 

@@ -219,6 +219,10 @@ export const boundContent = {
   testimonialAttribution: '{firstName}, member since tonight',
   testimonialQuote: 'I never wanted to leave.',
   testimonialPhotoLabel: 'Empty photo frame',
+  /** Bio line under the name, in the same style as the other members' bios. */
+  testimonialDetail: 'Came for one evening',
+  testimonialPhoto: '/images/testimonial-saved-seat.webp',
+  testimonialPhotoAlt: 'A reserved place card on an empty pew, with {firstName} written on it',
   vigilNote: 'Your seat is ready, {firstName}.',
   marthaLine: 'Not like that, child. Try again.',
   /** Seconds before Martha's line fades in on the homepage. */

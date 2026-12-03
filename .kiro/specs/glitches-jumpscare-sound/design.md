@@ -759,7 +759,293 @@ export interface JoinHooksContent {
 PBT applies to the parts of this batch that are pure, input-varying logic:
 the glitch scheduler, the Midnight/Live window predicates, the voice-picking
 heuristic, the Martha console riddle selection, the mail "To" fallback chain,
-and the members-banner numeric roll math. It does not apply to the inherently
+and the Door_Channel decision table. It does not apply to the inherently
 UI/animation/one-shot parts (the jumpscare's fullscreen/vibration calls, the
-BroadcastChannel wiring, the mail dialog's focus trap, CSS dimming) — those
-get unit/integration tests per the Testing Strategy below.
+BroadcastChannel wiring itself, the mail dialog's focus trap, CSS dimming,
+the members-banner roll's timing/state-machine) — those get unit/integration
+tests per the Testing Strategy below.
+
+*A property is a characteristic or behavior that should hold true across all
+valid executions of a system—essentially, a formal statement about what the
+system should do. Properties serve as the bridge between human-readable
+specifications and machine-verifiable correctness guarantees.*
+
+### Property 1: The 6-second floor always holds
+
+For any sequence of scheduler ticks (elapsed times) and any random draws fed
+to the pure scheduler (`nextEvent` in `scheduler.ts`), whenever two events are
+both fired, the gap between their start times is always 6000ms or more.
+
+**Validates: Requirements 1.2**
+
+### Property 2: Reduced motion fires nothing
+
+For any scheduler state, any elapsed time, and any random draws, if
+`reducedMotion` is true, `nextEvent` never returns an event (the five
+Glitches and the Logo_Flip are all included among the possible event ids
+generated).
+
+**Validates: Requirements 1.4**
+
+### Property 3: No event before 20 seconds
+
+For any scheduler state and any random draws, if the elapsed time since
+Page_Load_Time is less than 20000ms, `nextEvent` never returns an event.
+
+**Validates: Requirements 2.6**
+
+### Property 4: The scheduling curve never speeds past the floor and never slows down over time
+
+For any two elapsed times `e1 < e2`, the curve function that computes the
+target interval before the next eligible fire satisfies
+`curveIntervalMs(e1) >= curveIntervalMs(e2)` (non-increasing as time passes)
+and `curveIntervalMs(e) >= 6000` for every `e`.
+
+**Validates: Requirements 2.7**
+
+### Property 5: Glitch selection never repeats the last glitch and never picks an unavailable one
+
+For any non-empty set of available event ids and any `lastGlitchId`, the
+value returned by the selection function is either `null`, or a member of
+the available set; and if the available set contains any id other than
+`lastGlitchId`, the returned value is never equal to `lastGlitchId`. (When
+the available set's only member is `lastGlitchId` itself, returning `null`
+is the sole correct outcome, covering the "fire none if no element is
+present" case once the caller excludes the just-fired id from availability.)
+
+**Validates: Requirements 2.8, 2.14, 12.17, 12.18**
+
+### Property 6: Martha's log always reflects shard state, bound state and mail state, in that order of precedence
+
+For any set of found shard ids (a subset of the six `PanelId`s), any boolean
+`bound`, and any boolean `mailRead`, `buildMarthaLog(found, bound, mailRead)`
+satisfies:
+- if `bound` is true, the result is exactly the "She can't help you now."
+  line, regardless of `found` or `mailRead`;
+- otherwise, if `found` covers all six panel ids, the result ends with the
+  "You have them all. Now go, before the bell." line;
+- otherwise, the result ends with the Riddle of the first `PanelId` (in
+  Window_Order) not present in `found`;
+- and in both of the non-bound cases, if `mailRead` is true, the result
+  begins with the "He writes to all of them. Don't answer." line followed by
+  the content above.
+
+**Validates: Requirements 4.8, 4.10, 4.11, 4.12, 4.13**
+
+### Property 7: Console name lines never contain more than the first name
+
+For any non-empty string composed of one or more whitespace-separated words,
+a function that builds a name-bearing console log line from that string
+outputs text containing only the first word, and never the full original
+string when the original string has more than one word.
+
+**Validates: Requirements 4.14**
+
+### Property 8: The midnight predicate matches the stated window exactly
+
+For any `Date` value, `isMidnightWindow(date)` is true if and only if
+`date.getHours()` is less than 3.
+
+**Validates: Requirements 5.1, 5.2, 5.3**
+
+### Property 9: The choir crossfade keeps both volumes within range and moves them in opposite directions
+
+For any elapsed time `t` within `[0, 2000]` ms, the function computing the
+light-choir and anti-choir volumes at `t` returns a light-choir volume that
+is non-increasing as `t` grows (from 0.25 toward 0) and an anti-choir volume
+that is non-decreasing as `t` grows (from 0 toward 0.3), with both volumes
+always within `[0, 0.3]`.
+
+**Validates: Requirements 7.5**
+
+### Property 10: Pupil movement never exceeds the 3px limit regardless of cursor position
+
+For any current pupil offset within the 3px limit and any target cursor
+offset (including one far outside the limit), one lerp step moves the pupil
+toward the clamped target by exactly `0.08` of the remaining distance, and
+the resulting offset's distance from rest never exceeds 3px.
+
+**Validates: Requirements 8.4**
+
+### Property 11: Voice selection prefers an English male voice, then any English voice, then nothing
+
+For any list of voice-like objects (each with a `lang` and a `name`), if the
+list contains at least one voice whose `lang` starts with `en` and whose
+`name` matches the male-voice heuristic, `pickVoice` returns one such voice;
+otherwise, if the list contains at least one voice whose `lang` starts with
+`en`, `pickVoice` returns one such voice; otherwise `pickVoice` returns
+`null`.
+
+**Validates: Requirements 9.3**
+
+### Property 12: The door-channel decision table is total and matches the specified four cases
+
+For any combination of this tab's side (`'light' | 'dark'`) and an incoming
+message's side (`'light' | 'dark'`), the decision function returns exactly
+one of `{ toast, title, none }`, matching: `dark` tab + `dark` message →
+`toast`; `light` tab + `dark` message → `title`; any case with a `light`
+message → `none`.
+
+**Validates: Requirements 10.2, 10.3**
+
+### Property 13: The door-channel message never carries anything but the side
+
+For any side value passed to the message-building function, the resulting
+object has exactly one key, `side`, and no other property, for every
+possible input.
+
+**Validates: Requirements 10.9**
+
+### Property 14: The mail "To" and body name resolve through the same fallback chain
+
+For any combination of an optional typed address, an optional first name,
+both possibly absent, `resolveMailRecipient(address, firstName)` returns:
+the address when present; otherwise the first name when present; otherwise
+the literal `"you"`. The mail body built from the same two inputs contains
+exactly this resolved value (or `"you"` when both are absent) in the
+greeting position.
+
+**Validates: Requirements 11.19, 11.21**
+
+### Property 15: The subscriber store is a faithful round trip
+
+For any string set via `setSubscriberEmail`, calling `getSubscriberEmail`
+immediately afterward returns that exact string, until a different string is
+set, at which point it returns the new string.
+
+**Validates: Requirements 11.4**
+
+## Error Handling
+
+Every new browser-feature integration follows the same fail-silent shape
+already established by `playClip.ts` and `thud.ts`: wrap the call in
+try/catch, never call `console.error`/`console.warn`, never render a visible
+error, and let the surrounding feature continue to work.
+
+- **Audio (loops, speech, vibration, fullscreen).** `loopManager.startLoop`
+  mirrors `playClip`: construct the `<audio>` inside try/catch, attach an
+  `error` listener that does nothing, swallow the `play()` promise
+  rejection. `useSpeakOnce` checks `typeof window.speechSynthesis ===
+  'undefined'` before doing anything, and the 1.5s voice-list timeout is a
+  bounded wait rather than an indefinite hang. `navigator.vibrate` and
+  `requestFullscreen`/`exitFullscreen` are called through optional chaining
+  (`?.`) and wrapped in try/catch so a refusal, an unsupported browser, or an
+  iframe restriction never throws past the call site (Requirement 1.12,
+  6.13-6.14).
+- **DeviceOrientation.** The permission-prompt branch (Requirement 8.7) is
+  decided once by checking whether `DeviceOrientationEvent.requestPermission`
+  exists as a function; if it does, the feature is simply never engaged
+  (no prompt is ever shown), rather than calling it and catching a denial.
+- **BroadcastChannel.** `typeof BroadcastChannel === 'undefined'` short-circuits
+  the whole feature at the module level (Requirement 10.7); once created, the
+  channel's own `postMessage`/`onmessage` cannot throw for the small literal
+  payload used here, so no further try/catch is needed beyond construction.
+- **IntersectionObserver.** Both `PupilOverlay` and the existing
+  `MemberCounter`/`DaylightPage` pattern check `typeof IntersectionObserver
+  === 'undefined'` and fall back to the "always at rest" / "always visible"
+  state (Requirement 8.12, consistent with the codebase's existing
+  `DaylightPage.tsx` `Reveal` component).
+- **Storage.** Every new sessionStorage read/write (`meridian.subscribed`,
+  `meridian.mailShown`, the mute key, the door-toast/door-title "shown"
+  flags) goes exclusively through the existing `safeSession` wrapper
+  (`src/features/storage/safeStorage.ts`), which already guarantees a
+  try/catch boundary and an in-memory fallback — no new storage access
+  pattern is introduced (Requirement 7.10, 1.11).
+- **Missing images.** The jumpscare image and the glitch's dark-twin images
+  reuse plain `<img>` tags; a 404 degrades the same way any other image in
+  this codebase already does (broken image icon, no thrown error), which is
+  acceptable because every referenced asset (`congregation-dark.webp`,
+  `dark-elias.webp`, `jumpscare-elias.webp`, the four audio files) was
+  confirmed present under `public/` during design research.
+- **Martha_Function and console calls.** `window.martha` and every
+  `console.log` call are pure-data-in, `console.log`-out; there is no I/O to
+  fail, so no error handling is required beyond `buildMarthaLog` always
+  returning a string and `useConsoleLayer` only ever calling `console.log`
+  (never `.error`/`.warn`, per Requirement 4.5).
+
+## Testing Strategy
+
+**Property-based tests** (fast-check, already a dependency — see
+`package.json`), one test per property above, each tagged with a comment
+referencing its design property and configured for a minimum of 100 runs:
+
+```ts
+// Feature: glitches-jumpscare-sound, Property 1: for any sequence of
+// scheduler ticks and random draws, two fired events are always >= 6000ms apart
+test.prop([...], { numRuns: 100 })('...', () => { ... })
+```
+
+Each pure module introduced for this batch (`scheduler.ts`,
+`consoleLayer.ts`'s `buildMarthaLog`, `liveWindow`-style `isMidnightWindow`,
+`crossfade.ts`, the pupil `clampedLerpStep` helper, `pickVoice`, the
+door-channel decision function, the mail fallback-chain function, and
+`subscriber.ts`) is written with no DOM/React dependency specifically so it
+can be driven directly by fast-check generators, following the same
+separation already used by this codebase's `shatteredWindow.ts`,
+`liveWindow.ts`, and `email.ts`.
+
+**Unit and integration tests** (Vitest + Testing Library, matching the
+existing `*.test.tsx` convention in this codebase) cover everything the
+Correctness Properties section excludes:
+
+- Glitch visual swaps render the correct content/markup per id
+  (`Hero`, `Navbar`, `About`, `Shepherds` each get one example test per
+  glitch they own), and that accessible name/structure is unchanged.
+- Tab title sequence (`useTabCallTitle`) with fake timers: hide → "Come
+  back…" → 30s → "We're still waiting." → focus → restored title; and that
+  it never fires on `/reveal` or `/antimeridian/*` routes (structural, by
+  checking the hook is simply not mounted there, matching how
+  `useAbsenceTitle`'s existing tests are structured).
+- Console layer mount/unmount: exactly one `console.log` (plus the delayed
+  second one) per light-side page load, `window.martha` defined only on
+  Archive routes, never `console.error`/`console.warn` called.
+- Midnight dimming: a fixed-colour contrast assertion (reusing the same
+  computed-contrast approach the existing codebase comments reference in
+  `Hero.css`) confirms 4.5:1 is met at the dimmed values; `LivePill` renders
+  on the Vigil `EventCard` only when `useMidnightMode()` is true.
+- Jumpscare sequence: fake-timer-driven assertions of stage order and
+  duration (`white` 1200ms → `hold` 600ms → `image` 500ms → `black` 300ms →
+  navigate), matching the existing `DaylightPage.test.tsx` style; a reduced
+  motion variant asserting no zoom/shake class and no fullscreen/vibrate
+  calls; a mocked `requestFullscreen` rejection asserting no throw.
+- Audio Manager: mocked `Audio` constructor asserting `.loop`/`.volume` per
+  route (light choir only unlocked+light-side, anti-choir on every Archive
+  route except Daylight), and `SoundProvider`'s new mute-persistence
+  initializer/toggle against `safeSession` (reusing the existing
+  `safeStorage.test.ts` mocking approach).
+- Pupil overlay: rendered circle position/radius at rest matches the
+  percentages in Requirement 8.2; `IntersectionObserver`/`reducedMotion`
+  gating keeps the animation loop from starting; mounted only on the three
+  specified pages and only for Elias's portrait.
+- Speech: mocked `speechSynthesis`/`SpeechSynthesisUtterance` asserting
+  `speak()` called exactly once per session at each of the two call sites,
+  cancelled on unmount/mute, rate/pitch/volume constants correct, and that
+  the 1.5s voice-timeout path skips cleanly when `getVoices()` stays empty.
+- Door channel: two simulated "tabs" via two `BroadcastChannel` instances in
+  the same test (jsdom supports same-realm BroadcastChannel) confirming the
+  toast/title/no-op outcomes end-to-end, and the once-per-session guard via
+  `safeSession`.
+- Subscriber email + Mail: `NewsletterCard` submit seeds the store and the
+  flag; `useMailTrigger` fires at the 3-page/90s boundary and withholds while
+  on a Blocked_Screen; `MailDialog` focus trap/Escape/restore (reusing the
+  `Modal.tsx` test patterns already in this codebase) and its `LabelledField`
+  rows never share a text node (reusing the existing
+  `labelledFields.test.tsx` house rule).
+- Join hooks: Sticky_Note toggle/hide-when-joined/responsive placement;
+  two-line hero button links to `/join`; Members_Banner roll fires once per
+  visit, skips the roll under reduced motion, and the post-roll/joined
+  numbers match 114,203/114,204 exactly; Footer_Line swaps to the bound
+  variant; Logo_Flip renders upside-down only while `logoFlipped` is true and
+  never under reduced motion.
+- Safety-budget regression test (extending the existing pattern seen in
+  `batchB.safety.test.tsx`, which already scans source for safety-rule
+  violations): assert every new glitch/flash-style CSS transition/animation
+  duration referenced by this batch's content constants is `<= 250`ms where
+  applicable, and that every new animated component checks
+  `useReducedMotion()`/`prefers-reduced-motion` before animating.
+
+Per the project's existing balance (seen throughout this codebase: pure logic
+gets a property test, UI/timing gets a handful of concrete examples), unit
+tests here stay focused on one or two representative examples per behaviour
+rather than exhaustively re-deriving what the property tests above already
+guarantee for the underlying pure functions.

@@ -217,3 +217,26 @@
   box-shadow: 0 0 0 4px var(--color-bg, #f8f5ee), 0 0 0 5px var(--color-accent);
   cursor: default;
 }
+
+/* Bound ending: the reserved seat, with the player's name on the place card. */
+.testimonials__seat {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.testimonials__seat-name {
+  position: absolute;
+  left: 53%;
+  top: 50%;
+  max-width: 40%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  font-family: 'Pinyon Script', 'Petit Formal Script', cursive;
+  font-size: 15px;
+  line-height: 1;
+  color: #2a2420;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  pointer-events: none;
+}

@@ -92,11 +92,12 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
     return () => opener?.focus()
   }, [])
 
-  // One tap reveals one more clue, straight away. That's all Martha gives.
+  // Each tap reveals the next hint straight away. No waiting.
   const advance = useCallback((id: PanelId) => {
     setStates((prev) => {
-      if (prev[id].level >= 2) return prev
-      return { ...prev, [id]: { level: 2, levelShownAt: Date.now() } }
+      const s = prev[id]
+      if (s.level >= 3) return prev
+      return { ...prev, [id]: { level: s.level === 1 ? 2 : 3, levelShownAt: Date.now() } }
     })
   }, [])
 
@@ -201,9 +202,17 @@ function ClueEntry({ clue, state, onAdvance }: ClueEntryProps) {
           {clue.nudge}
         </p>
       )}
-      {state.level < 2 && (
+      {state.level >= 3 && (
+        <p className="am-martha__place">
+          <span aria-hidden="true" className="am-martha__arrow">
+            →{' '}
+          </span>
+          {clue.place}
+        </p>
+      )}
+      {state.level < 3 && (
         <button type="button" className="am-martha__hint" onClick={() => onAdvance(clue.id)}>
-          {MARTHA_PAGE_COPY.hintLabel}
+          {state.level === 1 ? MARTHA_PAGE_COPY.hintLabel : MARTHA_PAGE_COPY.showLabel}
         </button>
       )}
     </li>
