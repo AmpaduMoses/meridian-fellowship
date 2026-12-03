@@ -611,3 +611,15 @@
     font-size: 0.8rem;
   }
 }
+
+/* Archive menu: on tablets and up it gets its own full-width row under the brand,
+   with the eight files spread evenly from edge to edge. Phones keep the wrapped rows. */
+@media (min-width: 48rem) {
+  .am-root .am-header__inner .am-nav {
+    flex: 1 1 100%;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}

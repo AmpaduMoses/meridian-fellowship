@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react'
 import { MARTHA_CLUES, MARTHA_PAGE_COPY } from '../../../content/archive/marthaClues'
 import type { MarthaClue } from '../../../content/archive/marthaClues'
 import type { PanelId } from '../../../features/archive/rules/shatteredWindow'
-import { advanceClue, nextClueEnabled } from '../../../features/archive/rules/clueTimer'
+import { advanceClue, CLUE_DELAY_MS, nextClueEnabled } from '../../../features/archive/rules/clueTimer'
 import type { ClueState } from '../../../features/archive/rules/clueTimer'
 import { useShards } from './ShardsContext'
 import './MarthaPage.css'
@@ -14,10 +14,44 @@ export interface MarthaPageProps {
 
 type ClueStates = Record<PanelId, ClueState>
 
+const CLUES_KEY = 'meridian.marthaClues'
+
+/**
+ * Clue progress is kept for the whole visit, so the 60-second wait keeps counting
+ * while the page is closed and a revealed hint stays revealed.
+ */
 function initialStates(now: number): ClueStates {
+  let saved: Partial<ClueStates> = {}
+  try {
+    const raw = window.sessionStorage.getItem(CLUES_KEY)
+    if (raw) saved = JSON.parse(raw) as Partial<ClueStates>
+  } catch {
+    saved = {}
+  }
   const states = {} as ClueStates
-  for (const clue of MARTHA_CLUES) states[clue.id] = { level: 1, levelShownAt: now }
+  for (const clue of MARTHA_CLUES) {
+    const s = saved[clue.id]
+    states[clue.id] =
+      s && (s.level === 1 || s.level === 2 || s.level === 3) && typeof s.levelShownAt === 'number'
+        ? { level: s.level, levelShownAt: s.levelShownAt }
+        : { level: 1, levelShownAt: now }
+  }
   return states
+}
+
+function saveStates(states: ClueStates): void {
+  try {
+    window.sessionStorage.setItem(CLUES_KEY, JSON.stringify(states))
+  } catch {
+    // Storage unavailable: progress lasts only while the page is open.
+  }
+}
+
+/** "0:42" style time left before the next hint unlocks. */
+function timeLeft(state: ClueState, now: number): string {
+  const ms = Math.max(0, CLUE_DELAY_MS - (now - state.levelShownAt))
+  const s = Math.ceil(ms / 1000)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
 const BRIEF_KEY = 'meridian.marthaBriefSeen'
@@ -35,6 +69,9 @@ export function MarthaPage({ onClose }: MarthaPageProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const [now, setNow] = useState<number>(() => Date.now())
   const [states, setStates] = useState<ClueStates>(() => initialStates(Date.now()))
+  useEffect(() => {
+    saveStates(states)
+  }, [states])
   // The brief shows until the player dismisses it, then stays hidden for the visit.
   const [showBrief, setShowBrief] = useState<boolean>(() => {
     try {
@@ -196,7 +233,11 @@ function ClueEntry({ clue, state, now, onAdvance }: ClueEntryProps) {
           >
             {buttonLabel}
           </button>
-          {!enabled && <p className="am-martha__wait">{MARTHA_PAGE_COPY.waitNote}</p>}
+          {!enabled && (
+            <p className="am-martha__wait">
+              {MARTHA_PAGE_COPY.waitNote} <span className="am-martha__eta">({timeLeft(state, now)})</span>
+            </p>
+          )}
         </>
       )}
     </li>
