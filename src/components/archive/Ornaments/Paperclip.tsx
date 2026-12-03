@@ -18,7 +18,8 @@ export function Paperclip({ className }: PaperclipProps) {
     >
       <path
         d="M17 14V44A6 6 0 0 1 5 44V10A4.5 4.5 0 0 1 14 10V40A1.8 1.8 0 0 1 10.4 40V16"
-        stroke="color-mix(in oklab, var(--am-foreground) 55%, var(--am-stone))"
+        className="am-paperclip__wire"
+        stroke="#847d74"
       />
     </svg>
   )

@@ -161,3 +161,10 @@
     font-size: 1.7rem;
   }
 }
+
+/* The stroke attribute holds a hex fallback; modern browsers take this. */
+@supports (color: color-mix(in oklab, red 50%, blue)) {
+  .am-paperclip__wire {
+    stroke: color-mix(in oklab, var(--am-foreground) 55%, var(--am-stone));
+  }
+}

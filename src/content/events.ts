@@ -7,7 +7,7 @@ export interface EventContent {
   line: string;
   /** Vigil only. Shown once the player is bound. */
   boundLine?: string;
-  /** Path under public/. Undefined for the vigil (drawn candle instead). */
+  /** Path under public/. If missing, the card falls back to a drawn candle. */
   image?: string;
   imageAlt?: string;
 }
@@ -50,5 +50,7 @@ export const EVENTS: readonly EventContent[] = [
     time: '00:00 to',
     line: 'Members only. Every week since 1906.',
     boundLine: "We've saved you a seat.",
+    image: '/images/event-vigil.webp',
+    imageAlt: 'One new candle freshly lit in the dark, in front of rows of old candles burned down to stubs',
   },
 ];

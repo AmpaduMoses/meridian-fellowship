@@ -71,3 +71,14 @@
   background: color-mix(in oklab, var(--am-foreground) 45%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }
+
+/* SVG presentation attributes hold hex fallbacks; modern browsers take these. */
+@supports (color: color-mix(in oklab, red 50%, blue)) {
+  .am-lucia-note__herb-stem {
+    stroke: color-mix(in oklab, var(--am-glass-emerald) 35%, var(--am-ink));
+  }
+
+  .am-lucia-note__herb-leaf {
+    fill: color-mix(in oklab, var(--am-glass-emerald) 30%, var(--am-paper-stain));
+  }
+}

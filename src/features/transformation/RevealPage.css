@@ -7,6 +7,7 @@
   --rv-accent: #b8954a;
   --rv-text-muted: #4a443c;
   position: relative;
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -188,6 +189,7 @@
 }
 
 .reveal__processing {
+  min-height: 60vh;
   min-height: 60dvh;
   justify-content: center;
   background: transparent;

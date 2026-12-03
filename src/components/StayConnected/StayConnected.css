@@ -104,3 +104,117 @@
   font-weight: 600;
   letter-spacing: 0.12em;
 }
+
+/* Watch Live: a paused video player over the empty-pews photo. */
+.watch-live__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  overflow: hidden;
+  color: #f8f5ee;
+  background: #14161c url('/images/event-sunday.webp') center / cover no-repeat;
+  border-radius: 2px;
+}
+
+.watch-live__screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 12, 18, 0.55), rgba(10, 12, 18, 0.25) 40%, rgba(10, 12, 18, 0.75));
+  filter: none;
+  pointer-events: none;
+}
+
+.watch-live__screen > * {
+  position: relative;
+}
+
+/* Greyscale the photo to match the rest of the light side. */
+@supports (backdrop-filter: grayscale(1)) {
+  .watch-live__screen::before {
+    backdrop-filter: grayscale(1);
+  }
+}
+
+.watch-live__top,
+.watch-live__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.8rem;
+}
+
+.watch-live__status,
+.watch-live__viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.6);
+  letter-spacing: 0.06em;
+}
+
+.watch-live__status {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.watch-live__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a8f99;
+}
+
+.watch-live__play {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding-left: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248, 245, 238, 0.85);
+  background: rgba(10, 12, 18, 0.35);
+}
+
+.watch-live__countdown {
+  font-variant-numeric: tabular-nums;
+  color: #d9c38f;
+  letter-spacing: 0.04em;
+}
+
+.watch-live__locked {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+}
+
+.watch-live__join {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #b8954a;
+  color: #1f2a44;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.watch-live__join:focus-visible {
+  outline: 2px solid #f8f5ee;
+  outline-offset: 2px;
+}

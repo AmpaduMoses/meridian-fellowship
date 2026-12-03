@@ -49,13 +49,16 @@
   text-align: left;
   color: inherit;
   cursor: pointer;
+  background: rgba(128, 128, 128, 0.05);
   background: color-mix(in oklab, currentColor 5%, transparent);
+  border: 1px solid rgba(128, 128, 128, 0.45);
   border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
   border-radius: 2px;
   transition: background-color 200ms ease;
 }
 
 .am-root .am-trial__option:hover {
+  background: rgba(128, 128, 128, 0.12);
   background: color-mix(in oklab, currentColor 12%, transparent);
 }
 
@@ -207,6 +210,7 @@
   /* Solid paper so the blood drips never show through the label. */
   background: #f1e8d2;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  border: 1px solid rgba(128, 128, 128, 0.45);
   border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
   border-radius: 2px;
 }

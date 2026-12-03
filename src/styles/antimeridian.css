@@ -882,80 +882,80 @@ body.am-body {
 @supports (color: oklch(0 0 0)) {
   .am-root {
   
-  --am-background: oklch(0.135 0.008 359.9);
+    --am-background: oklch(0.135 0.008 359.9);
   
-  --am-foreground: oklch(0.909 0.023 84.6);
+    --am-foreground: oklch(0.909 0.023 84.6);
   
-  --am-card: oklch(0.175 0.014 10.2);
+    --am-card: oklch(0.175 0.014 10.2);
   
-  --am-card-foreground: oklch(0.909 0.023 84.6);
+    --am-card-foreground: oklch(0.909 0.023 84.6);
   
-  --am-muted: oklch(0.239 0.026 15);
+    --am-muted: oklch(0.239 0.026 15);
   
-  --am-muted-foreground: oklch(0.74 0.03 82);
+    --am-muted-foreground: oklch(0.74 0.03 82);
   
-  --am-border: oklch(0.477 0.067 85.4 / 45%);
+    --am-border: oklch(0.477 0.067 85.4 / 45%);
   
-  --am-primary: oklch(0.423 0.15 26.6);
+    --am-primary: oklch(0.423 0.15 26.6);
   
-  --am-blood: oklch(0.554 0.217 27);
+    --am-blood: oklch(0.554 0.217 27);
   
-  --am-blood-text: oklch(0.68 0.18 25);
+    --am-blood-text: oklch(0.68 0.18 25);
   
-  --am-gold: oklch(0.477 0.067 85.4);
+    --am-gold: oklch(0.477 0.067 85.4);
   
-  --am-gold-bright: oklch(0.72 0.09 87.9);
+    --am-gold-bright: oklch(0.72 0.09 87.9);
   
-  --am-paper: oklch(0.839 0.053 89);
+    --am-paper: oklch(0.839 0.053 89);
   
-  --am-paper-stain: oklch(0.55 0.08 65);
+    --am-paper-stain: oklch(0.55 0.08 65);
   
-  --am-ink: oklch(0.22 0.025 30);
+    --am-ink: oklch(0.22 0.025 30);
   
-  --am-candle: oklch(0.72 0.14 62);
+    --am-candle: oklch(0.72 0.14 62);
   
-  --am-abyss: oklch(0.09 0.005 0);
+    --am-abyss: oklch(0.09 0.005 0);
   
-  --am-stone: oklch(0.21 0.01 55);
+    --am-stone: oklch(0.21 0.01 55);
   
-  --am-ink-blue: oklch(0.36 0.13 262);
+    --am-ink-blue: oklch(0.36 0.13 262);
   
-  --am-biro: oklch(0.4 0.15 255);
+    --am-biro: oklch(0.4 0.15 255);
   
-  --am-glass-ruby: oklch(0.58 0.23 25);
+    --am-glass-ruby: oklch(0.58 0.23 25);
   
-  --am-glass-amber: oklch(0.8 0.16 78);
+    --am-glass-amber: oklch(0.8 0.16 78);
   
-  --am-glass-emerald: oklch(0.66 0.17 155);
+    --am-glass-emerald: oklch(0.66 0.17 155);
   
-  --am-glass-sapphire: oklch(0.55 0.19 258);
+    --am-glass-sapphire: oklch(0.55 0.19 258);
   
-  --am-glass-violet: oklch(0.55 0.2 305);
+    --am-glass-violet: oklch(0.55 0.2 305);
   
-  --am-glass-rose: oklch(0.7 0.17 5);
+    --am-glass-rose: oklch(0.7 0.17 5);
   
 
-  --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
+    --am-shadow-deep: 0 24px 50px -20px oklch(0 0 0 / 0.85);
   }
 
   .am-root.am-morning {
   
-  --am-background: oklch(0.973 0.009 85);
+    --am-background: oklch(0.973 0.009 85);
   
-  --am-foreground: oklch(0.235 0.014 55);
+    --am-foreground: oklch(0.235 0.014 55);
   
-  --am-card: oklch(0.99 0.004 91.5);
+    --am-card: oklch(0.99 0.004 91.5);
   
-  --am-muted: oklch(0.94 0.01 91.5);
+    --am-muted: oklch(0.94 0.01 91.5);
   
-  --am-muted-foreground: oklch(0.43 0.02 65);
+    --am-muted-foreground: oklch(0.43 0.02 65);
   
-  --am-border: oklch(0.84 0.025 80);
+    --am-border: oklch(0.84 0.025 80);
   
-  --am-gold: oklch(0.72 0.09 87.9);
+    --am-gold: oklch(0.72 0.09 87.9);
   
-  --am-gold-bright: oklch(0.62 0.08 85);
+    --am-gold-bright: oklch(0.62 0.08 85);
   
-  --am-candle: oklch(0.93 0.07 92);
+    --am-candle: oklch(0.93 0.07 92);
   }
 }

@@ -67,11 +67,13 @@
 
 .am-root .am-scene--top {
   top: 0;
+  height: min(100vh, 64rem);
   height: min(100svh, 64rem);
 }
 
 .am-root .am-scene--rise {
   bottom: 0;
+  height: min(85vh, 52rem);
   height: min(85svh, 52rem);
 }
 
