@@ -9,16 +9,40 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink as RouterNavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../Logo/Logo';
+import { SoundToggleLight } from '../SoundToggleLight/SoundToggleLight';
 import { navContent } from '../../content/nav';
 import type { NavLink } from '../../content/nav';
 import './Navbar.css';
 
-/** Where a link goes. Anchors always point at the homepage, so they work from any page. */
-function linkTarget(link: NavLink): string {
-  return link.kind === 'route' ? link.href : `/${link.href}`;
+/** One nav item. Anchors always point at the homepage, so they work from any page. */
+function NavItem({
+  link,
+  className,
+  onClick,
+}: {
+  link: NavLink;
+  className: string;
+  onClick?: () => void;
+}): React.ReactElement {
+  if (link.kind === 'route') {
+    return (
+      <RouterNavLink
+        to={link.href}
+        className={({ isActive }) => (isActive ? `${className} ${className}--active` : className)}
+        onClick={onClick}
+      >
+        {link.label}
+      </RouterNavLink>
+    );
+  }
+  return (
+    <Link to={{ pathname: '/', hash: link.href }} className={className} onClick={onClick}>
+      {link.label}
+    </Link>
+  );
 }
 
 /** Scroll to a homepage section once it exists (it may still be rendering after navigation). */
@@ -71,9 +95,7 @@ export function Navbar(): React.ReactElement {
           <ul className="navbar__links" role="list">
             {navContent.links.map((link) => (
               <li key={link.href}>
-                <Link to={linkTarget(link)} className="navbar__link">
-                  {link.label}
-                </Link>
+                <NavItem link={link} className="navbar__link" />
               </li>
             ))}
           </ul>
@@ -81,6 +103,8 @@ export function Navbar(): React.ReactElement {
             {navContent.ctaLabel}
           </Link>
         </nav>
+
+        <SoundToggleLight />
 
         {/* ── Hamburger button (mobile only) ──────────────── */}
         <button
@@ -105,13 +129,7 @@ export function Navbar(): React.ReactElement {
         <ul className="navbar__mobile-links" role="list">
           {navContent.links.map((link) => (
             <li key={link.href}>
-              <Link
-                to={linkTarget(link)}
-                className="navbar__mobile-link"
-                onClick={closeMenu}
-              >
-                {link.label}
-              </Link>
+              <NavItem link={link} className="navbar__mobile-link" onClick={closeMenu} />
             </li>
           ))}
         </ul>

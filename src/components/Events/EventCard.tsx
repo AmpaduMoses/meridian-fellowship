@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar } from 'lucide-react';
+import { Calendar, Clock } from 'lucide-react';
 import type { EventContent } from '../../content/events';
 import { formatEventDate } from '../../features/events/formatEventDate';
 import { VigilCandle } from './VigilCandle';
@@ -34,7 +34,9 @@ export function EventCard({ event, date, bound }: EventCardProps): React.ReactEl
         <p className="event-card__when">
           <Calendar className="event-card__icon" size={16} aria-hidden="true" />
           <time dateTime={date.toISOString().slice(0, 10)}>{dateLabel}</time>
-          <span aria-hidden="true"> · </span>
+        </p>
+        <p className="event-card__when">
+          <Clock className="event-card__icon" size={16} aria-hidden="true" />
           <span>{event.time}</span>
         </p>
       </div>

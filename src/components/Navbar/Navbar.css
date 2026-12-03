@@ -246,3 +246,10 @@
     transition: none;
   }
 }
+
+.navbar__link--active,
+.navbar__mobile-link--active {
+  color: var(--color-accent-text, #85651F);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}

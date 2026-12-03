@@ -15,12 +15,15 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
 import { Navbar } from './Navbar';
+import { SoundProvider } from '../../features/archive/audio/SoundContext';
 import { navContent } from '../../content/nav';
 
 function renderNavbar() {
   return render(
     <MemoryRouter>
-      <Navbar />
+      <SoundProvider>
+        <Navbar />
+      </SoundProvider>
     </MemoryRouter>
   );
 }
@@ -134,4 +137,27 @@ describe('Navbar', () => {
     fireEvent.click(hamburger);
     expect(hamburger).toHaveAttribute('aria-label', 'Open navigation menu');
   });
+
+  it('anchor links point at the homepage hash and the Prayer link is a route', () => {
+    renderNavbar();
+    expect(screen.getAllByRole('link', { name: 'About' })[0]).toHaveAttribute('href', '/#about');
+    expect(screen.getAllByRole('link', { name: 'Prayer' })[0]).toHaveAttribute('href', '/prayer');
+  });
+
+  it('marks the Prayer link aria-current on /prayer', () => {
+    render(
+      <MemoryRouter initialEntries={['/prayer']}>
+        <SoundProvider>
+          <Navbar />
+        </SoundProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getAllByRole('link', { name: 'Prayer' })[0]).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('hosts the sound toggle', () => {
+    renderNavbar();
+    expect(screen.getByRole('button', { pressed: true })).toHaveClass('sound-toggle-light');
+  });
 });
+

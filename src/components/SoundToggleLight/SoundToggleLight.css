@@ -39,3 +39,20 @@
   z-index: 20;
   color: #e8e0d0;
 }
+
+/* On the light side the toggle floats in the bottom-left corner, out of the navbar,
+   and lifts above the cookie banner while that is showing. */
+.navbar .sound-toggle-light {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + var(--cookie-banner-height, 0px));
+  z-index: 35;
+  color: #1f2a44;
+  background: rgba(248, 245, 238, 0.94);
+  border-color: rgba(184, 149, 74, 0.8);
+  box-shadow: 0 2px 8px rgba(31, 42, 68, 0.15);
+}
+
+.navbar .sound-toggle-light:hover {
+  background: #f8f5ee;
+}

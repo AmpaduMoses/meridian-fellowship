@@ -141,17 +141,17 @@ Rules that apply to every task: all copy lives in `src/content`; no `any`; nothi
     - _Requirements: 9.4 to 9.14_
 
 - [ ] 11. Navbar, Homepage, Layout and App wiring
-  - [-] 11.1 Update `Navbar`
+  - [x] 11.1 Update `Navbar`
     - Anchor links as `Link to={{ pathname: '/', hash }}`; `NavLink` for Prayer with `aria-current`; host `SoundToggleLight`
     - _Requirements: 2.2, 15.2_
-  - [-] 11.2 Compose the Homepage and add hash scrolling
+  - [x] 11.2 Compose the Homepage and add hash scrolling
     - Section order: Gatherings, Events, HomeVisits, PrayerHomeCard, Testimonials, StayConnected, FAQ, Martha note
     - Scroll to `location.hash` after navigation; `behavior: 'auto'` under reduced motion
     - _Requirements: 1.1, 2.3, 5.1, 7.1, 8.1_
-  - [-] 11.3 Render `CookieBanner` in `Layout`
+  - [x] 11.3 Render `CookieBanner` in `Layout`
     - Not on `/reveal` or `/antimeridian/*`
     - _Requirements: 6.1, 6.7_
-  - [~] 11.4 Update `App.tsx`
+  - [-] 11.4 Update `App.tsx`
     - Add the `/prayer` route under `Layout`; wrap routes in `JudgeProvider` and the hoisted `SoundProvider`; wrap lazy `ArchiveRoutes` in `ArchiveErrorBoundary`
     - _Requirements: 2.1, 13.1, 15.2, 16.1, 17.1_
   - [ ]* 11.5 Write Navbar and routing tests

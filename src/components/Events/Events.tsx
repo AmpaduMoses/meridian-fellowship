@@ -23,9 +23,12 @@ export function Events(): React.ReactElement {
         </h2>
         <div className="events__rule" aria-hidden="true" />
         <div className="events__grid">
-          {EVENTS.map((event) => (
-            <EventCard key={event.id} event={event} date={nextWeekday(today, event.weekday)} bound={bound} />
-          ))}
+          {EVENTS.map((event) => ({ event, date: nextWeekday(today, event.weekday) }))
+            // Soonest first, so the dates read in order.
+            .sort((a, b) => a.date.getTime() - b.date.getTime())
+            .map(({ event, date }) => (
+              <EventCard key={event.id} event={event} date={date} bound={bound} />
+            ))}
         </div>
       </div>
     </section>

@@ -32,6 +32,7 @@ export function VisitForm(): React.ReactElement {
 
   return (
     <form className="visit-form" onSubmit={handleSubmit}>
+      <p className="visit-form__fiction-note">{homeVisitsContent.fictionNote}</p>
       {homeVisitsContent.fields.map((field) => {
         const id = `${idPrefix}-${field.id}`;
         return (
@@ -43,6 +44,8 @@ export function VisitForm(): React.ReactElement {
               id={id}
               type="text"
               className="visit-form__input"
+              placeholder={field.placeholder}
+              autoComplete="off"
               value={values[field.id]}
               onChange={(e) => setValues((v) => ({ ...v, [field.id]: e.target.value }))}
             />

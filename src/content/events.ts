@@ -21,7 +21,7 @@ export const EVENTS: readonly EventContent[] = [
     title: 'Sunday Worship',
     weekday: 0,
     time: '10:00 to 11:30',
-    line: 'Come as you are.',
+    line: "Bring a friend. There's always room.",
     image: '/images/congregation-light.webp',
     imageAlt: 'A congregation gathered for Sunday worship',
   },
