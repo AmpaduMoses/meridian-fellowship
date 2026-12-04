@@ -6,8 +6,11 @@ import './CookieBanner.css'
 const HEIGHT_VAR = '--cookie-banner-height'
 
 export function CookieBanner() {
+  // Hidden once accepted, or once closed for this visit (closing is not accepting).
   const [accepted, setAccepted] = useState<boolean>(
-    () => safeSession.get(cookiesContent.storageKey) === cookiesContent.acceptedValue,
+    () =>
+      safeSession.get(cookiesContent.storageKey) === cookiesContent.acceptedValue ||
+      safeSession.get(cookiesContent.dismissedKey) === '1',
   )
   const ref = useRef<HTMLDivElement>(null)
 
@@ -36,6 +39,11 @@ export function CookieBanner() {
     setAccepted(true)
   }
 
+  const dismiss = () => {
+    safeSession.set(cookiesContent.dismissedKey, '1')
+    setAccepted(true)
+  }
+
   return (
     <div ref={ref} className="cookie-banner" role="region" aria-label={cookiesContent.regionLabel}>
       <p className="cookie-banner__text">{cookiesContent.text}</p>
@@ -46,7 +54,7 @@ export function CookieBanner() {
         type="button"
         className="cookie-banner__close"
         aria-label={cookiesContent.closeLabel}
-        onClick={accept}
+        onClick={dismiss}
       >
         <span aria-hidden="true">×</span>
       </button>

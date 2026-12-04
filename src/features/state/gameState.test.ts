@@ -129,7 +129,7 @@ describe('storage helpers', () => {
     expect(window.sessionStorage.getItem('meridian.cookies')).toBe('accepted')
   })
 
-  it('clearGameState forgets everything except cookie, full-screen and sound choices', () => {
+  it('clearGameState forgets everything except the sound mute', () => {
     window.sessionStorage.setItem('meridian.fullName', 'Ada')
     window.sessionStorage.setItem('meridian.shards', ALL)
     window.sessionStorage.setItem('meridian.prayer', '{}')
@@ -140,7 +140,7 @@ describe('storage helpers', () => {
     expect(window.sessionStorage.getItem('meridian.fullName')).toBeNull()
     expect(window.sessionStorage.getItem('meridian.shards')).toBeNull()
     expect(window.sessionStorage.getItem('meridian.prayer')).toBeNull()
-    expect(window.sessionStorage.getItem('meridian.cookies')).toBe('accepted')
+    expect(window.sessionStorage.getItem('meridian.cookies')).toBeNull()
     expect(window.sessionStorage.getItem('meridian.muted')).toBe('muted')
     expect(window.sessionStorage.getItem('other.app')).toBe('x')
   })

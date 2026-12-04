@@ -46,12 +46,8 @@ const MEMBER_ONLY_KEYS: readonly string[] = [
 ]
 const MEMBER_ONLY_PREFIXES: readonly string[] = ['meridian.spoken.']
 
-/** Visitor preferences that survive "Start over". */
-export const KEEP_ON_RESET: readonly string[] = [
-  'meridian.cookies',
-  'meridian.fullscreenHint',
-  'meridian.muted',
-]
+/** The only choice that survives "Start over": sound muted. Everything else starts fresh. */
+export const KEEP_ON_RESET: readonly string[] = ['meridian.muted']
 
 export type Snapshot = Readonly<Record<string, string | undefined>>
 
@@ -141,7 +137,7 @@ export function applyGameRules(): void {
   }
 }
 
-/** Forgets the player and all progress. Keeps cookie, full-screen and sound choices. */
+/** Forgets the player, all progress and every notice choice. Keeps only the sound mute. */
 export function clearGameState(): void {
   const store = storage()
   if (!store) return
