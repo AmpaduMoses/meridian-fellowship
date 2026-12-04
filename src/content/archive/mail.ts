@@ -37,10 +37,6 @@ export const mailContent: MailContent = {
 export const SUBSCRIBED_KEY = 'meridian.subscribed'
 export const MAIL_SHOWN_KEY = 'meridian.mailShown'
 
-/** The soft chime reuses an existing clip, played at very low volume (Requirement 11.13). */
-export const MAIL_CHIME_SRC = '/audio/flip-sting.mp3'
-export const MAIL_CHIME_VOLUME = 0.08
-
 /** Notification triggers (Requirement 11.6). */
 export const MAIL_TRIGGER = {
   pagesOpened: 3,

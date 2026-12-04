@@ -47,8 +47,6 @@ const pathname = () => screen.getByTestId('where').textContent
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
-  // The Way Out and the trials need the whole window: all six shards.
-  window.sessionStorage.setItem('meridian.shards', JSON.stringify(['the-wolf', 'the-last-supper', 'the-kiss', 'the-denial', 'the-trial', 'peters-cross']))
   window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   clearProgress()
   forced.found = null
@@ -95,6 +93,8 @@ describe('route guards', () => {
   })
 
   it.each(GUARDED)('%s renders when its flag is set', async (path, flag) => {
+    storeWholeWindow()
+    if (flag === 'mirrorPassed') setProgress('trialWon')
     setProgress(flag)
     renderAt(path)
     await screen.findByRole('heading', { level: 1 }, { timeout: 15000 })
@@ -103,6 +103,7 @@ describe('route guards', () => {
 })
 
 describe('Martha trial page', () => {
+  beforeEach(storeWholeWindow)
   const correctFor = (question: string) => {
     const q = MARTHA_QUESTIONS.find((m) => m.question === question)
     if (!q) throw new Error(`unknown question: ${question}`)
@@ -145,6 +146,7 @@ describe('Martha trial page', () => {
 })
 
 describe("Lucia's trial page", () => {
+  beforeEach(storeWholeWindow)
   it('never opens the door and never sets trialWon', async () => {
     const user = userEvent.setup()
     renderAt('/antimeridian/way-out/lucia')

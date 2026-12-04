@@ -5,8 +5,6 @@ import { MembershipCard } from '../../components/archive/Member/MembershipCard'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { membershipContent as c } from '../../content/archive/membership'
-import { useSound } from '../../features/archive/audio/SoundContext'
-import { playThud } from '../../features/archive/audio/thud'
 import { readStoredFullName } from '../../features/archive/playerName'
 import { UNRECORDED_NAME, normalizeName } from '../../features/archive/rules/member'
 import { usePageMeta } from '../../features/archive/usePageMeta'
@@ -26,7 +24,6 @@ function prefersReducedMotion(): boolean {
 export default function MembershipPage() {
   usePageMeta(c.metaTitle, c.metaDescription)
   const { fullName, issueCard } = useMember()
-  const { canPlay: soundOn } = useSound()
   const [stored] = useState(readStoredFullName)
   const [name, setName] = useState(stored ?? fullName)
   const [stage, setStage] = useState<Stage>(stored ? 'stamped' : 'idle')
@@ -44,11 +41,10 @@ export default function MembershipPage() {
         window.clearInterval(timer)
         setStage('stamped')
         setAnnounce(c.issuedAnnouncement)
-        if (soundOn) playThud()
       }
     }, TYPE_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [stage, cardName, soundOn])
+  }, [stage, cardName])
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -60,7 +56,6 @@ export default function MembershipPage() {
     if (prefersReducedMotion()) {
       setStage('stamped')
       setAnnounce(c.issuedAnnouncement)
-      if (soundOn) playThud()
     } else {
       setStage('typing')
     }

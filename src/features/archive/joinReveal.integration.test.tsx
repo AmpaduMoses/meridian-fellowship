@@ -57,6 +57,10 @@ function join() {
   saveSignup('Ada Lovelace', ANSWERS, new Date('2026-12-01T00:51:00'))
 }
 
+// The Way Out, the trials and the later pages need the whole window: all six shards.
+function storeWholeWindow() {
+  window.sessionStorage.setItem('meridian.shards', JSON.stringify(['the-wolf', 'the-last-supper', 'the-kiss', 'the-denial', 'the-trial', 'peters-cross']))
+}
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
@@ -109,6 +113,7 @@ describe('small fixes', () => {
 
   it('the Daylight page has the St Peter note before "To morning"', async () => {
     join()
+    storeWholeWindow()
     setProgress('trialWon')
     setProgress('mirrorPassed')
     const { container } = renderArchive('/antimeridian/daylight')
@@ -169,12 +174,12 @@ describe('the answers in the archive', () => {
 })
 
 describe('the bound ending', () => {
-  it('Kept binds the player and "Return to your seat" fades to white, then lands on the homepage', async () => {
+  it('Kept binds the player and "Return to the church" fades to white, then lands on the homepage', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     join()
     setProgress('riteDone')
     const { container } = renderArchive('/antimeridian/kept')
-    const button = await screen.findByRole('button', { name: 'Return to your seat' }, { timeout: 15000 })
+    const button = await screen.findByRole('button', { name: 'Return to the church' }, { timeout: 15000 })
     // setBound runs in a passive effect, which can flush after the button appears under fake timers.
     await vi.waitFor(() => expect(isBound()).toBe(true))
     expect(window.sessionStorage.getItem('meridian.bound')).toBe('true')
@@ -193,7 +198,7 @@ describe('the bound ending', () => {
     join()
     setProgress('riteDone')
     renderArchive('/antimeridian/kept')
-    await screen.findByRole('button', { name: 'Return to your seat' }, { timeout: 15000 })
+    await screen.findByRole('button', { name: 'Return to the church' }, { timeout: 15000 })
     act(() => {
       vi.advanceTimersByTime(9000)
     })
@@ -210,7 +215,7 @@ describe('the bound ending', () => {
     setProgress('riteDone')
     renderArchive('/antimeridian/kept')
     const user = userEvent.setup()
-    await user.click(await screen.findByRole('button', { name: 'Return to your seat' }, { timeout: 15000 }))
+    await user.click(await screen.findByRole('button', { name: 'Return to the church' }, { timeout: 15000 }))
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
   })
 
@@ -263,6 +268,8 @@ describe('the bound ending', () => {
 
   it("scratches through Lucia's door in The Way Out and cannot be opened", async () => {
     join()
+    storeWholeWindow()
+    setProgress('riteDone')
     setBound(true)
     renderArchive('/antimeridian/way-out')
     const list = await screen.findByRole('list', { name: 'The three doors' }, { timeout: 15000 })
@@ -273,6 +280,8 @@ describe('the bound ending', () => {
 
   it("redirects a direct visit to Lucia's game back to The Way Out while bound", async () => {
     join()
+    storeWholeWindow()
+    setProgress('riteDone')
     setBound(true)
     renderArchive('/antimeridian/way-out/lucia')
     await vi.waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent(/^\/antimeridian\/way-out$/), {
@@ -282,6 +291,7 @@ describe('the bound ending', () => {
 
   it("keeps Lucia's door open when the player is not bound", async () => {
     join()
+    storeWholeWindow()
     renderArchive('/antimeridian/way-out')
     const list = await screen.findByRole('list', { name: 'The three doors' }, { timeout: 15000 })
     expect(within(list).getAllByRole('link')).toHaveLength(3)
@@ -317,6 +327,8 @@ describe('the bound ending', () => {
 
   it('resets the bound flag when the player passes the Mirror Room', async () => {
     join()
+    storeWholeWindow()
+    setProgress('riteDone')
     setBound(true)
     setProgress('trialWon')
     const user = userEvent.setup()

@@ -136,24 +136,6 @@ describe('the Reveal', () => {
     expect(container.querySelector('.am-membership__seal')).not.toBeNull()
   })
 
-  it('titles the tab "Nobody would notice, Ada." when the player leaves after the reveal', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true })
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    renderReveal()
-    document.title = 'Welcome'
-    setVisibility('hidden')
-    expect(document.title).toBe('Welcome')
-    setVisibility('visible')
-
-    await user.click(screen.getByRole('button', { name: 'Accept' }))
-    advance(2000)
-    advance(2000)
-    advance(10)
-    setVisibility('hidden')
-    expect(document.title).toBe('Nobody would notice, Ada.')
-    setVisibility('visible')
-    expect(document.title).toBe('Welcome')
-  })
 
   it('uses a crossfade instead of a spin with reduced motion', async () => {
     reduced.value = true

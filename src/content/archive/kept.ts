@@ -35,5 +35,5 @@ export const keptContent: KeptContent = {
   bound: 'You are bound.',
   receivedBy: 'Received by: L.B.',
   sealText: 'BOUND',
-  returnLabel: 'Return to your seat',
+  returnLabel: 'Return to the church',
 };

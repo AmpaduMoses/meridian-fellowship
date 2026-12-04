@@ -17,11 +17,10 @@ export const JUMPSCARE_TIMING = {
 } as const
 
 export const JUMPSCARE_IMAGE = '/images/jumpscare-elias.webp'
-export const JUMPSCARE_STING = '/audio/sting.mp3'
 export const JUMPSCARE_VIBRATION: readonly number[] = [90, 40, 160]
 export const JUMPSCARE_ZOOM = 1.08
 
 export const jumpscareContent: JumpscareContent = {
-  finalLine: "Midnight vigil tonight at 00:00. We've saved you a seat.",
+  finalLine: "Friday Midnight Vigil, 00:00. We've saved you a seat.",
   finalLineDelayMs: JUMPSCARE_TIMING.finalLineDelayMs,
 }

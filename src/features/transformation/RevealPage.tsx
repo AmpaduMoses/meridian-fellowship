@@ -16,7 +16,6 @@ import { useSound } from '../archive/audio/SoundContext'
 import { firstNameOf, isJoined, readAnswers, readFullName, readJoinedAt } from '../registration/storage'
 import { AcceptCross } from './AcceptCross'
 import { buildRevealLines } from './revealLines'
-import { useAbsenceTitle } from './useAbsenceTitle'
 import '../../pages/archive/MembershipPage.css'
 import './RevealPage.css'
 
@@ -41,7 +40,6 @@ function Reveal() {
   const enterRef = useRef<HTMLAnchorElement>(null)
 
   const afterReveal = stage === 'lines' || stage === 'card'
-  useAbsenceTitle(firstName, afterReveal)
 
   // Once, as the cross turns: the light choir gives way to the dark-side ambience over 2s.
   const { canPlay } = useSound()

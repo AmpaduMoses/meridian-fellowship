@@ -25,7 +25,7 @@
 
 .am-root .am-corr__top {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 4rem 2.5rem;
   margin-top: 4rem;
@@ -39,7 +39,16 @@
 
 .am-root .am-corr__stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4rem;
+}
+
+/* Grid items may shrink below their content, so a wide table scrolls
+   inside its own box instead of stretching the page off-screen. */
+.am-root .am-corr__top > *,
+.am-root .am-corr__bottom > *,
+.am-root .am-corr__stack > * {
+  min-width: 0;
 }
 
 /* Ruth's letter */
@@ -381,7 +390,7 @@
 /* Minutes and table */
 .am-root .am-corr__bottom {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 2.5rem;
   margin-top: 3.5rem;
@@ -467,7 +476,7 @@
 
 .am-root .am-corr__objects {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin-top: 2rem;
 }

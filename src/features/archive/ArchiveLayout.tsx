@@ -6,8 +6,7 @@ import { useConsoleLayer } from '../console/useConsoleLayer'
 import { readStoredFullName } from './playerName'
 import { signupUi } from '../../content/signup'
 import { useJudge } from '../judge/JudgeProvider'
-import { firstNameOf, isJoined, readJoinedAt } from '../registration/storage'
-import { useAbsenceTitle } from '../transformation/useAbsenceTitle'
+import { isJoined, readJoinedAt } from '../registration/storage'
 import { MailNotification } from '../../components/archive/MailNotification'
 import { ContentNote } from '../../components/archive/ContentNote/ContentNote'
 import {
@@ -46,7 +45,6 @@ function ArchiveFrame() {
   // Judge mode seeds no real name: the archive shows the placeholder [unrecorded] (JUDGE_NAME) for an empty name.
   const [seedName] = useState<string | undefined>(() => readStoredFullName())
   const [seedJoinedAt] = useState<Date | undefined>(() => readJoinedAt())
-  useAbsenceTitle(firstNameOf(seedName) || undefined)
   const [noteOpen, setNoteOpen] = useState<boolean>(() => !hasSeenContentNote())
   const pageRef = useRef<HTMLDivElement>(null)
 
