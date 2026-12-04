@@ -33,7 +33,6 @@ function setup(found: string[] = []) {
 }
 
 const tab = () => screen.getByRole('button', { name: MARTHA_PAGE_COPY.tabLabel })
-const tick = (ms: number) => act(() => void vi.advanceTimersByTime(ms))
 
 describe('MarthaPage', () => {
   beforeEach(() => {
@@ -54,31 +53,25 @@ describe('MarthaPage', () => {
     expect(dialog.querySelector('[class*="blood"]')).toBeNull()
   })
 
-  it('"Another hint" is disabled at 59s and enabled at 60s', () => {
+  it('"Another hint" is enabled straight away, with no waiting', () => {
     const { user } = setup()
     user.click(tab())
     const dialog = screen.getByRole('dialog')
     const hints = () => within(dialog).getAllByRole('button', { name: MARTHA_PAGE_COPY.hintLabel })
     expect(hints()).toHaveLength(MARTHA_CLUES.length)
-    tick(59_000)
-    for (const b of hints()) expect(b).toBeDisabled()
-    tick(1_000)
     for (const b of hints()) expect(b).toBeEnabled()
   })
 
-  it('"Show me" is enabled 60s after the nudge appears', () => {
+  it('"Show me" is enabled as soon as the nudge appears', () => {
     const { user } = setup()
     user.click(tab())
     const dialog = screen.getByRole('dialog')
-    tick(60_000)
     user.click(within(dialog).getAllByRole('button', { name: MARTHA_PAGE_COPY.hintLabel })[0])
     expect(within(dialog).getByText(MARTHA_CLUES[0].nudge)).toBeInTheDocument()
-    const show = () => within(dialog).getByRole('button', { name: MARTHA_PAGE_COPY.showLabel })
-    expect(show()).toBeDisabled()
-    tick(59_000)
-    expect(show()).toBeDisabled()
-    tick(1_000)
-    expect(show()).toBeEnabled()
+    const show = within(dialog).getByRole('button', { name: MARTHA_PAGE_COPY.showLabel })
+    expect(show).toBeEnabled()
+    user.click(show)
+    expect(within(dialog).getByText(MARTHA_CLUES[0].place)).toBeInTheDocument()
   })
 
   it('lists all six shard names, crossed through when found', () => {

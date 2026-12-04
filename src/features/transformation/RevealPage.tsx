@@ -8,7 +8,12 @@ import { MemberProvider } from '../../components/archive/Member/MemberContext'
 import { MembershipCard } from '../../components/archive/Member/MembershipCard'
 import { ProcessingInitiation } from '../../components/archive/PentagramLoader'
 import { revealContent as copy, signupUi } from '../../content/signup'
+import { speechContent } from '../../content/speech'
+import { useSpeakOnce } from '../speech/useSpeakOnce'
 import { archivePath } from '../archive/routes'
+import { crossfadeChoirs } from '../archive/audio/loopManager'
+import { FLIP_STING_SRC, playClip } from '../archive/audio/playClip'
+import { useSound } from '../archive/audio/SoundContext'
 import { firstNameOf, isJoined, readAnswers, readFullName, readJoinedAt } from '../registration/storage'
 import { AcceptCross } from './AcceptCross'
 import { buildRevealLines } from './revealLines'
@@ -39,6 +44,17 @@ function Reveal() {
   const afterReveal = stage === 'lines' || stage === 'card'
   useAbsenceTitle(firstName, afterReveal)
 
+  // Flip_Sting once, and the light choir gives way to the anti choir over 2s.
+  const { canPlay } = useSound()
+  const stingPlayedRef = useRef(false)
+  useEffect(() => {
+    if (stage !== 'draining' || stingPlayedRef.current) return
+    stingPlayedRef.current = true
+    if (!canPlay) return
+    playClip(FLIP_STING_SRC)
+    crossfadeChoirs(2000)
+  }, [stage, canPlay])
+
   // The cross turns and the colours drain; then the loader takes over.
   useEffect(() => {
     if (stage !== 'draining') return undefined
@@ -61,6 +77,11 @@ function Reveal() {
     )
     return () => timers.forEach((id) => window.clearTimeout(id))
   }, [stage, lines])
+
+  // "Welcome home, {First_Name}." is spoken at the card stage. The same words
+  // open the last reveal line on screen (copy.welcomeLine).
+  const spokenLine = speechContent.welcomeHome(firstName)
+  useSpeakOnce(stage === 'card' ? spokenLine : null, { enabled: canPlay })
 
   useEffect(() => {
     if (stage === 'card') enterRef.current?.focus()

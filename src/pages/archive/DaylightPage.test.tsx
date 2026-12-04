@@ -68,7 +68,7 @@ describe('Daylight page', () => {
     setProgress('mirrorPassed')
     renderArchive('/antimeridian/daylight')
     await userEvent.click(await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 }))
-    expect(await screen.findByText('church homepage')).toBeInTheDocument()
+    expect(await screen.findByText('church homepage', {}, { timeout: 8000 })).toBeInTheDocument()
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
   })
 

@@ -149,6 +149,13 @@
   transition: background-color 200ms ease;
 }
 
+a.am-daylight__button {
+  display: inline-block;
+  text-decoration: none;
+  margin: 0.5rem 0.75rem;
+}
+
+a.am-daylight__button:hover,
 .am-daylight__button:hover:not(:disabled) {
   background: rgba(188, 162, 96, 0.15);
   background: color-mix(in oklab, var(--am-gold) 15%, transparent);
@@ -201,10 +208,18 @@
   opacity: 1;
 }
 
+/* Black stage after the image. */
+.am-daylight__black {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #000;
+}
+
+/* The white fade stays a slow cross-fade under reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .am-daylight *,
-  .am-daylight__cover,
-  .am-daylight__white {
+  .am-daylight__cover {
     transition: none !important;
   }
 

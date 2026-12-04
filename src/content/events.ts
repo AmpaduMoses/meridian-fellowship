@@ -2,7 +2,7 @@ export interface EventContent {
   id: 'sunday' | 'choir' | 'youth' | 'vigil';
   title: string;
   weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6;
-  /** Vigil is "00:00 to" with no end time, on purpose. */
+  /** Vigil runs midnight to 03:00, like a real night vigil. */
   time: string;
   line: string;
   /** Vigil only. Shown once the player is bound. */
@@ -47,7 +47,7 @@ export const EVENTS: readonly EventContent[] = [
     id: 'vigil',
     title: 'Friday Midnight Vigil',
     weekday: 5,
-    time: '00:00 to',
+    time: '00:00 to 03:00',
     line: 'Members only. Every week since 1906.',
     boundLine: "We've saved you a seat.",
     image: '/images/event-vigil.webp',

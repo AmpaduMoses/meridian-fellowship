@@ -46,7 +46,7 @@ export function WatchLiveCard(): React.ReactElement {
   return (
     <div className="stay-card watch-live-card">
       <h3 className="stay-card__heading">{copy.heading}</h3>
-      <div className="watch-live__screen" role="img" aria-label={live ? copy.liveAria : copy.offlineAria}>
+      <div className="watch-live__screen" role="group" aria-label={live ? copy.liveAria : copy.offlineAria}>
         <div className="watch-live__top">
           {live ? (
             <LivePill label={copy.livePill} />

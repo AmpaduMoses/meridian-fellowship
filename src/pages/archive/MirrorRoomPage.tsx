@@ -30,6 +30,8 @@ export default function MirrorRoomPage() {
   const [autoBegin, setAutoBegin] = useState(false)
   const [resetNote, setResetNote] = useState(false)
   const [preview, setPreview] = useState<readonly Touch[]>([])
+  // The live camera is drawn inside the mirror glass.
+  const [feedHost, setFeedHost] = useState<HTMLDivElement | null>(null)
   const toClick = useCallback(() => {
     setAutoBegin(false)
     setPreview([])
@@ -75,6 +77,7 @@ export default function MirrorRoomPage() {
           <div className="am-mirror__inner">
             <div className="am-mirror__rim am-brass">
               <div className="am-mirror__glass" role="group" aria-label={MIRROR_COPY.groupLabel}>
+                <div className="am-mirror__feed" ref={setFeedHost} />
                 <div className="am-mirror__sheen" aria-hidden="true" />
                 {LIGHTS.map((light, i) => {
                   const order = shown.indexOf(light.touch)
@@ -123,6 +126,7 @@ export default function MirrorRoomPage() {
           onProgress={setPreview}
           onUnavailable={toClick}
           autoBegin={autoBegin}
+          stageHost={feedHost}
         />
         )}
         {mode === 'camera' ? (

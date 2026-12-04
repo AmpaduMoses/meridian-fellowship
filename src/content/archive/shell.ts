@@ -93,6 +93,6 @@ export const NOT_FOUND = {
 export const CONTENT_NOTE = {
   storageKey: 'meridian.archive.contentNote',
   title: 'Content note',
-  text: 'Contains horror imagery: blood and occult symbols.',
+  text: 'Contains horror imagery: blood, occult symbols and a jumpscare.',
   continueLabel: 'Continue',
 } as const

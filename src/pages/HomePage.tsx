@@ -24,7 +24,10 @@ import { HomeVisits } from '../components/HomeVisits/HomeVisits';
 import { PrayerHomeCard } from '../components/Prayer/PrayerHomeCard';
 import { StayConnected } from '../components/StayConnected/StayConnected';
 import { Faq } from '../components/Faq/Faq';
-import { MarthaNote } from '../components/MarthaNote/MarthaNote';
+import { FailNote } from '../components/FailNote/FailNote';
+import { FinalLine } from '../components/FinalLine/FinalLine';
+import { FullscreenHint } from '../components/FullscreenHint/FullscreenHint';
+import { useMidnightMode } from '../features/midnight/useMidnightMode';
 
 /** After navigation, scroll to the section named by location.hash (reduced motion: no smooth scroll). */
 function useHashScroll(): void {
@@ -48,8 +51,19 @@ function useHashScroll(): void {
   }, [hash, key]);
 }
 
+/** Marks <body> with data-midnight while Midnight_Mode is on; cleared on leaving the homepage. */
+function useMidnightAttribute(): void {
+  const midnight = useMidnightMode();
+  useEffect(() => {
+    if (!midnight) return;
+    document.body.setAttribute('data-midnight', 'true');
+    return () => document.body.removeAttribute('data-midnight');
+  }, [midnight]);
+}
+
 export function HomePage(): React.ReactElement {
   useHashScroll();
+  useMidnightAttribute();
   return (
     <>
       <Hero />
@@ -64,7 +78,9 @@ export function HomePage(): React.ReactElement {
       <Testimonials />
       <StayConnected />
       <Faq />
-      <MarthaNote />
+      <FailNote />
+      <FinalLine />
+      <FullscreenHint />
     </>
   );
 }

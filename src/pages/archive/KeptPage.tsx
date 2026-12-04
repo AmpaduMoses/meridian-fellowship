@@ -8,9 +8,12 @@ import { PageShell } from '../../components/archive/PageShell/PageShell'
 import { CHURCH_HOME } from '../../content/archive/lore'
 import { keptContent as copy } from '../../content/archive/kept'
 import { boundContent } from '../../content/signup'
+import { speechContent } from '../../content/speech'
+import { useSound } from '../../features/archive/audio/SoundContext'
 import { UNRECORDED_NAME } from '../../features/archive/rules/member'
 import { usePageMeta } from '../../features/archive/usePageMeta'
-import { setBound } from '../../features/registration/storage'
+import { firstNameOf, setBound } from '../../features/registration/storage'
+import { useSpeakOnce } from '../../features/speech/useSpeakOnce'
 import './KeptPage.css'
 
 export default function KeptPage() {
@@ -19,6 +22,10 @@ export default function KeptPage() {
   const navigate = useNavigate()
   const still = useReducedMotion() ?? false
   const [leaving, setLeaving] = useState(false)
+  const { canPlay } = useSound()
+  const firstName = firstNameOf(fullName)
+  const spokenLine = firstName === '' ? null : speechContent.oneOfUs(firstName)
+  useSpeakOnce(spokenLine, { enabled: canPlay })
   const fadeTimer = useRef<number | undefined>(undefined)
 
   // The player is bound until they pass the Mirror Room.
@@ -63,6 +70,7 @@ export default function KeptPage() {
             <p className="am-kept__thanks">
               {copy.thanks} <span className="am-kept__bound">{copy.bound}</span>
             </p>
+            {spokenLine !== null && <p className="am-kept__thanks am-kept__spoken">{spokenLine}</p>}
             <JoinedLine className="am-kept__joined" />
             <div className="am-kept__footer">
               <p className="am-lucia-script">{copy.receivedBy}</p>

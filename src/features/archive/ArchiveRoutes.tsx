@@ -51,7 +51,7 @@ export default function ArchiveRoutes() {
           <Route
             path="daylight"
             element={
-              <RequireProgress flag="mirrorPassed">
+              <RequireProgress flag="mirrorPassed" allowBound>
                 <DaylightPage />
               </RequireProgress>
             }

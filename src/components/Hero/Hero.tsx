@@ -7,14 +7,20 @@
  * Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 11.1, 11.2, 11.4, 13.1
  */
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { heroContent } from '../../content/hero';
+import { glitchContent } from '../../content/glitch';
+import { useGlitch, useGlitchTarget } from '../../features/glitch/glitchCore';
 import './Hero.css';
 
 export function Hero(): React.ReactElement {
   const prefersReducedMotion = useReducedMotion();
+  const { active } = useGlitch();
+  const bgRef = useRef<HTMLDivElement>(null);
+  useGlitchTarget('congregation-flash', bgRef);
+  const flashing = active === 'congregation-flash' && !prefersReducedMotion;
 
   const motionProps = prefersReducedMotion
     ? { initial: { opacity: 1, y: 0 }, animate: { opacity: 1, y: 0 } }
@@ -27,7 +33,14 @@ export function Hero(): React.ReactElement {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-headline">
       {/* Background placeholder panel */}
-      <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__bg" aria-hidden="true" ref={bgRef} />
+      {flashing && (
+        <div
+          className="hero__bg-dark"
+          aria-hidden="true"
+          style={{ backgroundImage: `url('${glitchContent.congregationDark.src}')` }}
+        />
+      )}
 
       {/* Content */}
       <motion.div className="hero__content" {...motionProps}>

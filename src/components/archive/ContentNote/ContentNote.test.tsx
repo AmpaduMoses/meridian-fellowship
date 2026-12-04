@@ -3,17 +3,20 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ArchiveLayout } from '../../../features/archive/ArchiveLayout'
+import { SoundProvider } from '../../../features/archive/audio/SoundContext'
 import { CONTENT_NOTE } from '../../../content/archive/shell'
 
 function renderLayout() {
   window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   return render(
     <MemoryRouter initialEntries={['/x']}>
-      <Routes>
-        <Route element={<ArchiveLayout />}>
-          <Route path="/x" element={<button type="button">page</button>} />
-        </Route>
-      </Routes>
+      <SoundProvider>
+        <Routes>
+          <Route element={<ArchiveLayout />}>
+            <Route path="/x" element={<button type="button">page</button>} />
+          </Route>
+        </Routes>
+      </SoundProvider>
     </MemoryRouter>,
   )
 }

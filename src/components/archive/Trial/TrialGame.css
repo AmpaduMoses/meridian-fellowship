@@ -372,3 +372,9 @@
   border-width: 2px;
   font-weight: 600;
 }
+
+/* Win card: the two links sit at opposite ends of the card. */
+.am-root .am-trial__actions--spread {
+  justify-content: space-between;
+  row-gap: 1rem;
+}

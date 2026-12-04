@@ -367,7 +367,8 @@ export const DREAD_LINES: Record<'martha' | 'investigator', readonly DreadLine[]
  * and shows FAIL_COPY). `{firstName}` is filled with `fillTemplate`.
  */
 export const WRONG_LINES: Record<'martha' | 'investigator', readonly [string, string]> = {
-  martha: ['Wrong. Ji-hyun has noticed you.', 'Wrong again. He is coming.'],
+  // Martha: short red lines only; the blue dread lines carry the threat.
+  martha: ['Wrong.', 'Wrong again.'],
   investigator: ['Incorrect. A page is missing now.', 'Incorrect. Pastor Elias knows your name, {firstName}.'],
 }
 

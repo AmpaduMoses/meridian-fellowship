@@ -6,7 +6,9 @@ import JoinPage from './pages/JoinPage'
 import PrayerPage from './pages/PrayerPage'
 import { JudgeProvider } from './features/judge/JudgeProvider'
 import ArchiveErrorBoundary from './components/ErrorBoundary/ArchiveErrorBoundary'
+import { DoorChannelMount } from './features/doorChannel/DoorChannelMount'
 import { SoundProvider } from './features/archive/audio/SoundContext'
+import { TitleLock } from './features/tabTitle/TitleLock'
 
 const ArchiveRoutes = lazy(() => import('./features/archive/ArchiveRoutes'))
 const RevealPage = lazy(() => import('./features/transformation/RevealPage'))
@@ -15,6 +17,8 @@ function App() {
   return (
     <SoundProvider>
     <JudgeProvider>
+    <DoorChannelMount />
+    <TitleLock />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />

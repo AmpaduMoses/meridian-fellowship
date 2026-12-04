@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { CAMERA_COPY, LIGHTS } from '../../../content/archive/mirror'
 import { useHandTracker, type CameraStatus } from '../../../features/archive/camera/useHandTracker'
 import type { Touch } from '../../../features/archive/rules/mirrorRite'
@@ -24,6 +25,8 @@ export interface MirrorCameraProps {
   readonly onUnavailable?: () => void
   /** Start the camera as soon as the component mounts (used by "Use my camera after all"). */
   readonly autoBegin?: boolean
+  /** Where to show the live camera (inside the mirror glass). Falls back to inline. */
+  readonly stageHost?: HTMLElement | null
 }
 
 /** Time without a hand before the "raise your hand" hint appears. */
@@ -53,6 +56,7 @@ export function MirrorCamera({
   onProgress,
   onUnavailable,
   autoBegin = false,
+  stageHost = null,
 }: MirrorCameraProps) {
   const { status, videoRef, begin, stop, onSample } = useHandTracker()
   const [noHand, setNoHand] = useState(false)
@@ -168,39 +172,43 @@ export function MirrorCamera({
   if (running && noHand) message = CAMERA_COPY.fallback.noHand
   else if (running && signMessage) message = signMessage
 
+  const stage = (
+    <div className="am-camera__stage" hidden={!active}>
+      <video
+        ref={videoRef}
+        className="am-camera__video"
+        muted
+        playsInline
+        aria-label={CAMERA_COPY.previewLabel}
+      />
+      <div className="am-camera__zones" aria-hidden="true">
+        {LIGHTS.map((light) => {
+          const z = FALLBACK_ZONES[light.touch]
+          return (
+            <span
+              key={light.touch}
+              ref={(el) => {
+                zoneRefs.current[light.touch] = el
+              }}
+              className="am-camera__zone"
+              style={{
+                left: `${(z.cx - z.rx) * 100}%`,
+                top: `${(z.cy - z.ry) * 100}%`,
+                width: `${z.rx * 200}%`,
+                height: `${z.ry * 200}%`,
+              }}
+            />
+          )
+        })}
+        <span ref={dotRef} className="am-camera__dot" />
+      </div>
+      <div className="am-camera__vignette" aria-hidden="true" />
+    </div>
+  )
+
   return (
     <div className="am-camera">
-      <div className="am-camera__stage" hidden={!active}>
-        <video
-          ref={videoRef}
-          className="am-camera__video"
-          muted
-          playsInline
-          aria-label={CAMERA_COPY.previewLabel}
-        />
-        <div className="am-camera__zones" aria-hidden="true">
-          {LIGHTS.map((light) => {
-            const z = FALLBACK_ZONES[light.touch]
-            return (
-              <span
-                key={light.touch}
-                ref={(el) => {
-                  zoneRefs.current[light.touch] = el
-                }}
-                className="am-camera__zone"
-                style={{
-                  left: `${(z.cx - z.rx) * 100}%`,
-                  top: `${(z.cy - z.ry) * 100}%`,
-                  width: `${z.rx * 200}%`,
-                  height: `${z.ry * 200}%`,
-                }}
-              />
-            )
-          })}
-          <span ref={dotRef} className="am-camera__dot" />
-        </div>
-        <div className="am-camera__vignette" aria-hidden="true" />
-      </div>
+      {stageHost ? createPortal(stage, stageHost) : stage}
 
       {(status === 'loading' || (running && !loaderSettled)) && (
         <PentagramLoader

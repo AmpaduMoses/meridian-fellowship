@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { MemberProvider } from '../../components/archive/Member/MemberContext'
-import { ShardsProvider } from '../../components/archive/Shards/ShardsContext'
+import { ShardsProvider, useShards } from '../../components/archive/Shards/ShardsContext'
+import { useConsoleLayer } from '../console/useConsoleLayer'
 import { readStoredFullName } from './playerName'
 import { signupUi } from '../../content/signup'
 import { useJudge } from '../judge/JudgeProvider'
 import { firstNameOf, isJoined, readJoinedAt } from '../registration/storage'
 import { useAbsenceTitle } from '../transformation/useAbsenceTitle'
+import { MailNotification } from '../../components/archive/MailNotification'
 import { ContentNote } from '../../components/archive/ContentNote/ContentNote'
 import {
   hasSeenContentNote,
@@ -14,6 +16,8 @@ import {
 } from '../../components/archive/ContentNote/contentNoteStorage'
 
 import { useFavicon } from './useFavicon'
+import { useAntiChoir } from './audio/useAntiChoir'
+import { archivePath } from './routes'
 
 const BODY_CLASS = 'am-body'
 
@@ -29,9 +33,16 @@ export function ArchiveLayout() {
   return <ArchiveFrame />
 }
 
+/** Mounts the dark console layer inside ShardsProvider, which supplies the found shards. */
+function ArchiveConsole() {
+  useConsoleLayer('dark', useShards().found)
+  return null
+}
+
 function ArchiveFrame() {
   useFavicon()
   const { pathname, hash } = useLocation()
+  useAntiChoir(pathname.replace(/\/+$/, '') === archivePath('daylight'))
   // Judge mode seeds no real name: the archive shows the placeholder [unrecorded] (JUDGE_NAME) for an empty name.
   const [seedName] = useState<string | undefined>(() => readStoredFullName())
   const [seedJoinedAt] = useState<Date | undefined>(() => readJoinedAt())
@@ -76,9 +87,11 @@ function ArchiveFrame() {
     <>
       <MemberProvider seedName={seedName} seedJoinedAt={seedJoinedAt}>
         <ShardsProvider>
+          <ArchiveConsole />
           <div ref={pageRef} style={{ display: 'contents' }}>
             <Outlet />
           </div>
+          <MailNotification pathname={pathname} />
           {noteOpen ? (
             <ContentNote
               onContinue={() => {

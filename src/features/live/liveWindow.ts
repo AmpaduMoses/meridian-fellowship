@@ -1,4 +1,6 @@
-/** True from 00:00 through 02:59 local time, false otherwise. */
+/** The Friday Midnight Vigil is live from Friday 00:00 through 02:59 local time. */
+export const VIGIL_WEEKDAY = 5
+
 export function isLiveWindow(now: Date): boolean {
-  return now.getHours() < 3
+  return now.getDay() === VIGIL_WEEKDAY && now.getHours() < 3
 }

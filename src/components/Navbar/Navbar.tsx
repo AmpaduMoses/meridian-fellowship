@@ -8,10 +8,13 @@
  * Requirements: 3.1 – 3.11, 10.1, 10.3, 13.1
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Link, NavLink as RouterNavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../Logo/Logo';
+import { useGlitch, useGlitchOverlay, useGlitchTarget } from '../../features/glitch/glitchCore';
+import { glitchContent } from '../../content/glitch';
 import { SoundToggleLight } from '../SoundToggleLight/SoundToggleLight';
 import { navContent } from '../../content/nav';
 import type { NavLink } from '../../content/nav';
@@ -65,6 +68,15 @@ function scrollToHash(hash: string): void {
 export function Navbar(): React.ReactElement {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const location = useLocation();
+  useGlitchOverlay(isOpen);
+  const { active, logoFlipped } = useGlitch();
+  const reduceMotion = useReducedMotion() ?? false;
+  const linksRef = useRef<HTMLUListElement>(null);
+  const logoRef = useRef<HTMLSpanElement>(null);
+  useGlitchTarget('nav-flash', linksRef);
+  useGlitchTarget('logo-flip', logoRef);
+  const navFlashing = active === 'nav-flash' && !reduceMotion;
+  const flipLogo = logoFlipped && !reduceMotion;
 
   // Arriving on the homepage with a section hash (e.g. from /join or /prayer): scroll to it.
   useEffect(() => {
@@ -86,13 +98,20 @@ export function Navbar(): React.ReactElement {
       <div className="navbar__inner">
         {/* ── Brand ───────────────────────────────────────── */}
         <Link to="/#hero" className="navbar__brand" onClick={closeMenu}>
-          <Logo size={32} aria-hidden="true" />
+          <span ref={logoRef} className="navbar__logo-wrap">
+            <Logo size={32} inverted={flipLogo} aria-hidden="true" />
+          </span>
           <span className="navbar__site-name">{navContent.siteName}</span>
         </Link>
 
         {/* ── Desktop navigation ──────────────────────────── */}
         <nav aria-label="Main navigation" className="navbar__nav">
-          <ul className="navbar__links" role="list">
+          <ul
+            ref={linksRef}
+            className={`navbar__links${navFlashing ? ' navbar__links--glitch' : ''}`}
+            role="list"
+            data-glitch={navFlashing ? glitchContent.navFlash : undefined}
+          >
             {navContent.links.map((link) => (
               <li key={link.href}>
                 <NavItem link={link} className="navbar__link" />

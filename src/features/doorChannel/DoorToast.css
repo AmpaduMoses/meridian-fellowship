@@ -1,0 +1,38 @@
+.door-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(90vw, 36rem);
+  padding: 0.75rem 1.25rem;
+  background: #0b0708;
+  border: 1px solid #8e1b1b;
+  color: #d4161e;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.door-toast--fade {
+  animation: door-toast-fade 1.5s ease-in both;
+}
+
+@keyframes door-toast-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.door-toast__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -179,24 +179,25 @@ export function beginLucia(state: LuciaState): LuciaState {
 }
 
 /**
- * Every answer is met warmly and advances. The last one leads to the altar.
+ * Every answer advances; her lines start after the fourth (LUCIA_COPY.replies). The last one leads to the altar.
  * On the intro card it acts as Begin.
  */
 export function answerLucia(state: LuciaState): LuciaState {
   if (state.status === 'intro') return beginLucia(state)
   if (state.status === 'altar') return state
   const next = state.index + 1
+  const reply = LUCIA_COPY.replies[state.index] || null
   if (next >= state.total) {
     return {
       status: 'altar',
       total: state.total,
-      reply: LUCIA_COPY.warm,
+      reply: reply ?? '',
       label: progressLabel(state.total + 1, state.total),
       note: LUCIA_COPY.finalNote,
       button: LUCIA_COPY.finalButton,
     }
   }
-  return { ...state, index: next, reply: LUCIA_COPY.warm }
+  return { ...state, index: next, reply }
 }
 
 export function luciaProgress(state: LuciaPlaying): string {

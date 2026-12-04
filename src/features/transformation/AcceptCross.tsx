@@ -5,17 +5,28 @@ export interface AcceptCrossProps {
   reduceMotion: boolean
 }
 
-function CrossShape() {
+const CROSS_SRC = {
+  gold: '/images/cross-gold.webp',
+  tainted: '/images/cross-tainted.webp',
+} as const
+
+function CrossShape({ tone = 'gold' }: { tone?: keyof typeof CROSS_SRC }) {
   return (
-    <svg viewBox="0 0 100 160" className="reveal__cross-shape" aria-hidden="true" focusable="false">
-      <rect x="42" y="4" width="16" height="152" rx="1" fill="currentColor" />
-      <rect x="14" y="40" width="72" height="16" rx="1" fill="currentColor" />
-    </svg>
+    <img
+      src={CROSS_SRC[tone]}
+      className={`reveal__cross-shape reveal__cross-shape--${tone}`}
+      alt=""
+      width={326}
+      height={545}
+      draggable={false}
+      decoding="async"
+    />
   )
 }
 
 /**
- * The upright cross. With motion it rotates 180 degrees to inverted. With reduced
+ * The upright gold cross. With motion it rotates 180 degrees to inverted while
+ * the gold drains into the tainted red one. With reduced
  * motion two crosses are stacked and crossfade, so nothing spins.
  */
 export function AcceptCross({ flipped, reduceMotion }: AcceptCrossProps) {
@@ -26,7 +37,7 @@ export function AcceptCross({ flipped, reduceMotion }: AcceptCrossProps) {
           <CrossShape />
         </span>
         <span className="reveal__cross-layer reveal__cross-layer--inverted" data-visible={flipped}>
-          <CrossShape />
+          <CrossShape tone="tainted" />
         </span>
       </span>
     )
@@ -34,6 +45,7 @@ export function AcceptCross({ flipped, reduceMotion }: AcceptCrossProps) {
   return (
     <span className="reveal__cross reveal__cross--spin" data-flipped={flipped} aria-hidden="true">
       <CrossShape />
+      <CrossShape tone="tainted" />
     </span>
   )
 }

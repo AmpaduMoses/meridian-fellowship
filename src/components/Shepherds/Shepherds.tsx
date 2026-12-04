@@ -4,8 +4,11 @@
  * src/content/shepherdsHome.ts. Reuses the About golden frame styles.
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Lightbox } from '../Lightbox/Lightbox';
+import { glitchContent } from '../../content/glitch';
+import { useGlitch, useGlitchTarget } from '../../features/glitch/glitchCore';
 import {
   lifePhotos,
   shepherdPortraits,
@@ -22,6 +25,12 @@ interface Photo {
 
 export function Shepherds(): React.ReactElement {
   const [photo, setPhoto] = useState<Photo | null>(null);
+  const { active } = useGlitch();
+  const reduceMotion = useReducedMotion() ?? false;
+  const eliasRef = useRef<HTMLButtonElement>(null);
+  useGlitchTarget('red-eyes-flash', eliasRef);
+  const redEyes = active === 'red-eyes-flash' && !reduceMotion;
+  const lastIndex = shepherdPortraits.length - 1;
   return (
     <section id="shepherds" className="shepherds" aria-labelledby="shepherds-heading">
       <div className="shepherds__inner">
@@ -30,9 +39,10 @@ export function Shepherds(): React.ReactElement {
         </h2>
         <p className="shepherds__intro">{copy.intro}</p>
         <ul className="shepherds__grid">
-          {shepherdPortraits.map((s) => (
+          {shepherdPortraits.map((s, i) => (
             <li key={s.name} className="shepherds__item">
               <button
+                ref={i === lastIndex ? eliasRef : undefined}
                 type="button"
                 className="about__photo-btn about__frame shepherds__photo"
                 aria-label={`${copy.viewPhotoLabel} ${s.name}`}
@@ -40,7 +50,7 @@ export function Shepherds(): React.ReactElement {
               >
                 <img
                   className="shepherds__img"
-                  src={s.image}
+                  src={i === lastIndex && redEyes ? glitchContent.redEyes.src : s.image}
                   alt={s.alt}
                   width={s.width}
                   height={s.height}

@@ -1,6 +1,7 @@
 import { EmptyFrame, Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
+import { PupilLayer } from '../../components/archive/PupilOverlay'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
 import { SHEPHERDS } from '../../content/archive/lore'
 import { shepherdPortraits } from '../../content/shepherdsHome'
@@ -34,11 +35,14 @@ export default function ShepherdsPage() {
                 imageHeight={portraits[index]?.height}
               >
                 {shepherd.name === ELIAS && (
-                  <ShardTrigger
-                    id="peters-cross"
-                    label={copy.shardAriaLabel}
-                    className="am-shepherds__neck-cross"
-                  />
+                  <>
+                    <PupilLayer src={portraits[index]?.image} />
+                    <ShardTrigger
+                      id="peters-cross"
+                      label={copy.shardAriaLabel}
+                      className="am-shepherds__neck-cross"
+                    />
+                  </>
                 )}
               </EmptyFrame>
               <div className="am-plaque am-shepherds__plaque">

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
 import {
   INVESTIGATOR_QUESTIONS,
+  LUCIA_COPY,
   LUCIA_QUESTIONS,
   MARTHA_QUESTIONS,
 } from '../../../content/archive/trials'
@@ -124,7 +125,9 @@ describe("Lucia's trial", () => {
     expect(s.status).toBe('altar')
     if (s.status === 'altar') {
       expect(s.label).toBe('Question 7 of 6')
-      expect(s.reply).toBe('Almost, dear.')
+      // The sixth reply is silent; the final note speaks instead.
+      expect(s.reply).toBe('')
+      expect(s.note).toBe(LUCIA_COPY.finalNote)
     }
   })
 

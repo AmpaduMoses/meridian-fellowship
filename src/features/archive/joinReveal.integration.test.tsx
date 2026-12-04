@@ -227,25 +227,28 @@ describe('the bound ending', () => {
     const { container } = renderHome()
     expect(screen.getByText('114,204')).toBeInTheDocument()
     const first = container.querySelector('.testimonials__card')
-    expect(first).toHaveTextContent('Ada, member since tonight')
+    expect(first).toHaveTextContent('Came for one evening · member since tonight')
     expect(first).toHaveTextContent('"I never wanted to leave."')
-    expect(first?.querySelector('.testimonials__photo-empty')).not.toBeNull()
-    expect(first?.querySelector('img')).toBeNull()
+    expect(first?.querySelector('.testimonials__photo-empty')).toBeNull()
+    expect(first?.querySelector('.testimonials__seat img')).toHaveAttribute('src', '/images/testimonial-saved-seat.webp')
+    expect(within(first as HTMLElement).getByRole('img', { name: /place card.*Ada/ })).toBeInTheDocument()
     expect(screen.getByText('Your seat is ready, Ada.')).toBeInTheDocument()
   })
 
-  it("fades in Martha's handwritten line after a few seconds, linking to The Way Out", () => {
+  it('shows the Fail_Note after a delay, with a link to The Way Out', () => {
     vi.useFakeTimers()
     join()
     setBound(true)
     renderHome()
-    const link = screen.getByRole('link', { name: 'Not like that, child. Try again.' })
+    const link = screen.getByRole('link', { name: 'Try another door', hidden: true })
     expect(link).toHaveAttribute('href', '/antimeridian/way-out')
-    expect(link.closest('.martha-note')).toHaveAttribute('data-visible', 'false')
+    const note = link.closest('.fail-note')
+    expect(note).toHaveAttribute('data-visible', 'false')
     act(() => {
       vi.advanceTimersByTime(4100)
     })
-    expect(link.closest('.martha-note')).toHaveAttribute('data-visible', 'true')
+    expect(note).toHaveAttribute('data-visible', 'true')
+    expect(screen.getByRole('link', { name: 'Try another door' })).toBeInTheDocument()
   })
 
   it('leaves the homepage normal for a player who is not bound', () => {
@@ -254,7 +257,7 @@ describe('the bound ending', () => {
     expect(screen.getByText('114,204')).toBeInTheDocument()
     expect(container.querySelector('.testimonials__card--bound')).toBeNull()
     expect(screen.queryByText(/Your seat is ready/)).toBeNull()
-    expect(screen.queryByText('Not like that, child. Try again.')).toBeNull()
+    expect(container.querySelector('.fail-note')).toBeNull()
   })
 
   it("scratches through Lucia's door in The Way Out and cannot be opened", async () => {

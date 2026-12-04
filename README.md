@@ -85,3 +85,32 @@ A small panel then appears with two controls:
 
 In judge mode the Escape control returns to the church homepage. The only value stored is `meridian.demo` in sessionStorage. Nothing is sent anywhere.
 
+
+## Credits
+
+Audio (from [Freesound](https://freesound.org)). The licence of each sound is set by its author on its Freesound page. Check that page before reusing a file.
+
+- **"synthesised choir"** by hardwareshaba, Freesound sound 427410 (<https://freesound.org/s/427410/>). Licence: see the Freesound page. Used as the base for `public/audio/light-choir.mp3` and `public/audio/anti-choir-loop.mp3`.
+- **"choir sting 10"** by nomiqbomi, Freesound sound 578334 (<https://freesound.org/s/578334/>). Licence: see the Freesound page. Used as the base for `public/audio/flip-sting.mp3` and `public/audio/sting.mp3`.
+
+Font:
+
+- **Prince Valiant** (`public/fonts/PrinceValiant.ttf`) is used for the Antimeridian headings. It is not covered by this project's MIT licence and belongs to its author. Its licence was not verified here, so check the font's own terms before reusing or redistributing it.
+
+The other bundled fonts are under their own licences, stored beside them in `public/fonts/`.
+
+## Hidden details
+
+Small extras for anyone who looks closely. Nothing is sent anywhere, and every effect respects `prefers-reduced-motion`.
+
+- **Subscriber email.** If you subscribe through "Stay connected." on the homepage, a "1 new message" card from "The Meridian Messenger" arrives inside the Archive after you open 3 different pages or spend 90 seconds there. It opens a mock mail window with a message from Pastor Elias Wren. No email is sent. The typed address is kept in memory only, and the only value stored is `meridian.subscribed` (and `meridian.mailShown`) in sessionStorage.
+- **Console layer.** Open DevTools. The church side logs a friendly gold line, then a faint grey one after 4 seconds. The Archive logs a blue line and a hint. In the Archive, type `martha()` to get the riddle for the next shard you have not found. Once you have read the email, she adds a warning first. If you are bound, the messages change.
+- **Glitches (church side, before joining).** Six brief glitches, each at most once per visit, only while you are looking at them: the congregation photo, the navigation text, "lived" turning to "devil", the pastor's bio line, red eyes on a shepherd portrait, and the logo cross flipping upside down.
+- **Tab title.** Leave the tab and the title calls you back. After 30 seconds it changes again.
+- **Midnight mode.** Between 00:00 and 03:00 local time the church side dims slightly and the Friday Midnight Vigil card shows "LIVE NOW".
+- **Elias's eyes.** In the Archive, his portrait's pupils slowly follow the cursor (or device tilt where no permission prompt is needed).
+- **He says your name.** With sound on, the Reveal and the bound ending speak your first name once each.
+- **We see both doors.** With the site open in two tabs of the same browser, the church notices (a toast in the Archive, or a changed tab title on the church side).
+- **The final jumpscare.** Choosing "To morning" ends with a very short scare. The content note warns about it. With reduced motion it is a still image.
+- **Homepage hooks.** Martha's sticky note, the members counter that ticks up while you watch, and the footer line.
+- **If you are bound.** A note appears on the homepage, and the Daylight page shows its bound version.

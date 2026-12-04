@@ -3,6 +3,9 @@ import { Mail } from 'lucide-react';
 import { stayConnectedContent } from '../../content/stayConnected';
 import { isEmailLike } from '../../features/forms/email';
 import { readFirstName } from '../../features/registration/storage';
+import { setSubscriberEmail } from '../../features/newsletter/subscriber';
+import { safeSession } from '../../features/storage/safeStorage';
+import { SUBSCRIBED_KEY } from '../../content/archive/mail';
 
 /** The Messenger has gone out every Friday since the first one, 8 June 1906. */
 function nextIssue(now: Date): { number: number; date: Date } {
@@ -27,6 +30,9 @@ export function NewsletterCard(): React.ReactElement {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (isEmailLike(email)) {
+      // Memory only (never storage). Only the flag "subscribed" is stored, not the address.
+      setSubscriberEmail(email.trim());
+      safeSession.set(SUBSCRIBED_KEY, '1');
       setEmail('');
       setStatus('done');
     } else {

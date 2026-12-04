@@ -8,6 +8,7 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useGlitchOverlay } from '../../features/glitch/glitchCore';
 import './Modal.css';
 
 export interface ModalProps {
@@ -27,6 +28,7 @@ export function Modal({ open, title, closeLabel, onClose, children }: ModalProps
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   const titleId = useId();
+  useGlitchOverlay(open);
 
   useEffect(() => {
     onCloseRef.current = onClose;

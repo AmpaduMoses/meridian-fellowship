@@ -79,6 +79,33 @@ export const daylightContent: DaylightContent = {
   toMorningLabel: 'To morning',
 };
 
+/** Copy for the bound variant (Requirements 15.28-15.39). */
+export interface BoundDaylightContent {
+  readonly meta: DaylightContent['meta']
+  readonly eyebrow: string
+  readonly title: string
+  /** Full intro list: two replaced paragraphs, then the original third. */
+  readonly introParagraphs: readonly string[]
+  readonly tryAnotherDoorLabel: string
+  readonly backToChurchLabel: string
+}
+
+export const boundDaylightContent: BoundDaylightContent = {
+  meta: {
+    title: 'You Didn\u2019t Get Out',
+    description: 'It felt like a way out. It was a trap. Five warning signs, and a calm way forward.',
+  },
+  eyebrow: 'YOU DIDN\'T GET OUT',
+  title: 'It felt like a way out. It was a trap.',
+  introParagraphs: [
+    'Meridian isn\u2019t real. The people who build places like it are.',
+    'Look at how it ended. A kind voice offered you a quicker way out, and you took it. That is the fifth warning sign below: a \u201Cway out\u201D that is really another trap. In real life, it works because by then you\u2019re tired, frightened and grateful to anyone who seems to help.',
+    daylightContent.introParagraphs[2] as string,
+  ],
+  tryAnotherDoorLabel: 'Try another door',
+  backToChurchLabel: 'Back to the church',
+}
+
 /** Fade timings in milliseconds (Requirement 28.6, 28.8). Reduced motion uses 0. */
 export const DAYLIGHT_TIMING = {
   /** Dark cover to ivory page on mount. */

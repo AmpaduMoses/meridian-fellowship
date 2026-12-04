@@ -1,0 +1,161 @@
+/* Notification card: bottom right, above the Dock (z-index 40). */
+.mail-note {
+  position: fixed;
+  right: 1rem;
+  bottom: 5rem;
+  z-index: 39;
+  display: flex;
+  align-items: stretch;
+  max-width: calc(100vw - 2rem);
+  background-color: #1a1412;
+  color: #e8e0d0;
+  border: 1px solid #bca260;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.85);
+}
+
+.mail-note__open {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem 0.6rem 0.9rem;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.mail-note__icon {
+  flex: none;
+  color: #bca260;
+}
+
+.mail-note__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.mail-note__title {
+  font-weight: 700;
+}
+
+.mail-note__sender {
+  font-style: italic;
+  color: #b4a996;
+}
+
+.mail-note__dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #b4a996;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.mail-note__open:focus-visible,
+.mail-note__dismiss:focus-visible,
+.mail-dialog__close:focus-visible {
+  outline: 3px solid #bca260;
+  outline-offset: -3px;
+}
+
+@media (max-width: 30rem) {
+  .mail-note {
+    right: 0.5rem;
+    bottom: 7rem;
+  }
+}
+
+/* Mail window. Modal is portalled outside .am-root, so colours are literal. */
+.modal__dialog:has(.mail-dialog) {
+  max-width: 36rem;
+  padding: 0;
+  background-color: #f6f3ea;
+  color: #1d1a16;
+  border: 1px solid #6b6b6b;
+  border-radius: 3px;
+}
+
+.modal__dialog:has(.mail-dialog) .modal__title {
+  margin: 0;
+  padding: 0.6rem 3.5rem 0.6rem 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1d1a16;
+  background-color: #c9c9c9;
+  border-bottom: 1px solid #6b6b6b;
+}
+
+.modal__dialog:has(.mail-dialog) .modal__close {
+  top: 0.15rem;
+  right: 0.25rem;
+  color: #1d1a16;
+  border-color: transparent;
+  border-radius: 2px;
+}
+
+.modal__dialog:has(.mail-dialog) .modal__close:focus-visible {
+  outline-color: #1d1a16;
+}
+
+.mail-dialog {
+  font-family: "Special Elite", "Courier New", monospace;
+}
+
+.mail-dialog__headers {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #c9c9c9;
+}
+
+.mail-dialog__headers .am-field {
+  padding: 0.15rem 0;
+}
+
+.mail-dialog__headers .am-field__label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3a3631;
+}
+
+.mail-dialog__headers .am-field__value {
+  font-family: "Special Elite", "Courier New", monospace;
+  color: #1d1a16;
+}
+
+.mail-dialog__body {
+  margin: 0;
+  padding: 1rem 1rem 0.5rem;
+  line-height: 1.6;
+}
+
+.mail-dialog__signed {
+  margin: 0;
+  padding: 0 1rem 1rem;
+}
+
+.mail-dialog__close {
+  display: block;
+  min-width: 6rem;
+  min-height: 44px;
+  margin: 0 1rem 1rem auto;
+  padding: 0 1.25rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1d1a16;
+  background-color: #dcdcdc;
+  border: 1px solid #6b6b6b;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.mail-dialog__close:focus-visible {
+  outline-color: #1d1a16;
+}

@@ -1,0 +1,49 @@
+/* Glitch visuals are short (250ms or less) and never flash large bright areas.
+   Under reduced motion the controller never fires, so nothing here animates. */
+.glitch-live {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-live {
+    animation: none;
+  }
+}
+
+/* Nav flash: same <ul>, links stay in the DOM and in tab order. The archive
+   words are drawn over them for one short window. Small, low-contrast shift. */
+.navbar__links--glitch {
+  position: relative;
+}
+.navbar__links--glitch > li {
+  opacity: 0;
+}
+.navbar__links--glitch::after {
+  content: attr(data-glitch);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #8e1b1b;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.navbar__logo-wrap {
+  display: block;
+}
+
+/* Congregation flash: a dark twin of the hero photo, shown for 200ms. */
+.hero__bg-dark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}

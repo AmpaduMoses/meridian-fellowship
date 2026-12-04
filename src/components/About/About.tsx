@@ -9,10 +9,15 @@
  * Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 9.3, 9.4, 13.1
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Lightbox } from '../Lightbox/Lightbox';
 import { aboutContent } from '../../content/about';
+import { glitchContent } from '../../content/glitch';
+import { useGlitch, useGlitchTarget } from '../../features/glitch/glitchCore';
+import { glitchTagline } from '../../features/glitch/glitchTagline';
 import './About.css';
+
 
 interface Photo {
   src: string;
@@ -22,6 +27,13 @@ interface Photo {
 
 export function About(): React.ReactElement {
   const [photo, setPhoto] = useState<Photo | null>(null);
+  const { active } = useGlitch();
+  const reduceMotion = useReducedMotion() ?? false;
+  const taglineRef = useRef<HTMLParagraphElement>(null);
+  const bioRef = useRef<HTMLParagraphElement>(null);
+  useGlitchTarget('lived-devil', taglineRef);
+  useGlitchTarget('aged-flicker', bioRef);
+  const bio = `\u201C${aboutContent.pastorBio}\u201D`;
   return (
     <section id="about" className="about" aria-labelledby="about-heading">
       {/* Left column: heading + body copy */}
@@ -50,8 +62,12 @@ export function About(): React.ReactElement {
         <div className="about__card-text">
           <h3 className="about__pastor-name">{aboutContent.pastorName}</h3>
           <p className="about__pastor-title label-caps">{aboutContent.pastorTitle}</p>
-          <p className="about__pastor-bio quote-italic">{`\u201C${aboutContent.pastorBio}\u201D`}</p>
-          <p className="about__pastor-tagline quote-italic">{aboutContent.pastorTagline}</p>
+          <p ref={bioRef} className="about__pastor-bio quote-italic">
+            {active === 'aged-flicker' && !reduceMotion ? glitchContent.agedFlicker : bio}
+          </p>
+          <p ref={taglineRef} className="about__pastor-tagline quote-italic">
+            {glitchTagline(aboutContent.pastorTagline, active === 'lived-devil' && !reduceMotion)}
+          </p>
         </div>
       </article>
 

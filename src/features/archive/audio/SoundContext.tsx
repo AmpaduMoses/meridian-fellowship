@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { safeSession } from '../../storage/safeStorage';
+import { stopAllLoops } from './loopManager';
 
 export interface SoundValue {
   enabled: boolean;
@@ -12,10 +14,28 @@ export interface SoundValue {
 
 const SoundContext = createContext<SoundValue | null>(null);
 
+/** Session key for the Mute_Toggle. Absent means not muted. */
+const MUTE_KEY = 'meridian.muted';
+
 export function SoundProvider({ children }: { children: ReactNode }) {
-  const [enabled, setEnabled] = useState<boolean>(true);
+  const [enabled, setEnabled] = useState<boolean>(() => safeSession.get(MUTE_KEY) !== 'muted');
   const [unlocked, setUnlocked] = useState<boolean>(false);
   const toggle = useCallback(() => setEnabled((current) => !current), []);
+
+  // Persist on every change; muting also stops loops and cancels speech.
+  useEffect(() => {
+    if (enabled) {
+      safeSession.remove(MUTE_KEY);
+      return;
+    }
+    safeSession.set(MUTE_KEY, 'muted');
+    stopAllLoops();
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      /* silent by design */
+    }
+  }, [enabled]);
 
   useEffect(() => {
     if (unlocked) return undefined;

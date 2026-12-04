@@ -67,6 +67,12 @@ export function TrialGame({
   const [shown, setShown] = useState<string | null>(null)
   const note = shown !== null && referenceTexts ? referenceTexts[shown] : undefined
 
+  const alertLine = (
+    <p className="am-trial__alert" role="alert" aria-live="assertive">
+      {alert ?? ''}
+    </p>
+  )
+
   return (
     <div className={`am-trial am-trial--${owner}${owner === 'martha' ? '' : ' am-atmo-host'}`}>
       {owner !== 'martha' && (
@@ -111,6 +117,8 @@ export function TrialGame({
           </button>
         ))}
       </div>
+      {/* Martha: her red warning sits where the blue dread line was, above it. */}
+      {owner === 'martha' && alertLine}
       {dreadLine && (
         <p
           key={dreadLine.text}
@@ -119,6 +127,7 @@ export function TrialGame({
           {dreadLine.text}
         </p>
       )}
+      {owner !== 'martha' && alertLine}
       {referenceTexts && (
         <p className="am-trial__reference" aria-live="off">
           {note && (
@@ -129,9 +138,6 @@ export function TrialGame({
           )}
         </p>
       )}
-      <p className="am-trial__alert" role="alert" aria-live="assertive">
-        {alert ?? ''}
-      </p>
       <p className="am-trial__status" role="status" aria-live="polite">
         {status ?? ''}
       </p>

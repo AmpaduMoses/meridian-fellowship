@@ -50,6 +50,22 @@ svg {
   --section-padding-x: 24px;
 }
 
+/* ----- Midnight_Mode (light side, 00:00 to 03:00) -----
+   Registered so the token itself can transition: every section that reads
+   var(--color-bg) fades slowly instead of snapping. The change is a few
+   percent of lightness over several seconds, never a flash (Req 5.5).
+   Contrast on the dimmed ground: text 4.5:1 or better (muted 5.9, accent 4.6). */
+@property --color-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #F8F5EE;
+}
+@property --color-accent-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #85651F;
+}
+
 /* ----- Base Typography ----- */
 body {
   font-family: var(--font-body);
@@ -57,6 +73,13 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: --color-bg 6s ease, --color-accent-text 6s ease;
+}
+
+/* Set by HomePage only, so the Archive is never dimmed (Req 5.6). */
+body[data-midnight='true'] {
+  --color-bg: #EFEBE2;
+  --color-accent-text: #7A5C1B;
 }
 
 h1,

@@ -224,9 +224,6 @@ export const boundContent = {
   testimonialPhoto: '/images/testimonial-saved-seat.webp',
   testimonialPhotoAlt: 'A reserved place card on an empty pew, with {firstName} written on it',
   vigilNote: 'Your seat is ready, {firstName}.',
-  marthaLine: 'Not like that, child. Try again.',
-  /** Seconds before Martha's line fades in on the homepage. */
-  marthaDelayMs: 4000,
   /** The Kept page returns to the homepage on its own after this long. */
   autoReturnMs: 10000,
   fadeMs: 1500,

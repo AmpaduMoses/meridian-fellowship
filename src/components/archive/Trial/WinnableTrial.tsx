@@ -117,7 +117,7 @@ export function WinnableTrial({ owner, title, questions }: WinnableTrialProps) {
             <p className="am-trial__status" role="status" aria-live="polite">
               {TRIAL_COPY.won}
             </p>
-            <div className="am-trial__actions">
+            <div className="am-trial__actions am-trial__actions--spread">
               <Link className="am-trial__link" to={archivePath('mirror-room')}>
                 {TRIAL_UI_COPY.mirrorLink}
               </Link>

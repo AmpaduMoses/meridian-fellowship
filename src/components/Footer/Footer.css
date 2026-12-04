@@ -6,6 +6,14 @@
   padding: 48px var(--section-padding-x) 32px;
 }
 
+.footer__line.quote-italic {
+  max-width: var(--max-width);
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 1.35rem;
+  color: #E8E4D9;
+}
+
 .footer__inner {
   max-width: var(--max-width);
   margin: 0 auto;

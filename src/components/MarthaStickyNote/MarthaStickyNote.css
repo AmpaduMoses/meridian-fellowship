@@ -1,0 +1,51 @@
+.martha-sticky {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 260px;
+}
+
+.martha-sticky__note {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: #f6e27a;
+  color: #1f3a8a; /* blue biro on yellow: ~7:1 */
+  font-family: 'Reenie Beanie', 'Bradley Hand', cursive;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 6px rgba(43, 43, 43, 0.25);
+}
+
+.martha-sticky__note:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.martha-sticky__line {
+  margin: 0;
+  font-family: var(--font-quote, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #4a443c;
+  text-align: center;
+}
+
+.martha-sticky__line[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .martha-sticky__line:not([hidden]) {
+    animation: martha-sticky-fade 400ms ease-out;
+  }
+}
+
+@keyframes martha-sticky-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

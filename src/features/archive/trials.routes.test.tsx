@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { LUCIA_QUESTIONS, MARTHA_QUESTIONS } from '../../content/archive/trials'
+import { LUCIA_COPY, LUCIA_QUESTIONS, MARTHA_QUESTIONS } from '../../content/archive/trials'
 import { PANEL_IDS } from './rules/shatteredWindow'
 import type { PanelId } from './rules/shatteredWindow'
 import { clearProgress, hasProgress, setProgress } from './progress'
@@ -149,7 +149,7 @@ describe("Lucia's trial page", () => {
       await user.click(within(group).getAllByRole('button')[0])
       expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     }
-    expect(await screen.findByText('Almost, dear.')).toBeInTheDocument()
+    expect(await screen.findByText(LUCIA_COPY.finalNote)).toBeInTheDocument()
     expect(screen.getByText('Question 7 of 6')).toBeInTheDocument()
     expect(screen.queryByText('The door opens.')).not.toBeInTheDocument()
     const altar = within(screen.getByRole('main')).getAllByRole('link')

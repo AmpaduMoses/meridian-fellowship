@@ -6,6 +6,7 @@ import { SigilDivider, Scripture } from '../../components/archive/Ornaments'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { Motto } from '../../components/archive/Motto'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
+import { PupilLayer } from '../../components/archive/PupilOverlay'
 import { useShards } from '../../components/archive/Shards/ShardsContext'
 import { StainedWindow } from '../../components/archive/StainedWindow/StainedWindow'
 import { HOME, fillName } from '../../content/archive/home'
@@ -89,14 +90,17 @@ export default function ArchiveHomePage() {
                   aria-label={`${HOME.twins.viewLabel} ${item.caption}`}
                   onClick={() => setTwin(item)}
                 >
-                  <img
-                    className="am-home__twin-img"
-                    src={item.image}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    loading="lazy"
-                  />
+                  <span style={{ position: 'relative', display: 'block' }}>
+                    <img
+                      className="am-home__twin-img"
+                      src={item.image}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                    />
+                    <PupilLayer src={item.image} />
+                  </span>
                 </button>
                 <figcaption className="am-home__twin-caption">{item.caption}</figcaption>
               </figure>

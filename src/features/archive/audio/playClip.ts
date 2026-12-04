@@ -1,3 +1,5 @@
+export const FLIP_STING_SRC = '/audio/flip-sting.mp3'
+
 /**
  * Plays a short audio file. Fails silently: a missing file, a blocked
  * autoplay or an unsupported environment produces no error and no message.

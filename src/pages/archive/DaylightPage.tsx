@@ -1,10 +1,20 @@
 import { useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
-import { DAYLIGHT_TIMING, WARNING_SIGNS, daylightContent as copy } from '../../content/archive/daylight'
+import { HelpLines, RealCases } from '../../components/archive/RealCases/RealCases'
+import {
+  DAYLIGHT_TIMING,
+  WARNING_SIGNS,
+  boundDaylightContent,
+  daylightContent,
+} from '../../content/archive/daylight'
+import { JUMPSCARE_TIMING } from '../../content/archive/jumpscare'
 import { CHURCH_HOME } from '../../content/archive/lore'
+import { JumpscareOverlay } from '../../features/jumpscare/JumpscareOverlay'
+import { archivePath } from '../../features/archive/routes'
 import { usePageMeta } from '../../features/archive/usePageMeta'
+import { isBound } from '../../features/registration/storage'
 import './DaylightPage.css'
 
 interface RevealProps {
@@ -89,12 +99,17 @@ function SignIcon({ index }: { index: number }) {
   )
 }
 
+type LeaveStage = 'idle' | 'white' | 'hold' | 'image' | 'black'
+
 export default function DaylightPage() {
+  const [bound] = useState(isBound)
+  const copy = bound ? { ...daylightContent, ...boundDaylightContent } : daylightContent
   usePageMeta(copy.meta.title, copy.meta.description)
   const navigate = useNavigate()
   const still = useReducedMotion() ?? false
   const [entered, setEntered] = useState(false)
-  const [leaving, setLeaving] = useState(false)
+  const [stage, setStage] = useState<LeaveStage>('idle')
+  const leaving = stage !== 'idle'
   const timer = useRef<number | undefined>(undefined)
 
   // Dark cover to ivory cross-fade on mount.
@@ -112,15 +127,25 @@ export default function DaylightPage() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  const goHome = useCallback(
+    () => navigate(CHURCH_HOME, { state: { showFinalLine: true } }),
+    [navigate],
+  )
+
+  // white (fade) -> hold -> image -> black -> homepage.
   const toMorning = useCallback(() => {
-    if (leaving) return
-    if (still) {
-      navigate(CHURCH_HOME)
-      return
-    }
-    setLeaving(true)
-    timer.current = window.setTimeout(() => navigate(CHURCH_HOME), DAYLIGHT_TIMING.toMorningFadeMs)
-  }, [leaving, still, navigate])
+    if (stage !== 'idle') return
+    setStage('white')
+    timer.current = window.setTimeout(() => {
+      setStage('hold')
+      timer.current = window.setTimeout(() => setStage('image'), JUMPSCARE_TIMING.whiteHoldMs)
+    }, JUMPSCARE_TIMING.whiteFadeMs)
+  }, [stage])
+
+  const onImageDone = useCallback(() => {
+    setStage('black')
+    timer.current = window.setTimeout(goHome, JUMPSCARE_TIMING.blackMs)
+  }, [goHome])
 
   return (
     <PageShell morning>
@@ -155,9 +180,10 @@ export default function DaylightPage() {
             ))}
           </ol>
           <Reveal still={still}>
-            <aside className="am-daylight__callout">
-              <p>{copy.callout}</p>
-            </aside>
+            <RealCases />
+          </Reveal>
+          <Reveal still={still}>
+            <HelpLines />
           </Reveal>
           <Reveal still={still}>
             <p>{copy.closing}</p>
@@ -170,25 +196,40 @@ export default function DaylightPage() {
           </Reveal>
         </div>
         <div className="am-daylight__actions">
-          <button type="button" className="am-daylight__button" onClick={toMorning} disabled={leaving}>
-            {copy.toMorningLabel}
-          </button>
+          {bound ? (
+            <>
+              <Link to={archivePath('way-out')} className="am-daylight__button">
+                {boundDaylightContent.tryAnotherDoorLabel}
+              </Link>
+              <Link to={CHURCH_HOME} className="am-daylight__button">
+                {boundDaylightContent.backToChurchLabel}
+              </Link>
+            </>
+          ) : (
+            <button type="button" className="am-daylight__button" onClick={toMorning} disabled={leaving}>
+              {daylightContent.toMorningLabel}
+            </button>
+          )}
         </div>
       </article>
-      {!still && (
+      {bound ? null : (
         <>
-          <div
-            aria-hidden="true"
-            className="am-daylight__cover"
-            data-entered={entered}
-            style={{ transitionDuration: `${DAYLIGHT_TIMING.coverFadeMs}ms` }}
-          />
-          <div
-            aria-hidden="true"
-            className="am-daylight__white"
-            data-on={leaving}
-            style={{ transitionDuration: `${DAYLIGHT_TIMING.toMorningFadeMs}ms` }}
-          />
+      {!still && (
+        <div
+          aria-hidden="true"
+          className="am-daylight__cover"
+          data-entered={entered}
+          style={{ transitionDuration: `${DAYLIGHT_TIMING.coverFadeMs}ms` }}
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className="am-daylight__white"
+        data-on={stage === 'white' || stage === 'hold' || stage === 'image'}
+        style={{ transitionDuration: `${JUMPSCARE_TIMING.whiteFadeMs}ms` }}
+      />
+      {stage === 'image' && <JumpscareOverlay reduceMotion={still} onDone={onImageDone} />}
+      {stage === 'black' && <div aria-hidden="true" className="am-daylight__black" />}
         </>
       )}
     </PageShell>

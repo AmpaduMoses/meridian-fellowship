@@ -126,6 +126,7 @@
   border-radius: 4px;
   text-decoration: none;
   cursor: pointer;
+  min-height: 44px;
 }
 
 /* Transitions — only run when motion is acceptable */

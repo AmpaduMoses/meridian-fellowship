@@ -8,21 +8,21 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
 
 ## Tasks
 
-- [ ] 1. Add content modules and content edits
-  - [ ] 1.1 Create new typed content files
+- [x] 1. Add content modules and content edits
+  - [x] 1.1 Create new typed content files
     - Create `src/content/glitch.ts`, `tabTitle.ts`, `console.ts`, `speech.ts`, `doorChannel.ts`, `joinHooks.ts`, `src/content/archive/jumpscare.ts` (with `JUMPSCARE_TIMING`) and `src/content/archive/mail.ts`, following the Data Models in the design
     - Console content holds the six per-shard Riddles in Window_Order, consistent with `docs/exposed-and-clues.md`, none naming the exact place
     - No `any`; export the interfaces
     - _Requirements: 2.28, 3.6, 4.15, 4.16, 4.9, 6.17, 9.10, 11.26, 12.22_
-  - [ ] 1.2 Edit existing content
+  - [x] 1.2 Edit existing content
     - Update `CONTENT_NOTE.text` in `src/content/archive/shell.ts` to "Contains horror imagery: blood, occult symbols and a jumpscare."
     - Add `preRollCount: 114202`, `rollDelayMs: 12000` and `rollNote` to `memberCounterContent`, keeping `baseCount` 114203 and `joinedCount` 114204
     - Update the hero CTA content to the two-line label (main plus sub)
     - Fix any existing tests that assert the old note text
     - _Requirements: 6.12, 12.8, 12.10, 12.16_
 
-- [ ] 2. Build the Glitch_Controller
-  - [ ] 2.1 Implement the pure scheduler
+- [x] 2. Build the Glitch_Controller
+  - [x] 2.1 Implement the pure scheduler
     - Create `src/features/glitch/scheduler.ts` with `GlitchId`, `GLITCH_CATALOGUE` (congregation-flash, nav-flash, lived-devil, aged-flicker, red-eyes-flash, logo-flip), `SchedulerState` (`played`, `nextEligibleAt`), `QualifiedTarget` (`id`, `qualifiedAt`) and `nextEvent(state, elapsedMs, qualifiedTargets)`
     - Deterministic, no DOM, no timers, no randomness: no event before 20s, 12s spacing between events, never an id already played, never an id that has not qualified, earliest `qualifiedAt` wins (ties by catalogue order), always null once all six have played
     - _Requirements: 1.2, 1.3, 2.4, 2.6, 2.7, 2.8, 2.9, 2.11, 2.12, 2.13, 12.17_
@@ -35,7 +35,7 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
     - **Property 4: Each Glitch fires at most once per visit, and never before it has qualified**
     - **Property 5: Selection always picks the earliest-qualified eligible target**
     - **Validates: Requirements 2.4, 2.6, 2.8, 2.9, 2.13**
-  - [ ] 2.4 Implement GlitchProvider, dwell tracking and mount it
+  - [x] 2.4 Implement GlitchProvider, dwell tracking and mount it
     - Create `src/features/glitch/GlitchContext.tsx` (`GlitchProvider`, `useGlitch` returning `active` and `logoFlipped`, `useGlitchTarget(id, ref)`, `GlitchSuspend`, overlay-open setter) and `glitch.css`
     - `useGlitchTarget` mounts one IntersectionObserver at threshold 0.6 and a 2s dwell timer that resets when the target drops below threshold; a qualified target stays qualified until fired; no IntersectionObserver means the target never qualifies
     - Read the Played_List from `meridian.glitchesPlayed` via `safeSession` on start, write each fired id back, and stop polling for good once all six are played
@@ -43,7 +43,7 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
     - Each glitch lasts 250ms or less (Red_Eyes 150ms, Logo_Flip 200ms); no repeated flashing
     - Mount `GlitchProvider` in `Layout.tsx`, `GlitchSuspend` in `JoinPage.tsx`, and call the overlay setter from the mobile menu and `Modal.tsx`
     - _Requirements: 1.1, 1.5, 2.1, 2.2, 2.3, 2.5, 2.8, 2.9, 2.10, 2.14, 2.15, 2.16, 2.17, 2.18, 2.19, 2.26, 2.27, 2.30, 2.31_
-  - [ ] 2.5 Wire the six glitch consumers, including the Logo_Flip
+  - [x] 2.5 Wire the six glitch consumers, including the Logo_Flip
     - `Hero.tsx` (congregation flash), `Navbar.tsx` links (nav flash, same element so tab order is unchanged), `About.tsx` (lived-to-devil via a `glitchTagline()` helper, and aged flicker), `Shepherds.tsx` (red eyes on Elias's portrait)
     - `Navbar.tsx` logo wrapper reads `useGlitch().logoFlipped` and inverts `Logo` for 200ms (never under Reduced_Motion), registered with `useGlitchTarget('logo-flip', ...)`
     - Each registers via `useGlitchTarget`; copy and image paths come from `src/content/glitch.ts`; accessible names and reading order stay unchanged
@@ -54,24 +54,24 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
     - Provider stops when all six ids are already in `meridian.glitchesPlayed`, and fires nothing when hidden, in an overlay, in the Join_Flow, after joining, under Reduced_Motion or without IntersectionObserver
     - _Requirements: 2.4-2.19, 2.29, 2.31, 12.17-12.19_
 
-- [ ] 3. Add the Tab_Call_Title
-  - [ ] 3.1 Implement `useTabCallTitle` and mount it in `Layout.tsx`
+- [x] 3. Add the Tab_Call_Title
+  - [x] 3.1 Implement `useTabCallTitle` and mount it in `Layout.tsx`
     - Create `src/features/tabTitle/useTabCallTitle.ts`: "Come back…" on hide, "We're still waiting." after 30s, restore on return
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
   - [ ]* 3.2 Write unit tests with fake timers
     - Sequence, restore, and not mounted on Reveal or Archive routes
     - _Requirements: 3.1-3.5_
 
-- [ ] 4. Add the subscriber store
-  - [ ] 4.1 Create the Subscriber_Store and mail-read flag
+- [x] 4. Add the subscriber store
+  - [x] 4.1 Create the Subscriber_Store and mail-read flag
     - Create `src/features/newsletter/subscriber.ts` with `setSubscriberEmail`, `getSubscriberEmail` (memory only) and an in-memory `markMailRead`/`wasMailRead` pair
     - _Requirements: 11.2, 11.3, 11.4, 11.23_
   - [ ]* 4.2 Write property test for the store
     - **Property 15: The subscriber store is a faithful round trip**
     - **Validates: Requirements 11.4**
 
-- [ ] 5. Add the Console_Layer
-  - [ ] 5.1 Implement pure console builders
+- [x] 5. Add the Console_Layer
+  - [x] 5.1 Implement pure console builders
     - Create `src/features/console/consoleLayer.ts` with `lightSideLogs`, `darkSideLogs(bound)`, `buildMarthaLog(found, bound, mailRead)` and a first-name helper
     - _Requirements: 4.1-4.4, 4.8-4.14_
   - [ ]* 5.2 Write property test for Martha's log
@@ -80,52 +80,52 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
   - [ ]* 5.3 Write property test for first-name-only lines
     - **Property 7: Console name lines never contain more than the first name**
     - **Validates: Requirements 4.14**
-  - [ ] 5.4 Implement `useConsoleLayer` and mount it
+  - [x] 5.4 Implement `useConsoleLayer` and mount it
     - `useConsoleLayer('light')` in `Layout.tsx`; `useConsoleLayer('dark')` in `ArchiveLayout.tsx`; define `window.martha` on Archive only and remove it on unmount; `console.log` only
     - _Requirements: 4.1-4.7, 4.15_
   - [ ]* 5.5 Write unit tests
     - One log per page load plus the delayed one, `window.martha` lifecycle, no `console.error` or `console.warn`
     - _Requirements: 4.5, 4.6, 4.7_
 
-- [ ] 6. Add Midnight_Mode
-  - [ ] 6.1 Implement `isMidnightWindow` and `useMidnightMode`
+- [x] 6. Add Midnight_Mode
+  - [x] 6.1 Implement `isMidnightWindow` and `useMidnightMode`
     - Create `src/features/midnight/useMidnightMode.ts` using the same polling-store shape as `useLive`, 30s tick
     - _Requirements: 5.1, 5.4_
   - [ ]* 6.2 Write property test for the window predicate
     - **Property 8: The midnight predicate matches the stated window exactly**
     - **Validates: Requirements 5.1, 5.2, 5.3**
-  - [ ] 6.3 Wire dimming and the Live_Pill
+  - [x] 6.3 Wire dimming and the Live_Pill
     - `HomePage.tsx` sets `data-midnight`; light-side CSS dims with a slow transition and 4.5:1 contrast; the Vigil card renders `LivePill` only in Midnight_Mode; Archive unaffected
     - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6_
   - [ ]* 6.4 Write unit tests
     - Pill shown or hidden by mode, contrast of dimmed values, Archive untouched
     - _Requirements: 5.1-5.6_
 
-- [ ] 7. Add the Audio_Manager
-  - [ ] 7.1 Create loop and crossfade modules
+- [x] 7. Add the Audio_Manager
+  - [x] 7.1 Create loop and crossfade modules
     - Create `crossfade.ts` (pure volumes over 0-2000ms), `loopManager.ts` (`startLoop`, `crossfadeChoirs`, fail-silent), `useLightChoir.ts` and `useAntiChoir.ts` in `src/features/archive/audio/`
     - _Requirements: 1.7, 1.9, 7.1, 7.2, 7.3, 7.5, 7.11, 7.13_
   - [ ]* 7.2 Write property test for the crossfade
     - **Property 9: The choir crossfade keeps both volumes within range and moves them in opposite directions**
     - **Validates: Requirements 7.5**
-  - [ ] 7.3 Persist the Mute_Toggle
+  - [x] 7.3 Persist the Mute_Toggle
     - In `SoundContext.tsx` read the initial state from `safeSession` and write on toggle; the exported `SoundValue` shape is unchanged; muting stops loops and cancels speech
     - _Requirements: 1.8, 7.7, 7.8, 7.9, 7.10, 7.12_
-  - [ ] 7.4 Mount the choir hooks
+  - [x] 7.4 Mount the choir hooks
     - `useLightChoir()` in `Layout.tsx`; `useAntiChoir()` in `ArchiveFrame` in `ArchiveLayout.tsx`, silent on the Daylight route
     - _Requirements: 7.2, 7.3, 7.6_
-  - [ ] 7.5 Trigger Flip_Sting and crossfade in the Reveal
+  - [x] 7.5 Trigger Flip_Sting and crossfade in the Reveal
     - In `RevealPage.tsx` at the `draining` stage call `playClip(FLIP_STING_SRC)` once and `crossfadeChoirs(2000)`
     - _Requirements: 7.4, 7.5_
   - [ ]* 7.6 Write unit tests
     - Mocked `Audio`: loop and volume per route, silent on Daylight, no sound before first click, mute persistence and sessionStorage failure fallback
     - _Requirements: 1.7, 7.2, 7.3, 7.6, 7.8-7.10_
 
-- [ ] 8. Checkpoint - Ensure all tests pass
+- [x] 8. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Add the Jumpscare_Sequence (escape Daylight only)
-  - [ ] 9.1 Implement the overlay, staged ending and Final_Line
+- [x] 9. Add the Jumpscare_Sequence (escape Daylight only)
+  - [x] 9.1 Implement the overlay, staged ending and Final_Line
     - Create `src/features/jumpscare/JumpscareOverlay.tsx` (zoom 1.08 and shake once, still image under reduced motion, guarded fullscreen and `navigator.vibrate([90, 40, 160])`, exit fullscreen, sting via `playClip`)
     - Convert `DaylightPage.tsx` `toMorning` to stages white 1200ms, hold 600ms, image 500ms, black 300ms, then `navigate(CHURCH_HOME, { state: { showFinalLine: true } })`
     - Add `FinalLine.tsx` to `HomePage.tsx`, shown 4s after arrival
@@ -134,86 +134,86 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
     - Stage order and durations, reduced-motion variant, rejected fullscreen does not throw, Final_Line delay, image shown once
     - _Requirements: 6.2-6.11, 6.13-6.16_
 
-- [ ] 10. Add the Pupil_Overlay
-  - [ ] 10.1 Implement the component and lerp helper
+- [x] 10. Add the Pupil_Overlay
+  - [x] 10.1 Implement the component and lerp helper
     - Create `src/components/archive/PupilOverlay/` with `clampedLerpStep`, rest positions from Requirement 8.2, shared pointer listener, IntersectionObserver gating, DeviceOrientation only without a permission prompt, aria-hidden
     - _Requirements: 8.1-8.8, 8.11, 8.12_
   - [ ]* 10.2 Write property test for pupil movement
     - **Property 10: Pupil movement never exceeds the 3px limit regardless of cursor position**
     - **Validates: Requirements 8.4**
-  - [ ] 10.3 Mount on the three Elias portraits
+  - [x] 10.3 Mount on the three Elias portraits
     - `ArchiveHomePage.tsx`, `ShepherdsPage.tsx` (Elias only), `LightbearersPage.tsx` (Elias only); alt text unchanged
     - _Requirements: 8.9, 8.10, 8.11_
   - [ ]* 10.4 Write unit tests
     - Rest coordinates, no loop when reduced motion or out of view, only on Elias
     - _Requirements: 8.2, 8.3, 8.5, 8.8, 8.9_
 
-- [ ] 11. Add speech
-  - [ ] 11.1 Implement `pickVoice` and `useSpeakOnce`
+- [x] 11. Add speech
+  - [x] 11.1 Implement `pickVoice` and `useSpeakOnce`
     - Create `src/features/speech/useSpeakOnce.ts`: rate 0.7, pitch 0.3, volume 0.8, 1.5s voice timeout, once per mount, cancel on unmount or mute
     - _Requirements: 9.3-9.9_
   - [ ]* 11.2 Write property test for voice choice
     - **Property 11: Voice selection prefers an English male voice, then any English voice, then nothing**
     - **Validates: Requirements 9.3**
-  - [ ] 11.3 Wire into Reveal and Kept pages
+  - [x] 11.3 Wire into Reveal and Kept pages
     - `RevealPage.tsx` at the `card` stage; `KeptPage.tsx` on mount; First_Name only; the same text already shown on screen
     - _Requirements: 9.1, 9.2, 9.8, 9.11_
   - [ ]* 11.4 Write unit tests
     - Mocked `speechSynthesis`: single speak, cancel on unmount and mute, skipped when missing or no voices
     - _Requirements: 9.4-9.7, 9.9_
 
-- [ ] 12. Add the Door_Channel
-  - [ ] 12.1 Implement decision function, message builder and hook
+- [x] 12. Add the Door_Channel
+  - [x] 12.1 Implement decision function, message builder and hook
     - Create `src/features/doorChannel/useDoorChannel.ts`: `decideDoorAction(tabSide, messageSide)`, `buildDoorMessage(side)`, lazy singleton channel, per-session guards via `safeSession`, skip if unsupported
     - _Requirements: 10.1-10.7, 10.9_
   - [ ]* 12.2 Write property tests
     - **Property 12: The door-channel decision table is total and matches the specified four cases**
     - **Property 13: The door-channel message never carries anything but the side**
     - **Validates: Requirements 10.2, 10.3, 10.9**
-  - [ ] 12.3 Mount and add toast and title precedence
+  - [x] 12.3 Mount and add toast and title precedence
     - Render `DoorChannelMount` and the red typewriter `Door_Toast` (fade under reduced motion) in `App.tsx`; make `useTabCallTitle` defer while the door title is active
     - _Requirements: 10.2, 10.3, 10.8, 10.10, 10.11_
   - [ ]* 12.4 Write integration tests
     - Two BroadcastChannel instances: toast, title, no-op, once per session
     - _Requirements: 10.2-10.5, 10.7_
 
-- [ ] 13. Add the subscriber email
-  - [ ] 13.1 Build the mail trigger, notification and dialog
+- [x] 13. Add the subscriber email
+  - [x] 13.1 Build the mail trigger, notification and dialog
     - Create `src/components/archive/MailNotification/` (`MailNotification`, `MailDialog` built on `Modal` with `LabelledField` rows, `useMailTrigger`, `isBlockedScreen`, `resolveMailRecipient`)
     - 3 pages or 90s trigger, held on Blocked_Screens, shown once per session, chime via existing audio, fade under reduced motion
     - _Requirements: 11.6-11.22, 11.25, 11.26_
   - [ ]* 13.2 Write property test for the recipient fallback
     - **Property 14: The mail "To" and body name resolve through the same fallback chain**
     - **Validates: Requirements 11.19, 11.21**
-  - [ ] 13.3 Mount in the Archive and seed from the Newsletter_Card
+  - [x] 13.3 Mount in the Archive and seed from the Newsletter_Card
     - Mount in `ArchiveFrame`; `NewsletterCard.tsx` calls `setSubscriberEmail` and sets the Subscribed_Flag on success; mark mail read when the dialog opens
     - _Requirements: 11.1, 11.2, 11.5, 11.8, 11.9, 11.23_
   - [ ]* 13.4 Write unit tests
     - Trigger boundaries, blocked-screen hold, no flag means no mail, focus trap and Escape restore, labelled rows never share a text node
     - _Requirements: 11.6-11.9, 11.15, 11.16, 11.25_
 
-- [ ] 14. Add the join hooks
-  - [ ] 14.1 Add Sticky_Note and two-line Hero_Join_Button
+- [x] 14. Add the join hooks
+  - [x] 14.1 Add Sticky_Note and two-line Hero_Join_Button
     - Create `src/components/MarthaStickyNote/`; edit `Hero.tsx`; hidden when joined; 44px height; reuses the existing handwriting font; navbar button unchanged
     - _Requirements: 12.1-12.9, 12.24, 12.25_
-  - [ ] 14.2 Add the Members_Banner roll
+  - [x] 14.2 Add the Members_Banner roll
     - Edit `MemberCounter.tsx`: start 114,202, roll to 114,203 after 12s in view, once per visit, "Someone just joined." for 4s, instant under reduced motion; joined count unchanged
     - _Requirements: 12.10-12.16_
-  - [ ] 14.3 Add the Footer_Line
+  - [x] 14.3 Add the Footer_Line
     - `Footer.tsx` shows the Footer_Line above the contact grid, with the bound variant using First_Name (Logo_Flip is already wired in task 2.5)
     - _Requirements: 12.20, 12.21, 12.23_
   - [ ]* 14.4 Write unit tests
     - Sticky toggle and joined hiding, link to `/join`, one-time roll, 114,204 on the card, footer variants
     - _Requirements: 12.1-12.16, 12.20, 12.21_
 
-- [ ] 15. Build the Fail_Note (new files only)
-  - [ ] 15.1 Add Fail_Note content and `buildLookAroundList`
+- [x] 15. Build the Fail_Note (new files only)
+  - [x] 15.1 Add Fail_Note content and `buildLookAroundList`
     - Create `src/content/failNote.ts` (`FailNoteContent`, `delayMs` 4000, `highlightMs` 2000, heading, lead, list heading, five item labels, primary, secondary and close labels) and `buildLookAroundList(hasPrayer)` returning the fixed order testimonial, members, vigil, prayer (only when `hasPrayer`), luciasDoor with an `action` per item
     - _Requirements: 15.8-15.16, 15.19, 15.20, 15.27_
   - [ ]* 15.2 Write property test for the list
     - **Property 16: The Look_Around_List includes the prayer item if and only if a prayer was left**
     - **Validates: Requirements 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16**
-  - [ ] 15.3 Implement the FailNote component
+  - [x] 15.3 Implement the FailNote component
     - Create `src/components/FailNote/FailNote.tsx` and `FailNote.css`: renders null unless `isBound()` and `meridian.failNoteClosed` is unset; shows after 4s; slides in from the right, or fades under Reduced_Motion
     - Fixed right and vertically centred (about 300px) on wider screens; on phones fixed at the bottom with `bottom: calc(1rem + var(--cookie-banner-height, 0px))` so it sits above the Cookie_Bar; plain off-white card, body font, no red
     - Look-around links: scroll to `.testimonials__card--bound` inside `#testimonials`, `#members` and `#gatherings` and apply a `.fail-note-highlight` Highlight_Outline (defined in `FailNote.css`) for 2s, instant under Reduced_Motion; the prayer item navigates to `/prayer`; Lucia's door item navigates to The_Way_Out
@@ -224,49 +224,49 @@ The Glitch_Controller follows the design: one scheduler, per-target Intersection
     - Hidden unless bound, shown after 4s (fake timers), slide versus fade, prayer item only with a saved prayer, each link scrolls or navigates and the outline class is removed after 2s, close persists the flag, not a dialog, Escape does nothing special
     - _Requirements: 15.2-15.4, 15.10-15.18, 15.22-15.26_
 
-- [ ] 16. Replace Martha_Note with the Fail_Note and guard the bound testimonial
-  - [ ] 16.1 Remove MarthaNote completely and mount FailNote
+- [x] 16. Replace Martha_Note with the Fail_Note and guard the bound testimonial
+  - [x] 16.1 Remove MarthaNote completely and mount FailNote
     - Delete `src/components/MarthaNote/` (`MarthaNote.tsx`, `MarthaNote.css`), remove its import and usage from `HomePage.tsx`, and remove `marthaLine` and `marthaDelayMs` from `boundContent` in `src/content/signup.ts`
     - Mount `<FailNote />` in `HomePage.tsx` where `<MarthaNote />` was
     - Add `id="members"` to the `MemberCounter.tsx` root section
     - In `src/features/archive/joinReveal.integration.test.tsx` remove the Martha_Note test and the "Not like that, child. Try again." assertion, and add equivalent FailNote assertions (delayed visibility, link target); search `src` so nothing still references MarthaNote
     - _Requirements: 15.1, 15.2, 15.26, 14.2_
-  - [ ] 16.2 Add a regression test that the bound testimonial is untouched
+  - [x] 16.2 Add a regression test that the bound testimonial is untouched
     - Test in `src/components/Testimonials/` renders the bound state and asserts the saved-seat photo, the player's name on the place card, the bio line "Came for one evening · member since tonight" and the `.testimonials__card--bound` hook are still present
     - Add a guard that `Testimonials.tsx` and `Testimonials.css` do not reference any Batch D identifier (FailNote, highlight class, glitch hooks)
     - _Requirements: 14.1, 14.2, 15.36_
 
-- [ ] 17. Add the bound Daylight page
-  - [ ] 17.1 Add bound Daylight content and the DaylightPage branch
+- [x] 17. Add the bound Daylight page
+  - [x] 17.1 Add bound Daylight content and the DaylightPage branch
     - Add `boundDaylightContent` (eyebrow "YOU DIDN'T GET OUT", title "It felt like a way out. It was a trap.", two replaced intro paragraphs plus the original third) to `src/content/archive/daylight.ts`, leaving `daylightContent` untouched
     - In `DaylightPage.tsx` read `isBound()` once and merge the bound copy over `daylightContent`; when bound render no "To morning" button, no fade overlays and no Jumpscare_Sequence, and show two links styled like `.am-daylight__button`: "Try another door" to The_Way_Out and "Back to the church" to the Homepage; the escape version stays exactly as built in task 9
     - _Requirements: 15.28-15.36, 15.38, 15.39, 6.19_
-  - [ ] 17.2 Allow bound players through the Daylight guard
+  - [x] 17.2 Allow bound players through the Daylight guard
     - Add the optional `allowBound` prop to `RequireProgress.tsx` (early return when `allowBound && isBound()`) and pass it only on the `daylight` route in `ArchiveRoutes.tsx`; `mirror-room` and `kept` keep their current behaviour
     - _Requirements: 15.37_
   - [ ]* 17.3 Write unit tests for the bound Daylight page and guard
     - Bound copy for eyebrow, title and first two paragraphs with the third, warning signs, callout and closing unchanged; no "To morning" and no jumpscare timers when bound; the two links navigate correctly; the escape version is unchanged; a bound player without `mirrorPassed` reaches Daylight while `mirror-room` and `kept` still redirect
     - _Requirements: 15.28-15.39_
 
-- [ ] 18. Update README and safety tests
-  - [ ] 18.1 Add "Credits" and "Hidden details" entries
+- [x] 18. Update README and safety tests
+  - [x] 18.1 Add "Credits" and "Hidden details" entries
     - Credit hardwareshaba "synthesised choir" (Freesound 427410), nomiqbomi "choir sting 10" (Freesound 578334) with licences, and the Prince Valiant font; list the subscriber email, console layer and other hidden features under "Hidden details"
     - _Requirements: 11.24, 13.1-13.5_
   - [ ]* 18.2 Write a safety regression test
     - Extend the `batchB.safety.test.tsx` pattern: new glitch durations are 250ms or less, spacing constants are at least 12s, and new animated components check reduced motion
     - _Requirements: 1.1, 1.2, 1.4, 1.10_
 
-- [ ] 19. Final verification
-  - [ ] 19.1 Run the TypeScript check
+- [x] 19. Final verification
+  - [x] 19.1 Run the TypeScript check
     - Run `npx tsc -b` (or the project's `tsc` script) and fix every error
     - _Requirements: 1.13_
-  - [ ] 19.2 Run the test suite
+  - [x] 19.2 Run the test suite
     - Run `npx vitest --run` and fix failures
     - _Requirements: 1.1-1.13_
-  - [ ] 19.3 Run lint
+  - [x] 19.3 Run lint
     - Run `npm run lint` and fix all errors and warnings
     - _Requirements: 1.13_
-  - [ ] 19.4 Run the production build
+  - [x] 19.4 Run the production build
     - Run `npm run build` and confirm it succeeds
     - _Requirements: 1.12, 1.13_
 

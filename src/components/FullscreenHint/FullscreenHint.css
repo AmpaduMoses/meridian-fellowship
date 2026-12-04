@@ -1,0 +1,85 @@
+/* "Best experienced full screen" note: top right, just under the navbar. */
+.fullscreen-hint {
+  position: fixed;
+  top: calc(var(--navbar-height, 64px) + 1rem);
+  right: 1rem;
+  z-index: 45;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 1rem 2.75rem 1rem 1.25rem;
+  background-color: #1F2A44;
+  color: #F8F5EE;
+  border: 1px solid rgba(184, 149, 74, 0.6);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.fullscreen-hint__heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fullscreen-hint__button {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  background-color: #B8954A;
+  color: #1F2A44;
+  border: 1px solid #B8954A;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fullscreen-hint__button:hover {
+  background-color: #C9A85C;
+}
+
+.fullscreen-hint__keys {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.fullscreen-hint__close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fullscreen-hint__button:focus-visible,
+.fullscreen-hint__close:focus-visible {
+  outline: 2px solid #F8F5EE;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fullscreen-hint {
+    animation: fullscreen-hint-in 400ms ease-out;
+  }
+}
+
+@keyframes fullscreen-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

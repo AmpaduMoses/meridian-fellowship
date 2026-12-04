@@ -1,0 +1,22 @@
+/* The last line on the homepage. Opacity only, slow fade. */
+.final-line {
+  margin: 0;
+  padding: 2rem 1rem 2.5rem;
+  text-align: center;
+  font-family: var(--font-quote, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #1f2a44;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.final-line[data-visible='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-line {
+    transition-duration: 1.5s;
+  }
+}

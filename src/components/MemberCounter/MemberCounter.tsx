@@ -1,11 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { memberCounterContent as content } from '../../content/memberCounter';
+import { MEMBER_ROLL } from '../../content/joinHooks';
+import { safeSession } from '../../features/storage/safeStorage';
 import { readStoredFullName } from '../../features/archive/playerName';
 import { Logo } from '../Logo/Logo';
 import './MemberCounter.css';
 
 type Phase = 'waiting' | 'running' | 'done';
+
+const ROLL_FLAG = 'meridian.memberRollDone';
 
 /** Mirrored Gothic tracery: a pointed almond arch ending in a trefoil. Decoration only. */
 function Tracery({ side }: { side: 'left' | 'right' }): React.ReactElement {
@@ -32,19 +36,24 @@ function Tracery({ side }: { side: 'left' | 'right' }): React.ReactElement {
 }
 
 export function MemberCounter(): React.ReactElement {
-  const target = (() => {
+  const joined = (() => {
     try {
-      return readStoredFullName() ? content.joinedCount : content.baseCount;
+      return Boolean(readStoredFullName());
     } catch {
-      return content.baseCount;
+      return false;
     }
   })();
+  const target = joined ? content.joinedCount : content.baseCount;
 
   const reduceMotion = useReducedMotion() ?? false;
-  const canAnimate = !reduceMotion && typeof IntersectionObserver !== 'undefined';
+  const hasObserver = typeof IntersectionObserver !== 'undefined';
+  // The joined count keeps its original count-up. The unjoined count is rolled separately below.
+  const canAnimate = joined && !reduceMotion && hasObserver;
   const rootRef = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>('waiting');
   const [current, setCurrent] = useState<number>(content.startCount);
+  const [rolled, setRolled] = useState<boolean>(() => !joined && safeSession.get(ROLL_FLAG) === '1');
+  const [showNote, setShowNote] = useState(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -75,10 +84,57 @@ export function MemberCounter(): React.ReactElement {
     };
   }, [canAnimate, target]);
 
-  const shown = !canAnimate || phase === 'done' ? target : phase === 'running' ? current : content.startCount;
+  // Members_Banner roll: 114,202 becomes 114,203 after 12s in view, once per visit.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (joined || rolled || !hasObserver || !root) return undefined;
+    let timer: number | undefined;
+    const clear = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (!visible) {
+          clear();
+          return;
+        }
+        if (timer !== undefined) return;
+        timer = window.setTimeout(() => {
+          timer = undefined;
+          observer.disconnect();
+          safeSession.set(ROLL_FLAG, '1');
+          setRolled(true);
+          setShowNote(true);
+        }, MEMBER_ROLL.inViewDelayMs);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      clear();
+    };
+  }, [joined, rolled, hasObserver]);
+
+  useEffect(() => {
+    if (!showNote) return undefined;
+    const timer = window.setTimeout(() => setShowNote(false), MEMBER_ROLL.noteVisibleMs);
+    return () => window.clearTimeout(timer);
+  }, [showNote]);
+  const shown = joined
+    ? !canAnimate || phase === 'done'
+      ? target
+      : phase === 'running'
+        ? current
+        : content.startCount
+    : rolled
+      ? MEMBER_ROLL.endCount
+      : MEMBER_ROLL.startCount;
 
   return (
-    <section ref={rootRef} className="member-counter" aria-label="Membership">
+    <section id="members" ref={rootRef} className="member-counter" aria-label="Membership">
       <div className="member-counter__inner">
         <Tracery side="left" />
         <div className="member-counter__center">
@@ -88,8 +144,16 @@ export function MemberCounter(): React.ReactElement {
             <span className="member-counter__rule-dot" />
           </span>
           <p className="member-counter__row">
-            <span className="member-counter__number">{shown.toLocaleString('en-US')}</span>
+            <span
+              key={shown}
+              className={`member-counter__number${!joined && rolled && showNote && !reduceMotion ? ' member-counter__number--roll' : ''}`}
+            >
+              {shown.toLocaleString('en-US')}
+            </span>
             <span className="member-counter__label">{content.label}</span>
+          </p>
+          <p className="member-counter__note" role="status" aria-live="polite">
+            {showNote ? content.rollNote : ''}
           </p>
         </div>
         <Tracery side="right" />

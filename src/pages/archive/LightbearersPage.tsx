@@ -9,6 +9,7 @@ import {
 import { EmptyFrame, Scripture, SigilDivider } from '../../components/archive/Ornaments'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
+import { PupilLayer } from '../../components/archive/PupilOverlay'
 import { ShardTrigger } from '../../components/archive/Shards/ShardTrigger'
 import { LabelledField } from '../../components/archive/LabelledField/LabelledField'
 import { DossierModal } from '../../components/archive/DossierModal/DossierModal'
@@ -95,6 +96,7 @@ function Bearer({ bearer, lead = false }: { bearer: LightbearerRecord; lead?: bo
         imageWidth={bearer.width}
         imageHeight={bearer.height}
       >
+        {bearer.id === 'elias' && <PupilLayer src={bearer.image} />}
         <button
           type="button"
           className="am-lightbearers__photo"

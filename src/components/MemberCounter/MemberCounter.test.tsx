@@ -5,9 +5,9 @@ import { MemberCounter } from './MemberCounter';
 describe('MemberCounter', () => {
   beforeEach(() => window.sessionStorage.clear());
 
-  it('shows 114,203 when no name is stored', () => {
+  it('shows 114,202 when no name is stored', () => {
     render(<MemberCounter />);
-    expect(screen.getByText('114,203')).toBeInTheDocument();
+    expect(screen.getByText('114,202')).toBeInTheDocument();
     expect(screen.getByText('members welcomed')).toBeInTheDocument();
   });
 
@@ -36,7 +36,7 @@ describe('MemberCounter count-up', () => {
 
   beforeEach(() => {
     window.sessionStorage.clear();
-    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance', 'setTimeout', 'clearTimeout'] });
     class FakeObserver {
       private readonly callback: IntersectionObserverCallback;
       constructor(callback: IntersectionObserverCallback) {
@@ -70,16 +70,32 @@ describe('MemberCounter count-up', () => {
     trigger = undefined;
   });
 
-  it('starts at 114,000 and counts up to 114,203 once scrolled into view', () => {
+  it('starts at 114,202 and rolls to 114,203 after 12s in view with a 4s note', () => {
     render(<MemberCounter />);
-    expect(screen.getByText('114,000')).toBeInTheDocument();
+    expect(screen.getByText('114,202')).toBeInTheDocument();
     act(() => trigger?.());
     act(() => {
-      vi.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(11900);
     });
+    expect(screen.getByText('114,202')).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByText('114,203')).toBeInTheDocument();
+    expect(screen.getByText('Someone just joined.')).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
+    expect(screen.queryByText('Someone just joined.')).toBeNull();
     expect(screen.getByText('114,203')).toBeInTheDocument();
   });
 
+  it('does not roll again in the same visit', () => {
+    window.sessionStorage.setItem('meridian.memberRollDone', '1');
+    render(<MemberCounter />);
+    expect(screen.getByText('114,203')).toBeInTheDocument();
+    expect(screen.queryByText('Someone just joined.')).toBeNull();
+  });
   it('counts up to 114,204 for a joined player', () => {
     window.sessionStorage.setItem('meridian.fullName', 'Ada Lovelace');
     render(<MemberCounter />);
@@ -88,5 +104,10 @@ describe('MemberCounter count-up', () => {
       vi.advanceTimersByTime(2000);
     });
     expect(screen.getByText('114,204')).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(20000);
+    });
+    expect(screen.getByText('114,204')).toBeInTheDocument();
+    expect(screen.queryByText('Someone just joined.')).toBeNull();
   });
 });
