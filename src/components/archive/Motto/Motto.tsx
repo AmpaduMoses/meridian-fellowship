@@ -52,7 +52,7 @@ export function Motto({ className }: MottoProps) {
           {MOTTO.latin}
         </h1>
         <p className="am-motto__english" id={translationId}>
-          {MOTTO.english}
+          {`\u201C${MOTTO.english}\u201D`}
         </p>
       </div>
     </div>

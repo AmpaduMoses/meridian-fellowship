@@ -46,7 +46,7 @@ describe('archive home', () => {
     expect(h1s[0]).toHaveAttribute('lang', 'la')
     const focusable = container.querySelector('.am-motto__text') as HTMLElement
     expect(focusable.tabIndex).toBe(0)
-    const english = 'And the darkness shineth in the light; and the light comprehended it not.'
+    const english = '\u201CAnd the darkness shineth in the light; and the light comprehended it not.\u201D'
     expect(screen.getByText(english).id).toBe(focusable.getAttribute('aria-describedby'))
     expect(screen.queryByText('TENEBRAE IN LUCE')).toBeNull()
     const link = screen.getByRole('link', { name: "Begin at the archivist's desk →" })
