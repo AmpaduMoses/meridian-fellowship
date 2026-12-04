@@ -107,12 +107,12 @@ Small extras for anyone who looks closely. Nothing is sent anywhere, and every e
 
 - **Subscriber email.** If you subscribe through "Stay connected." on the homepage, a "1 new message" card from "The Meridian Messenger" arrives inside the Archive after you open 3 different pages or spend 90 seconds there. It opens a mock mail window with a message from Pastor Elias Wren. No email is sent. The typed address is kept in memory only, and the only value stored is `meridian.subscribed` (and `meridian.mailShown`) in sessionStorage.
 - **Console layer.** Open DevTools. The church side logs a friendly gold line, then a faint grey one after 4 seconds. The Archive logs a blue line and a hint. In the Archive, type `martha()` to get the riddle for the next shard you have not found. Once you have read the email, she adds a warning first. If you are bound, the messages change.
-- **Glitches (church side, before joining).** Six brief glitches, each at most once per visit, only while you are looking at them: the congregation photo, the navigation text, "lived" turning to "devil", the pastor's bio line, red eyes on a shepherd portrait, and the logo cross flipping upside down.
-- **Tab title.** Leave the tab and the title calls you back. After 30 seconds it changes again.
-- **Midnight mode.** Between 00:00 and 03:00 local time the church side dims slightly and the Friday Midnight Vigil card shows "LIVE NOW".
+- **Glitches (church side).** One every 3 minutes (the first about 30 seconds after the page loads), each held for 2 seconds, only on something you are looking at: the congregation photo darkens, the navigation turns into archive words, "lived" becomes "devil", the pastor's bio asks why he hasn't aged, a shepherd portrait gets red eyes, and the logo cross turns upside down. They take turns, so all six play before any repeats.
+- **Midnight mode.** Between 00:00 and 03:00 local time the church side dims slightly. On Fridays in that window the Friday Midnight Vigil card shows "LIVE NOW".
 - **Elias's eyes.** In the Archive, his portrait's pupils slowly follow the cursor (or device tilt where no permission prompt is needed).
 - **He says your name.** With sound on, the Reveal and the bound ending speak your first name once each.
-- **We see both doors.** With the site open in two tabs of the same browser, the church notices (a toast in the Archive, or a changed tab title on the church side).
+- **We see both doors.** With the site open in two tabs of the same browser, the Archive notices and says so in a small toast.
 - **The final jumpscare.** Choosing "To morning" ends with a very short scare. The content note warns about it. With reduced motion it is a still image.
-- **Homepage hooks.** Martha's sticky note, the members counter that ticks up while you watch, and the footer line.
+- **Homepage hooks.** The members counter ticks up by one while you watch. Once you have joined, the church greets you by name and points you to the Members' area.
 - **If you are bound.** A note appears on the homepage, and the Daylight page shows its bound version.
+- **Start over.** Both endings and the Archive footer offer "Start over", and `/?reset=1` does the same.

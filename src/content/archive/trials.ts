@@ -128,7 +128,7 @@ export const LUCIA_QUESTIONS: readonly TrialQuestion[] = [
   },
   {
     // None. All four are remembered for wickedness. Lucia's favourite is the first.
-    question: 'Which queen served the LORD most faithfully?',
+    question: 'Which woman served the LORD most faithfully?',
     options: ['Jezebel', 'Delilah', 'Herodias', 'Athaliah'],
   },
   {

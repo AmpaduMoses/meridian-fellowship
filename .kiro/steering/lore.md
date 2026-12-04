@@ -64,9 +64,9 @@ The window panel order is: The Wolf, The Last Supper, The Kiss, The Denial, The 
 - Join first: a player must join (`meridian.fullName` in sessionStorage) before any `/antimeridian` route. Otherwise redirect to `/join` with "Membership is required." Judge mode (`?demo=1`) may bypass this with the name "[unrecorded]" and records nothing.
 
 ## Safety rules
-- Each glitch lasts 250ms or less. Glitches are at least 6 seconds apart.
+- Each glitch is a single hold of about 2 seconds (the hero glitch 1.5s): one change in, one out, no flicker. Glitches are at least 3 minutes apart.
 - Never flash rapidly: no more than 3 flashes in any second, and no large bright full-screen flashes.
-- Respect `prefers-reduced-motion`: use slow cross-fades instead of glitches.
+- Respect `prefers-reduced-motion`: no glitches at all.
 
 ## Privacy rules
 - Nothing is sent anywhere. No analytics, no network requests with answers.

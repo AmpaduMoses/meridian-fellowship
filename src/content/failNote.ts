@@ -20,7 +20,7 @@ export interface FailNoteContent {
 export const failNoteContent: FailNoteContent = {
   heading: "You didn't get out.",
   lead: (firstName: string): string =>
-    `${firstName}, Lucia's \u201Csecret way\u201D was the trap. You were kept.`,
+    `${firstName}, the way out you chose was the trap. You were kept.`,
   lookAroundHeading: 'Look around. Things have changed:',
   items: {
     testimonial: "You're in What Our Members Say now.",

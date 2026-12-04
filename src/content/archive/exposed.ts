@@ -147,7 +147,7 @@ export const CASE_CARDS: readonly CaseCard[] = [
     photo: '/images/eleanor-marsh-1958.webp',
     paragraphs: [
       'Eleanor Marsh, 22. Typist at the Ashford mill office. Sang alto in the church choir.',
-      'Last seen on Church Street at 11:40 pm on Friday 31 October 1958, walking to the Midnight Vigil. In 1958 nobody led the Vigil but the Shepherd himself; Brother Dmitri wouldn\u2019t arrive for another thirty-six years.',
+      'Last seen on Church Street at 11:40 pm on Thursday 30 October 1958, walking to the Friday Midnight Vigil. In 1958 nobody led the Vigil but the Shepherd himself; Brother Dmitri wouldn\u2019t arrive for another thirty-six years.',
       'Rev. Silas Crane told her mother she had \u201Cgone on ahead\u201D. Sister Martha wrote the same words in her notebook that Sunday, with a question mark after them.',
       'That same month, Crane held a river baptism. Count the heads that go under the water in the photograph. Then count the ones that come up.',
     ],

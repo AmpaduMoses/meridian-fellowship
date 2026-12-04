@@ -43,7 +43,7 @@ export const aboutContent: AboutContent = {
   heading: 'Who We Are',
   body: 'The Meridian Fellowship is a community of seekers, believers, and those still finding their way. Founded on the principle that every person carries an unrealised purpose, we walk together toward the light. Our doors are open to all — but our fellowship is for those who are truly ready.',
   pastorName: 'Pastor Elias Wren',
-  pastorTitle: 'Founding Pastor',
+  pastorTitle: 'Senior Pastor',
   pastorTagline: 'A faith that is truly lived.',
   pastorBio: 'Has faithfully served Meridian for as long as anyone can remember.',
   servingSinceLabel: 'Serving since',
@@ -59,7 +59,7 @@ export const aboutContent: AboutContent = {
   welcomeNote: {
     text: 'Whatever season of life you are in, you are welcome here. We would love to meet you, to hear your story and to pray with you. See you on Sunday.',
     signature: 'Elias Wren',
-    signatureRole: 'Founding Pastor',
+    signatureRole: 'Senior Pastor',
   },
   viewPhotoLabel: 'View full photo of',
   closeLightboxLabel: 'Close photo',
