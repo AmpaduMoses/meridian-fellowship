@@ -6,7 +6,8 @@ import {
 } from './crossfade'
 
 export const LIGHT_CHOIR_SRC = '/audio/light-choir.mp3'
-export const ANTI_CHOIR_SRC = '/audio/anti-choir-loop.mp3'
+/** Dark side: "Haunted Title Screen Ambient" by TommasoMotteran (CC BY 4.0). */
+export const ANTI_CHOIR_SRC = '/audio/anti-ambient.mp3'
 
 export interface LoopHandle {
   stop(): void

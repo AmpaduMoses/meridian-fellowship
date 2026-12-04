@@ -90,8 +90,8 @@ In judge mode the Escape control returns to the church homepage. The only value 
 
 Audio (from [Freesound](https://freesound.org)). The licence of each sound is set by its author on its Freesound page. Check that page before reusing a file.
 
-- **"synthesised choir"** by hardwareshaba, Freesound sound 427410 (<https://freesound.org/s/427410/>). Licence: see the Freesound page. Used as the base for `public/audio/light-choir.mp3` and `public/audio/anti-choir-loop.mp3`.
-- **"choir sting 10"** by nomiqbomi, Freesound sound 578334 (<https://freesound.org/s/578334/>). Licence: see the Freesound page. Used as the base for `public/audio/flip-sting.mp3` and `public/audio/sting.mp3`.
+- **"synthesised choir"** by hardwareshaba, Freesound sound 427410 (<https://freesound.org/s/427410/>). Licence: see the Freesound page. Used for the church side: `public/audio/light-choir.mp3`.
+- **"Haunted Title Screen Ambient - Horror Piano (Coghezzi)"** by TommasoMotteran, Freesound sound 851791 (<https://freesound.org/s/851791/>). Licence: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Used for the Antimeridian side: `public/audio/anti-ambient.mp3`. Changes: converted from WAV to MP3, loudness levelled, and very short fades added at each end so it loops cleanly.
 
 Font:
 

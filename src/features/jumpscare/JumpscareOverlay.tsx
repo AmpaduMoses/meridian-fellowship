@@ -1,13 +1,10 @@
 import { useEffect, useRef, type CSSProperties, type ReactElement } from 'react'
 import {
   JUMPSCARE_IMAGE,
-  JUMPSCARE_STING,
   JUMPSCARE_TIMING,
   JUMPSCARE_VIBRATION,
   JUMPSCARE_ZOOM,
 } from '../../content/archive/jumpscare'
-import { playClip } from '../archive/audio/playClip'
-import { useSound } from '../archive/audio/SoundContext'
 import './JumpscareOverlay.css'
 
 export interface JumpscareOverlayProps {
@@ -22,15 +19,10 @@ export interface JumpscareOverlayProps {
  * Every browser call is guarded so a refusal never breaks the page.
  */
 export function JumpscareOverlay({ reduceMotion, onDone }: JumpscareOverlayProps): ReactElement {
-  const { canPlay } = useSound()
   const doneRef = useRef(onDone)
   useEffect(() => {
     doneRef.current = onDone
   }, [onDone])
-  const canPlayRef = useRef(canPlay)
-  useEffect(() => {
-    canPlayRef.current = canPlay
-  }, [canPlay])
 
   useEffect(() => {
     let fullscreenRequested = false
@@ -48,7 +40,6 @@ export function JumpscareOverlay({ reduceMotion, onDone }: JumpscareOverlayProps
         /* unsupported: carry on */
       }
     }
-    if (canPlayRef.current) playClip(JUMPSCARE_STING, 0.8)
 
     const leaveFullscreen = (): void => {
       if (!fullscreenRequested) return

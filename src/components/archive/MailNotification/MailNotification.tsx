@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Mail, X } from 'lucide-react'
-import { MAIL_CHIME_SRC, MAIL_CHIME_VOLUME, mailContent } from '../../../content/archive/mail'
-import { playClip } from '../../../features/archive/audio/playClip'
-import { useSound } from '../../../features/archive/audio/SoundContext'
+import { mailContent } from '../../../content/archive/mail'
 import { MailDialog } from './MailDialog'
 import { useMailTrigger } from './useMailTrigger'
 import './MailNotification.css'
@@ -15,23 +13,14 @@ export interface MailNotificationProps {
 /** The slide-in "1 new message" card. Renders nothing until the trigger is ready. */
 export function MailNotification({ pathname }: MailNotificationProps) {
   const { ready, markShown } = useMailTrigger(pathname)
-  const { canPlay } = useSound()
   const reduce = useReducedMotion() ?? false
   const [dismissed, setDismissed] = useState(false)
   const [open, setOpen] = useState(false)
-  const chimed = useRef(false)
-  const canPlayRef = useRef(canPlay)
-  useEffect(() => {
-    canPlayRef.current = canPlay
-  }, [canPlay])
 
   // Shown once per session: set the flag as soon as the card renders.
   useEffect(() => {
     if (!ready) return
     markShown()
-    if (chimed.current) return
-    chimed.current = true
-    if (canPlayRef.current) playClip(MAIL_CHIME_SRC, MAIL_CHIME_VOLUME)
   }, [ready, markShown])
 
   if (!ready || dismissed) return null

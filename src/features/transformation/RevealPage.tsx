@@ -12,7 +12,6 @@ import { speechContent } from '../../content/speech'
 import { useSpeakOnce } from '../speech/useSpeakOnce'
 import { archivePath } from '../archive/routes'
 import { crossfadeChoirs } from '../archive/audio/loopManager'
-import { FLIP_STING_SRC, playClip } from '../archive/audio/playClip'
 import { useSound } from '../archive/audio/SoundContext'
 import { firstNameOf, isJoined, readAnswers, readFullName, readJoinedAt } from '../registration/storage'
 import { AcceptCross } from './AcceptCross'
@@ -44,14 +43,13 @@ function Reveal() {
   const afterReveal = stage === 'lines' || stage === 'card'
   useAbsenceTitle(firstName, afterReveal)
 
-  // Flip_Sting once, and the light choir gives way to the anti choir over 2s.
+  // Once, as the cross turns: the light choir gives way to the dark-side ambience over 2s.
   const { canPlay } = useSound()
   const stingPlayedRef = useRef(false)
   useEffect(() => {
     if (stage !== 'draining' || stingPlayedRef.current) return
     stingPlayedRef.current = true
     if (!canPlay) return
-    playClip(FLIP_STING_SRC)
     crossfadeChoirs(2000)
   }, [stage, canPlay])
 
