@@ -11,9 +11,11 @@ import { boundContent } from '../../content/signup'
 import { speechContent } from '../../content/speech'
 import { useSound } from '../../features/archive/audio/SoundContext'
 import { UNRECORDED_NAME } from '../../features/archive/rules/member'
+import { removeProgress } from '../../features/archive/progress'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { firstNameOf, setBound } from '../../features/registration/storage'
 import { useSpeakOnce } from '../../features/speech/useSpeakOnce'
+import { StartOver } from '../../features/state/StartOver'
 import './KeptPage.css'
 
 export default function KeptPage() {
@@ -28,9 +30,10 @@ export default function KeptPage() {
   useSpeakOnce(spokenLine, { enabled: canPlay })
   const fadeTimer = useRef<number | undefined>(undefined)
 
-  // The player is bound until they pass the Mirror Room.
+  // The player is bound until they pass the Mirror Room. Being kept replaces an earlier escape.
   useEffect(() => {
     setBound(true)
+    removeProgress('mirrorPassed')
   }, [])
 
   // Fade to white, then land on the light homepage. Reduced motion skips the fade.
@@ -83,6 +86,7 @@ export default function KeptPage() {
         <button type="button" className="am-btn-rite am-kept__return" onClick={leave} disabled={leaving}>
           {copy.returnLabel}
         </button>
+        <StartOver className="am-kept__start-over" />
       </section>
       {!still && (
         <div

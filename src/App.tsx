@@ -10,6 +10,7 @@ import { DoorChannelMount } from './features/doorChannel/DoorChannelMount'
 import { SoundProvider } from './features/archive/audio/SoundContext'
 import { TitleLock } from './features/tabTitle/TitleLock'
 import { ScrollToTop } from './features/navigation/ScrollToTop'
+import { GameRules } from './features/state/GameRules'
 
 const ArchiveRoutes = lazy(() => import('./features/archive/ArchiveRoutes'))
 const RevealPage = lazy(() => import('./features/transformation/RevealPage'))
@@ -21,6 +22,7 @@ function App() {
     <DoorChannelMount />
     <TitleLock />
     <ScrollToTop />
+    <GameRules />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />

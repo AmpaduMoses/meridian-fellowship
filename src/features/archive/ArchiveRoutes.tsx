@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import '../../styles/antimeridian.css'
 import { ArchiveLayout } from './ArchiveLayout'
 import { RequireProgress } from './RequireProgress'
+import { RequireWindow } from './RequireWindow'
 
 const ArchiveHomePage = lazy(() => import('../../pages/archive/ArchiveHomePage'))
 const ArchivesPage = lazy(() => import('../../pages/archive/ArchivesPage'))
@@ -44,10 +45,38 @@ export default function ArchiveRoutes() {
             }
           />
           <Route path="membership" element={<MembershipPage />} />
-          <Route path="way-out" element={<WayOutPage />} />
-          <Route path="way-out/lucia" element={<TrialLuciaPage />} />
-          <Route path="way-out/martha" element={<TrialMarthaPage />} />
-          <Route path="way-out/investigator" element={<TrialInvestigatorPage />} />
+          <Route
+            path="way-out"
+            element={
+              <RequireWindow>
+                <WayOutPage />
+              </RequireWindow>
+            }
+          />
+          <Route
+            path="way-out/lucia"
+            element={
+              <RequireWindow>
+                <TrialLuciaPage />
+              </RequireWindow>
+            }
+          />
+          <Route
+            path="way-out/martha"
+            element={
+              <RequireWindow>
+                <TrialMarthaPage />
+              </RequireWindow>
+            }
+          />
+          <Route
+            path="way-out/investigator"
+            element={
+              <RequireWindow>
+                <TrialInvestigatorPage />
+              </RequireWindow>
+            }
+          />
           <Route
             path="daylight"
             element={

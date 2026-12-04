@@ -10,6 +10,12 @@ export interface TeamMember {
   revealedRole: string;
 }
 
+export interface Belief {
+  icon: 'belonging' | 'community' | 'devotion';
+  title: string;
+  line: string;
+}
+
 export interface AboutContent {
   heading: string;
   body: string;
@@ -24,6 +30,13 @@ export interface AboutContent {
   viewPhotoLabel: string;
   closeLightboxLabel: string;
   team: readonly TeamMember[];
+  beliefsHeading: string;
+  beliefs: readonly Belief[];
+  welcomeNote: {
+    text: string;
+    signature: string;
+    signatureRole: string;
+  };
 }
 
 export const aboutContent: AboutContent = {
@@ -37,6 +50,17 @@ export const aboutContent: AboutContent = {
   pastorImage: '/images/pastor.webp',
   pastorAlt: 'Portrait of Pastor Elias Wren, founding pastor of The Meridian Fellowship',
   teamHeading: 'Our ministry team',
+  beliefsHeading: 'What we believe',
+  beliefs: [
+    { icon: 'belonging', title: 'Belonging', line: 'There is a place here for everyone who walks through our doors.' },
+    { icon: 'community', title: 'Community', line: 'We walk through life\'s joys and hard days together, side by side.' },
+    { icon: 'devotion', title: 'Devotion', line: 'A faith lived out every day of the week, not just on Sundays.' },
+  ],
+  welcomeNote: {
+    text: 'Whatever season of life you are in, you are welcome here. We would love to meet you, to hear your story and to pray with you. See you on Sunday.',
+    signature: 'Elias Wren',
+    signatureRole: 'Founding Pastor',
+  },
   viewPhotoLabel: 'View full photo of',
   closeLightboxLabel: 'Close photo',
   team: [

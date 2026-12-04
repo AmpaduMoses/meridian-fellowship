@@ -83,6 +83,8 @@ A small panel then appears with two controls:
 - **Demo: show shard locations** outlines every shard trigger with a dashed gold line.
 - **Skip to The Way Out** jumps to `/antimeridian/way-out`.
 
+To start the whole site over at any time, open `/?reset=1`. It forgets the name, shards and progress (cookie, full-screen and sound choices stay). Players can also use **Start over** on both endings and in the archive footer.
+
 In judge mode the Escape control returns to the church homepage. The only value stored is `meridian.demo` in sessionStorage. Nothing is sent anywhere.
 
 

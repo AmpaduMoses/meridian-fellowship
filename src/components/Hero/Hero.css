@@ -162,3 +162,15 @@
     text-align: center;
   }
 }
+
+/* Signed-in member: a two-line welcome in place of "Become a member". */
+.hero__cta--member .hero__cta-main,
+.hero__cta--member .hero__cta-sub {
+  display: block;
+}
+
+.hero__cta--member .hero__cta-sub {
+  margin-top: 0.15rem;
+  font-size: 0.8em;
+  opacity: 0.9;
+}

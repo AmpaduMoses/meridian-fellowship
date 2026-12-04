@@ -120,7 +120,7 @@ describe('Martha trial page', () => {
     const wrong = q2!.options.find((_, i) => i !== q2!.correct)!
     await user.click(screen.getByRole('button', { name: wrong }))
 
-    expect(screen.getByText('Wrong. Ji-hyun has noticed you.')).toBeInTheDocument()
+    expect(screen.getByText('Wrong.')).toBeInTheDocument()
     expect(screen.getByText('Question 3 of 6')).toBeInTheDocument()
     expect(hasProgress('trialWon')).toBe(false)
   })

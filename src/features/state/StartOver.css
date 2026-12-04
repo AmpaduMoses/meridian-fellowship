@@ -1,0 +1,57 @@
+/* "Start over": quiet by default, inherits the colour of wherever it sits. */
+.start-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  text-align: center;
+  color: inherit;
+}
+
+.start-over__link,
+.start-over__confirm {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.start-over__link {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  opacity: 0.8;
+}
+
+.start-over__link:hover {
+  opacity: 1;
+}
+
+.start-over__confirm {
+  background: none;
+  border: 1px solid currentColor;
+}
+
+.start-over__text {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.start-over__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.start-over__link:focus-visible,
+.start-over__confirm:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

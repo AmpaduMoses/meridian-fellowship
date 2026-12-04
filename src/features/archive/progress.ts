@@ -12,6 +12,11 @@ export function setProgress(flag: ProgressFlag): void {
   safeSession.set(PREFIX + flag, '1')
 }
 
+/** Clears one flag (an ending replaces the other one). */
+export function removeProgress(flag: ProgressFlag): void {
+  safeSession.remove(PREFIX + flag)
+}
+
 export function hasProgress(flag: ProgressFlag): boolean {
   return safeSession.get(PREFIX + flag) === '1'
 }

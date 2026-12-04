@@ -124,7 +124,7 @@ describe('dread line and restart', () => {
     await screen.findByText('Question 3 of 6')
     expect(screen.getByText('Ji-hyun has looked up from his hymn book.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: wrongOption(MARTHA_QUESTIONS) }))
-    expect(screen.getByText('Wrong. Ji-hyun has noticed you.')).toBeInTheDocument()
+    expect(screen.getByText('Wrong.')).toBeInTheDocument()
     expect(screen.getByText('Question 4 of 6')).toBeInTheDocument()
     expect(screen.getByText('Someone is on the stairs.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: wrongOption(MARTHA_QUESTIONS) }))

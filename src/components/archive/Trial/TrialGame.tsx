@@ -15,7 +15,7 @@ export interface TrialGameProps {
   readonly question: string
   readonly options: readonly string[]
   readonly onAnswer: (index: number) => void
-  /** Assertive live-region text ("Ji-hyun has noticed you."). */
+  /** Assertive live-region text ("Wrong.", "Incorrect. A page is missing now."). */
   readonly alert?: string
   /** Polite live-region text ("The door opens.", "Yes… almost."). */
   readonly status?: string

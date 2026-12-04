@@ -17,6 +17,8 @@ import { useGlitch, useGlitchOverlay, useGlitchTarget } from '../../features/gli
 import { glitchContent } from '../../content/glitch';
 import { SoundToggleLight } from '../SoundToggleLight/SoundToggleLight';
 import { navContent } from '../../content/nav';
+import { memberAreaContent } from '../../content/memberArea';
+import { useMembership } from '../../features/registration/useMembership';
 import type { NavLink } from '../../content/nav';
 import './Navbar.css';
 
@@ -68,6 +70,10 @@ function scrollToHash(hash: string): void {
 export function Navbar(): React.ReactElement {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const location = useLocation();
+  // Members see their area instead of the sign-up button.
+  const { joined } = useMembership();
+  const ctaTo = joined ? memberAreaContent.path : '/join';
+  const ctaLabel = joined ? memberAreaContent.navLabel : navContent.ctaLabel;
   useGlitchOverlay(isOpen);
   const { active, logoFlipped } = useGlitch();
   const reduceMotion = useReducedMotion() ?? false;
@@ -118,8 +124,8 @@ export function Navbar(): React.ReactElement {
               </li>
             ))}
           </ul>
-          <Link to="/join" className="navbar__cta">
-            {navContent.ctaLabel}
+          <Link to={ctaTo} className="navbar__cta">
+            {ctaLabel}
           </Link>
         </nav>
 
@@ -153,8 +159,8 @@ export function Navbar(): React.ReactElement {
           ))}
         </ul>
         <div style={{ padding: '0 var(--section-padding-x, 24px) 24px' }}>
-          <Link to="/join" className="navbar__mobile-cta" onClick={closeMenu}>
-            {navContent.ctaLabel}
+          <Link to={ctaTo} className="navbar__mobile-cta" onClick={closeMenu}>
+            {ctaLabel}
           </Link>
         </div>
       </nav>

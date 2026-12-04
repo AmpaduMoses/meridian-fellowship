@@ -13,6 +13,7 @@ import { ShardCounter } from '../Shards/ShardCounter'
 import { useShards } from '../Shards/ShardsContext'
 import { Brand } from './Brand'
 import { EscapeControl } from './EscapeControl'
+import { StartOver } from '../../../features/state/StartOver'
 import { Scene } from './Scene'
 import { SoundToggle } from './SoundToggle'
 import './PageShell.css'
@@ -161,6 +162,7 @@ export function PageShell({ children, scene, morning = false }: PageShellProps) 
               </div>
               <GoldRule className="am-footer__rule" />
               <p className="am-footer__copyright">{FOOTER.copyright}</p>
+              <StartOver className="am-footer__start-over" />
             </div>
           </footer>
         </>

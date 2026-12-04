@@ -11,12 +11,16 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { heroContent } from '../../content/hero';
+import { memberAreaContent as member } from '../../content/memberArea';
+import { useMembership } from '../../features/registration/useMembership';
 import { glitchContent } from '../../content/glitch';
 import { useGlitch, useGlitchTarget } from '../../features/glitch/glitchCore';
 import './Hero.css';
 
 export function Hero(): React.ReactElement {
   const prefersReducedMotion = useReducedMotion();
+  const { joined, bound, firstName } = useMembership();
+  const name = firstName ?? member.fallbackName;
   const { active } = useGlitch();
   const bgRef = useRef<HTMLDivElement>(null);
   useGlitchTarget('congregation-flash', bgRef);
@@ -59,9 +63,18 @@ export function Hero(): React.ReactElement {
           </figcaption>
         </figure>
 
-        <Link to="/join" className="hero__cta">
-          {heroContent.ctaLabel}
-        </Link>
+        {joined ? (
+          <Link to={member.path} className="hero__cta hero__cta--member">
+            <span className="hero__cta-main">
+              {bound ? member.heroWelcomeBound(name) : member.heroWelcome(name)}
+            </span>
+            <span className="hero__cta-sub">{bound ? member.heroSubBound : member.heroSub}</span>
+          </Link>
+        ) : (
+          <Link to="/join" className="hero__cta">
+            {heroContent.ctaLabel}
+          </Link>
+        )}
       </motion.div>
     </section>
   );

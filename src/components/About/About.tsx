@@ -16,7 +16,14 @@ import { aboutContent } from '../../content/about';
 import { glitchContent } from '../../content/glitch';
 import { useGlitch, useGlitchTarget } from '../../features/glitch/glitchCore';
 import { glitchTagline } from '../../features/glitch/glitchTagline';
+import { BelongingIcon, CommunityIcon, DevotionIcon } from './BeliefIcons';
 import './About.css';
+
+const BELIEF_ICONS = {
+  belonging: BelongingIcon,
+  community: CommunityIcon,
+  devotion: DevotionIcon,
+} as const;
 
 
 interface Photo {
@@ -42,6 +49,32 @@ export function About(): React.ReactElement {
           {aboutContent.heading}
         </h2>
         <p className="about__body">{aboutContent.body}</p>
+
+        <h3 className="about__beliefs-heading">{aboutContent.beliefsHeading}</h3>
+        <ul className="about__beliefs">
+          {aboutContent.beliefs.map((belief) => {
+            const Icon = BELIEF_ICONS[belief.icon];
+            return (
+              <li key={belief.title} className="about__belief">
+                <span className="about__belief-icon" aria-hidden="true">
+                  <Icon />
+                </span>
+                <div>
+                  <p className="about__belief-title">{belief.title}</p>
+                  <p className="about__belief-line">{belief.line}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <figure className="about__welcome">
+          <blockquote className="about__welcome-text">{aboutContent.welcomeNote.text}</blockquote>
+          <figcaption className="about__welcome-sign">
+            <span className="about__welcome-signature">{aboutContent.welcomeNote.signature}</span>
+            <span className="about__welcome-role label-caps">{aboutContent.welcomeNote.signatureRole}</span>
+          </figcaption>
+        </figure>
       </div>
 
       {/* Right column: leadership card */}

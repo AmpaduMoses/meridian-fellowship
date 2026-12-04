@@ -10,7 +10,7 @@ import {
   MIRROR_HEADING,
   touchProgress,
 } from '../../content/archive/mirror'
-import { setProgress } from '../../features/archive/progress'
+import { removeProgress, setProgress } from '../../features/archive/progress'
 import { archivePath } from '../../features/archive/routes'
 import type { Touch } from '../../features/archive/rules/mirrorRite'
 import { useMirrorTouches } from '../../features/archive/useMirrorTouches'
@@ -53,6 +53,8 @@ export default function MirrorRoomPage() {
     if (outcome === 'daylight') {
       setProgress('mirrorPassed')
       setBound(false)
+      // Escaping replaces an earlier "kept" ending.
+      removeProgress('riteDone')
       void navigate(archivePath('daylight'))
     } else if (outcome === 'kept') {
       setProgress('riteDone')

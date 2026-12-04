@@ -15,6 +15,7 @@ import { JumpscareOverlay } from '../../features/jumpscare/JumpscareOverlay'
 import { archivePath } from '../../features/archive/routes'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { isBound } from '../../features/registration/storage'
+import { StartOver } from '../../features/state/StartOver'
 import './DaylightPage.css'
 
 interface RevealProps {
@@ -211,6 +212,7 @@ export default function DaylightPage() {
             </button>
           )}
         </div>
+        <StartOver className="am-daylight__start-over" />
       </article>
       {bound ? null : (
         <>
