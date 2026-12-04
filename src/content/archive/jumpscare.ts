@@ -10,7 +10,8 @@ export interface JumpscareContent {
 
 export const JUMPSCARE_TIMING = {
   whiteFadeMs: 1200,
-  whiteHoldMs: 600,
+  /** The screen stays white this long before the image (a held breath). */
+  whiteHoldMs: 2600,
   imageMs: 500,
   blackMs: 300,
   finalLineDelayMs: 4000,
