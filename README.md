@@ -1,118 +1,111 @@
-# React + TypeScript + Vite
+# The Meridian Fellowship
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A friendly church website. Join, and it shows you what it really is.**
 
-Currently, two official plugins are available:
+An interactive horror experience built for **Kiroween 2026**. On the surface it is a warm, believable church site. Underneath is The Antimeridian: the cult's hidden archive, a shattered window to rebuild, three doors out, a mirror that watches you back, and a real-world message about how coercive groups actually work.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live site:** `<LIVE_URL>`
+- **Demo video:** `<VIDEO_URL>`
+- **Visitor's manual (start here):** [docs/GUIDE.md](docs/GUIDE.md): the tour, every ending, every hidden feature and how to trigger it
 
-## React Compiler
+> **Content note.** Horror fiction about a cult: coercion, disappearances, an inverted cross, stylised blood marks and one brief jumpscare at the end (a still image with reduced motion). Faith is never the villain. No real church, person or event is represented, apart from the sourced real cases on the final page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## For judges (2 minutes)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| | |
+|---|---|
+| Fastest way in | `<LIVE_URL>/antimeridian?demo=1`: judge mode, no joining needed |
+| Show the hidden shards | In judge mode, tick **Demo: show shard locations** |
+| Skip ahead | In judge mode, **Skip to The Way Out** |
+| Start completely fresh | `<LIVE_URL>/?reset=1` (or **Start over** on either ending and in the archive footer) |
+| Best experience | Desktop, full screen, sound on |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Judge mode uses the name `[unrecorded]` and records nothing. The only value it stores is `meridian.demo` in this tab's sessionStorage. Nothing is ever sent anywhere.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## What's inside
 
+- **Two sides, one address.** The church (light) and the archive (dark), with a cross that flips between them.
+- **A sign-up that remembers.** Lucia's welcome questions come back as your initiation record, your read-back and your homepage.
+- **Six hidden shards** across the archive's pages, with Martha's clues and a `martha()` console helper.
+- **Three games**: one rigged, two winnable, all built on the lore.
+- **The Mirror Room**: make the sign of the cross with your hands (on-device hand tracking) or by tapping.
+- **Three ways to be kept, one way out**, and a homepage that changes depending on which ending you reached.
+- **Hidden details**: timed glitches, console messages, eyes that follow you, a voice that says your name, a church that notices a second tab, a newsletter that writes back, and a Friday vigil that goes live in your own time zone.
+- **A real ending**: warning signs of coercive control, six sourced real cases, and who to call.
+
+The full list, with how to trigger each one, is in [docs/GUIDE.md](docs/GUIDE.md).
+
+---
+
+## How we used Kiro
+
+| | Where | What it did |
+|---|---|---|
+| **Specs** | `.kiro/specs/` (11 specs) | Every feature batch went from a written prompt to requirements, design and tasks in Spec mode, then "Run all tasks" |
+| **Steering** | `.kiro/steering/` | Design, lore, product, safety and tech rules every task followed, keeping 20+ pages of lore consistent |
+| **Hooks** | `.kiro/hooks/` | Six report-only guards on save: lore, scripture accuracy (King James Bible), safety (glitch timing, flashes), encoding, layout, plus a commit-message reminder |
+| **MCP** | `.kiro/settings/mcp.json` | The Playwright MCP server let Kiro playtest the full flow in a real browser at desktop and phone sizes (screenshots in `docs/playtest/`) |
+| **Vibe mode** | | Type checks, tests, lint and builds after every change |
+
+Design documents: `docs/concept-bible.md`, `docs/lore-files.md`, `docs/escape-games.md`, `docs/exposed-and-clues.md`, and the batch prompts in `docs/prompts/`.
+
+---
+
+## Run it locally
+
+Requires Node.js 20 or later.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run test       # Vitest (340+ tests, including accessibility checks)
+npm run lint
+npm run build      # type-check and production build into dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Deployed on Vercel. `vercel.json` sends every route to `index.html`, so archive addresses work on refresh.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Stack:** React 19, TypeScript, Vite, plain CSS, Framer Motion, MediaPipe Tasks Vision. Browser APIs: Web Speech, BroadcastChannel, Fullscreen, Vibration, IntersectionObserver. No backend: all state lives in `sessionStorage`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
-```
+## Safety and accessibility
 
-## For judges
+- Content note before the archive, and fiction notes on every form.
+- `prefers-reduced-motion` is respected everywhere: no glitches, no shake, no full screen, a still final image.
+- No flashing: each glitch is one 2-second change, never more than three changes a second.
+- Labelled controls, visible focus, live regions, 44 px tap targets, and axe-core tests.
+- The camera is optional, runs on the device only, records nothing, and always has a tap alternative.
+- The cookie banner is fiction (no cookies are set), and closing it does not count as accepting.
 
-Add `?demo=1` to any URL (for example `/antimeridian?demo=1`) to turn on judge mode for the session. It lets you into the archive without joining, uses the name `[unrecorded]` and records nothing.
-
-A small panel then appears with two controls:
-
-- **Demo: show shard locations** outlines every shard trigger with a dashed gold line.
-- **Skip to The Way Out** jumps to `/antimeridian/way-out`.
-
-To start the whole site over at any time, open `/?reset=1`. It forgets the name, shards, progress and notice choices, so it is a truly fresh visit (only the sound mute stays). Players can also use **Start over** on both endings and in the archive footer.
-
-In judge mode the Escape control returns to the church homepage. The only value stored is `meridian.demo` in sessionStorage. Nothing is sent anywhere.
-
+---
 
 ## Credits
 
-Audio (from [Freesound](https://freesound.org)). The licence of each sound is set by its author on its Freesound page. Check that page before reusing a file.
+**Audio** (from [Freesound](https://freesound.org)). The licence of each sound is set by its author on its Freesound page. Check that page before reusing a file.
 
-- **"synthesised choir"** by hardwareshaba, Freesound sound 427410 (<https://freesound.org/s/427410/>). Licence: see the Freesound page. Used for the church side: `public/audio/light-choir.mp3`.
+- **"synthesised choir"** by hardwareshaba, Freesound sound 427410 (<https://freesound.org/s/427410/>). Licence: [Creative Commons 0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain). Used for the church side: `public/audio/light-choir.mp3`.
 - **"Haunted Title Screen Ambient - Horror Piano (Coghezzi)"** by TommasoMotteran, Freesound sound 851791 (<https://freesound.org/s/851791/>). Licence: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Used for the Antimeridian side: `public/audio/anti-ambient.mp3`. Changes: converted from WAV to MP3, loudness levelled, and very short fades added at each end so it loops cleanly.
 
-Font:
+**Fonts**
 
 - **Prince Valiant** (`public/fonts/PrinceValiant.ttf`) is used for the Antimeridian headings. It is not covered by this project's MIT licence and belongs to its author. Its licence was not verified here, so check the font's own terms before reusing or redistributing it.
+- The other fonts are open-licensed (Google Fonts, via Fontsource), under their own licences.
 
-The other bundled fonts are under their own licences, stored beside them in `public/fonts/`.
+**Images.** All images were made for this project (AI-generated, then edited by us), with one exception:
 
-## Hidden details
+- **Judas kiss statue** (`public/images/dark-church-judas-kiss-statue.webp`): photo by Mauro Fossati on [Pexels](https://www.pexels.com), used under the [Pexels License](https://www.pexels.com/license/). Converted to WebP.
 
-Small extras for anyone who looks closely. Nothing is sent anywhere, and every effect respects `prefers-reduced-motion`.
+The cross (`public/images/cross-gold.webp`) is an AI-generated image that we cut out from its background; `cross-tainted.webp` is our red recolour of the same cut-out.
 
-- **Subscriber email.** If you subscribe through "Stay connected." on the homepage, a "1 new message" card from "The Meridian Messenger" arrives inside the Archive after you open 3 different pages or spend 90 seconds there. It opens a mock mail window with a message from Pastor Elias Wren. No email is sent. The typed address is kept in memory only, and the only value stored is `meridian.subscribed` (and `meridian.mailShown`) in sessionStorage.
-- **Console layer.** Open DevTools. The church side logs a friendly gold line, then a faint grey one after 4 seconds. The Archive logs a blue line and a hint. In the Archive, type `martha()` to get the riddle for the next shard you have not found. Once you have read the email, she adds a warning first. If you are bound, the messages change.
-- **Glitches (church side).** One every 3 minutes (the first about 30 seconds after the page loads), each held for 2 seconds, only on something you are looking at: the congregation photo darkens, the navigation turns into archive words, "lived" becomes "devil", the pastor's bio asks why he hasn't aged, a shepherd portrait gets red eyes, and the logo cross turns upside down. They take turns, so all six play before any repeats.
-- **Midnight mode.** Between 00:00 and 03:00 local time the church side dims slightly. On Fridays in that window the Friday Midnight Vigil card shows "LIVE NOW".
-- **Elias's eyes.** In the Archive, his portrait's pupils slowly follow the cursor (or device tilt where no permission prompt is needed).
-- **He says your name.** With sound on, the Reveal and the bound ending speak your first name once each.
-- **We see both doors.** With the site open in two tabs of the same browser, the Archive notices and says so in a small toast.
-- **The final jumpscare.** Choosing "To morning" ends with a very short scare. The content note warns about it. With reduced motion it is a still image.
-- **Homepage hooks.** The members counter ticks up by one while you watch. Once you have joined, the church greets you by name and points you to the Members' area.
-- **If you are bound.** A note appears on the homepage, and the Daylight page shows its bound version.
-- **Start over.** Both endings and the Archive footer offer "Start over", and `/?reset=1` does the same.
+**Real-world sources:** the cases on the Daylight page link to their sources (INTERPOL, the US Department of Justice, Reuters/TimesLIVE, the University of Surrey, the Australian Charities and Not-for-profits Commission and the FBI's IC3).
+
+---
+
+## Licence
+
+Code: [MIT](LICENSE) © 2026 Ampadu Moses. Third-party audio and fonts keep their own licences, listed above.

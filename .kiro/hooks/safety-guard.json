@@ -7,7 +7,7 @@
       "matcher": "\\.css$|animation|glitch",
       "action": {
         "type": "agent",
-        "prompt": "Report only. Do not edit any file. A CSS file or an animation or glitch file was just saved. Check it against .kiro/steering/safety.md and report: glitch durations above 250ms; glitch intervals below 6 seconds; more than 3 flashes in any second; large bright full-screen flashes (dark-to-dark changes are fine); animations or transitions with no prefers-reduced-motion fallback. For each finding give file, line, the value found and the limit. If there are no problems, say \"No safety problems found.\""
+        "prompt": "Report only. Do not edit any file. A CSS file or an animation or glitch file was just saved. Check it against .kiro/steering/safety.md and report: glitch holds longer than 2 seconds (the hero 1.5 seconds); glitch intervals below 3 minutes; more than 3 flashes in any second; large bright full-screen flashes (dark-to-dark changes are fine); animations or transitions with no prefers-reduced-motion fallback. For each finding give file, line, the value found and the limit. If there are no problems, say \"No safety problems found.\""
       }
     }
   ]
