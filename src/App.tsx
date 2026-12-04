@@ -9,6 +9,7 @@ import ArchiveErrorBoundary from './components/ErrorBoundary/ArchiveErrorBoundar
 import { DoorChannelMount } from './features/doorChannel/DoorChannelMount'
 import { SoundProvider } from './features/archive/audio/SoundContext'
 import { TitleLock } from './features/tabTitle/TitleLock'
+import { ScrollToTop } from './features/navigation/ScrollToTop'
 
 const ArchiveRoutes = lazy(() => import('./features/archive/ArchiveRoutes'))
 const RevealPage = lazy(() => import('./features/transformation/RevealPage'))
@@ -19,6 +20,7 @@ function App() {
     <JudgeProvider>
     <DoorChannelMount />
     <TitleLock />
+    <ScrollToTop />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
