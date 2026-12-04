@@ -7,8 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { isJoined } from '../registration/storage'
-import { GLITCH_CATALOGUE, nextEvent } from './scheduler'
+import { nextEvent } from './scheduler'
 import type { GlitchId, QualifiedTarget, SchedulerState } from './scheduler'
 import {
   GLITCH_DURATION_MS,
@@ -45,7 +44,6 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
   useEffect(() => {
     const played = readPlayed()
     stateRef.current = { played, nextEligibleAt: 0 }
-    if (GLITCH_CATALOGUE.every((id) => played.has(id))) return undefined
 
     let clearTimer: ReturnType<typeof setTimeout> | undefined
     const stop = (): void => {
@@ -58,8 +56,7 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
       if (
         document.visibilityState === 'hidden' ||
         overlays.current > 0 ||
-        reduceRef.current ||
-        isJoined()
+        reduceRef.current
       ) {
         return
       }
@@ -70,11 +67,9 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
       const { event, nextState } = nextEvent(state, performance.now(), targets)
       if (!event) return
       stateRef.current = nextState
-      qualified.current.delete(event)
       writePlayed(nextState.played)
       setActive(event)
       clearTimer = setTimeout(() => setActive(null), GLITCH_DURATION_MS[event])
-      if (GLITCH_CATALOGUE.every((id) => nextState.played.has(id))) stop()
     }
 
     const interval = window.setInterval(tick, POLL_INTERVAL_MS)

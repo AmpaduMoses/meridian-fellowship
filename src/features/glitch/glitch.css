@@ -1,4 +1,4 @@
-/* Glitch visuals are short (250ms or less) and never flash large bright areas.
+/* Glitch visuals hold for 2 seconds (one change in, one out, no flicker) and never flash large bright areas.
    Under reduced motion the controller never fires, so nothing here animates. */
 .glitch-live {
   transition: none;
@@ -11,7 +11,7 @@
 }
 
 /* Nav flash: same <ul>, links stay in the DOM and in tab order. The archive
-   words are drawn over them for one short window. Small, low-contrast shift. */
+   words are drawn over them for 2 seconds. Small, low-contrast shift. */
 .navbar__links--glitch {
   position: relative;
 }
@@ -37,7 +37,7 @@
   display: block;
 }
 
-/* Congregation flash: a dark twin of the hero photo, shown for 200ms. */
+/* Congregation flash: a dark twin of the hero photo, shown for 2 seconds. */
 .hero__bg-dark {
   position: absolute;
   inset: 0;

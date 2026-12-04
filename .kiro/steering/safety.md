@@ -9,7 +9,7 @@ inclusion: always
 
 ## Flashing (hard rules)
 - Never more than 3 flashes in any second.
-- Each glitch lasts 250ms or less, and glitches are at least 6 seconds apart.
+- Each glitch is a single hold of about 2 seconds (one change in, one change out, no flicker), and glitches are at least 3 minutes apart.
 - Never flash large, bright, full-screen areas. Prefer dark-to-dark changes.
 - With prefers-reduced-motion: replace glitches with slow cross-fades and skip the flip spin.
 

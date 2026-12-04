@@ -9,20 +9,20 @@ export const GLITCHES_PLAYED_KEY = 'meridian.glitchesPlayed'
 export const POLL_INTERVAL_MS = 250
 export const VISIBILITY_THRESHOLD = 0.6
 export const DWELL_MS = 2000
-/** How long each glitch stays on screen. All are 250ms or less. */
+/** How long each glitch stays on screen: a 2-second hold, one change in and one out (no flicker). */
 export const GLITCH_DURATION_MS: Readonly<Record<GlitchId, number>> = {
-  'congregation-flash': 200,
-  'nav-flash': 200,
-  'lived-devil': 200,
-  'aged-flicker': 200,
-  'red-eyes-flash': 150,
-  'logo-flip': 200,
+  'congregation-flash': 2000,
+  'nav-flash': 2000,
+  'lived-devil': 2000,
+  'aged-flicker': 2000,
+  'red-eyes-flash': 2000,
+  'logo-flip': 2000,
 }
 
 export interface GlitchValue {
   /** The glitch currently live, or null. */
   active: GlitchId | null
-  /** True for the 200ms window the logo should render upside down. */
+  /** True while the logo should render upside down. */
   logoFlipped: boolean
 }
 
@@ -67,7 +67,7 @@ export function useGlitch(): GlitchValue {
   return { active, logoFlipped }
 }
 
-/** Registers an element: it qualifies once 60% visible for 2s, and stays qualified until fired. */
+/** Registers an element: it qualifies once 60% visible for 2s, and drops out when it leaves the screen. */
 export function useGlitchTarget(id: GlitchId, elementRef: RefObject<Element | null>): void {
   const { markQualified, unmark } = useContext(GlitchCtx)
 
@@ -93,6 +93,7 @@ export function useGlitchTarget(id: GlitchId, elementRef: RefObject<Element | nu
           }
         } else {
           clear()
+          unmark(id)
         }
       },
       { threshold: VISIBILITY_THRESHOLD },
