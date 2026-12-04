@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { SPEECH_VOICE } from '../../content/speech'
+import { duckLoops } from '../archive/audio/loopManager'
 import { safeSession } from '../storage/safeStorage'
 
 const SPOKEN_KEY_PREFIX = 'meridian.spoken.'
@@ -70,12 +71,16 @@ export function useSpeakOnce(line: string | null, opts: { enabled: boolean }): v
         utterance.volume = SPEECH_VOICE.volume
         const done = (): void => {
           finished = true
+          duckLoops(false)
         }
         utterance.onend = done
         utterance.onerror = done
+        // The music dips while he speaks, so the name is heard clearly.
+        duckLoops(true)
         synth.speak(utterance)
       } catch {
         finished = true
+        duckLoops(false)
       }
       return true
     }
@@ -99,6 +104,7 @@ export function useSpeakOnce(line: string | null, opts: { enabled: boolean }): v
       disposed = true
       cleanupWait()
       if (started && !finished) {
+        duckLoops(false)
         try {
           synth.cancel()
         } catch {
