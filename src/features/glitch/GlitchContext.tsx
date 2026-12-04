@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { nextEvent } from './scheduler'
+import { START_FLOOR_MS, nextEvent } from './scheduler'
 import type { GlitchId, QualifiedTarget, SchedulerState } from './scheduler'
 import {
   GLITCH_DURATION_MS,
@@ -19,6 +19,10 @@ import {
 } from './glitchCore'
 import type { GlitchInternal } from './glitchCore'
 import './glitch.css'
+
+/** The homepage path. Every arrival here restarts the 30-second settle. */
+const HOME_PATH = '/'
+
 export function GlitchProvider({ children }: { children: ReactNode }): ReactElement {
   const [active, setActive] = useState<GlitchId | null>(null)
   const reduceMotion = useReducedMotion() ?? false
@@ -45,6 +49,12 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
     const played = readPlayed()
     stateRef.current = { played, nextEligibleAt: 0 }
 
+    // Nothing glitches in the first 30 seconds after each arrival on the
+    // homepage (first visit, or back from another page), so the visitor has
+    // settled and is really looking before anything changes.
+    let lastPath = window.location.pathname
+    let arrivedAt = performance.now()
+
     let clearTimer: ReturnType<typeof setTimeout> | undefined
     const stop = (): void => {
       window.clearInterval(interval)
@@ -53,6 +63,13 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
     const tick = (): void => {
       const state = stateRef.current
       if (!state) return
+      const now = performance.now()
+      const path = window.location.pathname
+      if (path !== lastPath) {
+        lastPath = path
+        if (path === HOME_PATH) arrivedAt = now
+      }
+      if (now - arrivedAt < START_FLOOR_MS) return
       if (
         document.visibilityState === 'hidden' ||
         overlays.current > 0 ||
@@ -64,7 +81,7 @@ export function GlitchProvider({ children }: { children: ReactNode }): ReactElem
         id,
         qualifiedAt,
       }))
-      const { event, nextState } = nextEvent(state, performance.now(), targets)
+      const { event, nextState } = nextEvent(state, now, targets)
       if (!event) return
       stateRef.current = nextState
       writePlayed(nextState.played)

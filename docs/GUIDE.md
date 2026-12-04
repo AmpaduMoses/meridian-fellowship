@@ -31,7 +31,7 @@ You can move back and forth. The church side changes depending on what you did u
 
 ## 3. The 15-minute tour
 
-1. **Look around the church** (`/`). Read the Pastor's bio, the FAQ ("How old is Pastor Elias?") and the testimonials. Wait on the homepage for about 30 seconds and something will glitch.
+1. **Look around the church** (`/`). Read the Pastor's bio, the FAQ ("How old is Pastor Elias?") and the testimonials. Stay on the homepage for about 30 seconds and something will glitch.
 2. **Become a member.** Lucia's welcome questions look friendly. Try to click "No" on the last one. Your answers will be used later.
 3. **The Reveal.** Touch the gold cross. It turns, drains into a red, tainted cross, "processes your initiation", reads your answers back to you and issues your membership card.
 4. **The archive home.** A shattered stained-glass window. Six shards are missing, hidden across the archive's pages.
@@ -60,7 +60,7 @@ The progress rules are strict and consistent: no archive without joining, no Way
 
 | Feature | Where | How to see it |
 |---|---|---|
-| **Glitches** | Church homepage | One every 3 minutes (the first about 30 seconds after loading), each held for 2 seconds, only on something you are looking at. Six in rotation: the congregation photo darkens, the menu turns into archive words, "lived" becomes "devil", the Pastor's bio asks "Why hasn't he aged?", a shepherd portrait gets red eyes, and the logo's cross turns upside down |
+| **Glitches** | Church homepage | One every 3 minutes (nothing for the first 30 seconds after each arrival on the homepage, so you have settled before anything changes), each held for 2 seconds, only on something you are looking at. Six in rotation: the congregation photo darkens, the menu turns into archive words, "lived" becomes "devil", the Pastor's bio asks "Why hasn't he aged?", a shepherd portrait gets red eyes, and the logo's cross turns upside down |
 | **Console messages** | Browser DevTools → Console | The church greets you in gold, then whispers "We see you looking." The archive warns you about Daniel Price. Type `martha()` for a riddle about your next missing shard |
 | **Members counter** | Homepage | Watch it for about 12 seconds: someone joins while you look |
 | **LIVE NOW** | Upcoming Events and Watch Live | Fridays 00:00 to 03:00 in your own time zone. The Vigil is members only, so the stream stays locked |
