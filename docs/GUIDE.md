@@ -10,11 +10,11 @@
 
 | | |
 |---|---|
-| **Live site** | `<LIVE_URL>` |
+| **Live site** | [meridian-fellowship.vercel.app](https://meridian-fellowship.vercel.app) |
 | **Demo video** | `<VIDEO_URL>` |
 | **Best experience** | Desktop, full screen (the site offers a button, or press F11 / Control + ⌘ + F), sound on |
-| **Judge mode** | Add `?demo=1` to any address, for example `<LIVE_URL>/antimeridian?demo=1`. It lets you into the archive without joining, outlines every hidden shard, and adds a "Skip to The Way Out" button |
-| **Start over** | Open `<LIVE_URL>/?reset=1` at any time for a completely fresh visit |
+| **Judge mode** | Add `?demo=1` to any address, for example [meridian-fellowship.vercel.app/antimeridian?demo=1](https://meridian-fellowship.vercel.app/antimeridian?demo=1). It lets you into the archive without joining, outlines every hidden shard, and adds a "Skip to The Way Out" button |
+| **Start over** | Open [meridian-fellowship.vercel.app/?reset=1](https://meridian-fellowship.vercel.app/?reset=1) at any time for a completely fresh visit |
 | **Privacy** | Nothing you type is sent anywhere. Everything lives in this browser tab only and disappears when the tab is closed |
 
 ---
@@ -99,11 +99,13 @@ Meridian's tricks are not invented. The Daylight page lists the warning signs of
 
 **Quality:** 340+ Vitest tests (including a test that checks all 128 combinations of saved progress), axe-core accessibility tests, ESLint and a strict TypeScript build.
 
-**How we used Kiro:**
+**How I used Kiro:**
 
-- **Specs** (`.kiro/specs/`): eleven specs, from the first homepage to the glitches and sound batch. Each feature batch was written as a prompt, turned into requirements, design and tasks in Spec mode, and built with "Run all tasks".
-- **Steering** (`.kiro/steering/`): design, lore, product, safety and tech rules that every task followed. The lore file keeps names, dates and clues consistent across 20+ pages.
-- **Hooks** (`.kiro/hooks/`): six report-only guards that run on save. They check lore, scripture accuracy (every quote checked against the King James Bible, except Lucia's deliberate misquotes), safety (glitch timing and flashes), encoding, layout, and suggest commit messages.
+- **Specs** (`.kiro/specs/`): eleven specs. Ten feature specs (requirements, a design for the larger ones, then tasks) and one bugfix spec, written from a real playtest. Each feature batch began as a written prompt and was built with "Run all tasks".
+- **Correctness properties:** the three largest specs state 41 numbered correctness properties in their design documents. The game rules are checked with `fast-check` property tests; the rest are covered by example tests, plus a test of all 128 combinations of saved progress.
+- **Bugfix spec:** for the playtest fixes, Kiro first wrote tests that fail on the broken code (proving each bug), then tests proving the fixes changed nothing else.
+- **Steering** (`.kiro/steering/`): design, lore, product, safety and tech rules that every task followed. The lore file keeps names, dates and clues consistent across 20+ pages, and says which document wins when two disagree.
+- **Hooks** (`.kiro/hooks/`): six report-only guards. Five run on save, each scoped to the files it protects: lore, scripture accuracy (every quote checked against the King James Bible, except Lucia's deliberate misquotes), safety (glitch timing and flashes), encoding and layout. The sixth runs when the agent finishes and suggests a commit message.
 - **MCP:** the Playwright MCP server let Kiro playtest the whole flow in a real browser, on desktop and phone sizes. The screenshots are in `docs/playtest/`.
 - **Vibe mode** for quick checks: type checks, tests, lint and builds after every change.
 
