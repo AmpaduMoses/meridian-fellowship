@@ -29,6 +29,17 @@ export interface TrialGameProps {
   readonly onBack: () => void
   /** Dread line for this question (Martha and the investigator only). */
   readonly dreadLine?: DreadLineResult | null
+  /** Show the back and forward arrows (Martha, investigator). */
+  readonly nav?: boolean
+  /** Arrow to the previous question; disabled when omitted. */
+  readonly onPrev?: () => void
+  /** Arrow to the next question, up to the live one. */
+  readonly onNext?: () => void
+  /**
+   * Reviewing an answered question: the option the player picked. Options are
+   * read-only and nothing shows whether the pick was right.
+   */
+  readonly reviewPick?: number
   /** Rendered under the status text (links). */
   readonly children?: ReactNode
 }
@@ -46,8 +57,13 @@ export function TrialGame({
   total,
   onBack,
   dreadLine,
+  nav = false,
+  onPrev,
+  onNext,
+  reviewPick,
   children,
 }: TrialGameProps) {
+  const reviewing = reviewPick !== undefined
   const [shown, setShown] = useState<string | null>(null)
   const note = shown !== null && referenceTexts ? referenceTexts[shown] : undefined
 
@@ -83,7 +99,9 @@ export function TrialGame({
             key={option}
             type="button"
             className="am-trial__option"
-            onClick={() => onAnswer(index)}
+            onClick={reviewing ? undefined : () => onAnswer(index)}
+            disabled={reviewing}
+            aria-pressed={reviewing ? reviewPick === index : undefined}
             onMouseEnter={() => setShown(option)}
             onMouseLeave={() => setShown(null)}
             onFocus={() => setShown(option)}
@@ -117,6 +135,28 @@ export function TrialGame({
       <p className="am-trial__status" role="status" aria-live="polite">
         {status ?? ''}
       </p>
+      {nav && (
+        <div className="am-trial__nav">
+          <button
+            type="button"
+            className="am-trial__arrow"
+            onClick={onPrev}
+            disabled={!onPrev}
+            aria-label={TRIAL_UI_COPY.prevLabel}
+          >
+            <span aria-hidden="true">{'\u2190'}</span>
+          </button>
+          <button
+            type="button"
+            className="am-trial__arrow"
+            onClick={onNext}
+            disabled={!onNext}
+            aria-label={TRIAL_UI_COPY.nextLabel}
+          >
+            <span aria-hidden="true">{'\u2192'}</span>
+          </button>
+        </div>
+      )}
       {children}
     </div>
   )

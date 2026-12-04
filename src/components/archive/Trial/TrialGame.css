@@ -318,3 +318,57 @@
 .am-root .am-trial--investigator .am-trial__back:hover {
   background: #ccb072;
 }
+
+/* Back and forward arrows at the bottom of the card, one at each end (Martha, investigator). */
+.am-root .am-trial__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.am-root .am-trial__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  background: rgba(128, 128, 128, 0.08);
+  background: color-mix(in oklab, currentColor 8%, transparent);
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.am-root .am-trial__arrow:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.12);
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.am-root .am-trial__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.am-root .am-trial__arrow:focus-visible {
+  outline: 2px solid var(--am-gold-bright);
+  outline-offset: 3px;
+}
+
+/* Reviewing an earlier question: read-only, the pick is marked (never right or wrong). */
+.am-root .am-trial__option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.am-root .am-trial__option[aria-pressed='true'] {
+  opacity: 1;
+  border-width: 2px;
+  font-weight: 600;
+}

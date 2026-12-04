@@ -193,7 +193,7 @@
 /* The game rules, in small type directly under the intro line. */
 .am-root .am-wayout__rules {
   max-width: 44rem;
-  margin: -0.5rem auto 2rem;
+  margin: 1rem auto 2rem;
   padding: 0 1rem;
   text-align: center;
   font-size: 0.9rem;

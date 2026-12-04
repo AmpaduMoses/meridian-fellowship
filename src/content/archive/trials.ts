@@ -271,7 +271,12 @@ export const TRIAL_COPY = {
 export const LUCIA_COPY = {
   /** Met with every answer; the game moves on anyway. */
   warm: 'Almost, dear.',
-  finalNote: "You're so close. There is a quicker way. Meet me at the altar.",
+  /**
+   * Her line after each answer, by answer number (1 to 6). Silent for the first
+   * three, then it builds. The sixth is silent; the final note speaks.
+   */
+  replies: ['', '', '', 'Almost, dear.', "You're so close.", ''],
+  finalNote: 'Well done. There is a quicker way. Meet me at the altar.',
   /**
    * Label of the only button; leads to the Rite of Departure (chest first), then /kept.
    * The doc gives no button text. This is a placeholder reusing the note's last line.
@@ -329,6 +334,9 @@ export const TRIAL_UI_COPY = {
   backLabel: '\u2190 Back to the doors',
   optionsLabel: 'Answers',
   referenceNoteLabel: 'The verse as written',
+  /** Screen-reader names for the arrow-only buttons. */
+  prevLabel: 'Previous question',
+  nextLabel: 'Next question',
 } as const
 
 export interface DreadLine {
