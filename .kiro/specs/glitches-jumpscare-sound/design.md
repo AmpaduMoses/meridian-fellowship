@@ -2,26 +2,31 @@
 
 ## Overview
 
-Batch D layers eleven small systems onto the existing light-side site and
+Batch D layers twelve small systems onto the existing light-side site and
 Antimeridian archive without touching any file's existing behaviour beyond
-what the brief lists. Every system is additive: new components, new content
-modules, and a handful of call sites inside already-composed pages
-(`HomePage.tsx`, `Navbar.tsx`, `Footer.tsx`, `Layout.tsx`, `App.tsx`,
-`DaylightPage.tsx`, `RevealPage.tsx`, `KeptPage.tsx`, `ArchiveLayout.tsx`,
-`PageShell.tsx`, `ShepherdsPage.tsx`, `LightbearersPage.tsx`,
-`ArchiveHomePage.tsx`, `NewsletterCard.tsx`).
+what the brief lists. Every system is additive apart from one deliberate
+removal (Martha_Note, folded into system 12 below, replaced by Fail_Note):
+new components, new content modules, and a handful of call sites inside
+already-composed pages (`HomePage.tsx`, `Navbar.tsx`, `Footer.tsx`,
+`Layout.tsx`, `App.tsx`, `DaylightPage.tsx`, `RevealPage.tsx`,
+`KeptPage.tsx`, `ArchiveLayout.tsx`, `PageShell.tsx`, `ShepherdsPage.tsx`,
+`LightbearersPage.tsx`, `ArchiveHomePage.tsx`, `NewsletterCard.tsx`,
+`ArchiveRoutes.tsx`, `RequireProgress.tsx`).
 
-The eleven systems:
+The twelve systems:
 
-1. **Glitch_Controller** — one scheduler for five light-side Glitches plus the
-   shared "scheduler events" used by the Logo_Flip (Requirement 12).
+1. **Glitch_Controller** — one scheduler, driven by per-target
+   IntersectionObserver dwell detection and a sessionStorage Played_List, for
+   the five light-side Glitches plus the Logo_Flip, all six playing at most
+   once per visit (Requirement 2).
 2. **Tab_Call_Title** — light-side `visibilitychange` title swap, parallel to
    the existing `useAbsenceTitle` hook but scoped to the light side only.
 3. **Console_Layer** — `console.log` lines and `window.martha()`.
 4. **Midnight_Mode** — reuses the existing `useLive`/`liveClock` machinery
    (already built for Watch Live) for a second, wider window.
 5. **Jumpscare_Sequence** — a new stage appended to `DaylightPage`'s existing
-   "To morning" flow.
+   "To morning" flow (escape ending only; see system 12 for the bound
+   variant, which has no Jumpscare_Sequence).
 6. **Audio_Manager** — wraps the existing `SoundContext` with a looping-audio
    layer; `playClip` stays as-is for one-shot stings.
 7. **Pupil_Overlay** — a small presentational component layered over the three
@@ -32,6 +37,11 @@ The eleven systems:
     mounted on the Archive.
 11. **Join hooks** — Sticky_Note, two-line hero button, counter roll, Logo_Flip,
     Footer_Line — all on the already-existing Hero/MemberCounter/Navbar/Footer.
+12. **Fail_Note and bound Daylight** — removes `src/components/MarthaNote/`
+    entirely and replaces its single homepage line with a new `FailNote`
+    card (Requirement 15), plus a bound-only copy variant of `DaylightPage`
+    and a bound-aware exception in the Archive's progress guard so that page
+    stays reachable without the Jumpscare_Sequence or "To morning" button.
 
 No component introduces its own timer for anything the brief assigns to the
 Glitch_Controller (Requirement 2.1). No new audio or speech library is added
@@ -50,6 +60,7 @@ flowchart TD
         TabCall["useTabCallTitle()"] -.mounted in.-> Layout
         ConsoleLight["useConsoleLayer('light')"] -.mounted in.-> Layout
         Midnight["useMidnightMode()"] -.read by.-> HomePage
+        FailNote["FailNote (bound only)"] -.mounted in.-> HomePage
     end
 
     subgraph Reveal["RevealPage"]
@@ -61,7 +72,8 @@ flowchart TD
         ConsoleDark["useConsoleLayer('dark')"] -.mounted in.-> ArchiveLayout
         Pupils["PupilOverlay"] -.layered on.-> ArchiveHomePage & ShepherdsPage & LightbearersPage
         Mail["MailNotification + MailDialog"] -.mounted in.-> ArchiveLayout
-        DaylightJS["Jumpscare_Sequence"] -.appended to.-> DaylightPage
+        DaylightJS["Jumpscare_Sequence (escape only)"] -.appended to.-> DaylightPage
+        BoundDaylight["boundDaylightContent (bound only, no Jumpscare_Sequence)"] -.read by.-> DaylightPage
         KeptSpeech["useSpeakOnce('kept')"] -.mounted in.-> KeptPage
     end
 
@@ -84,12 +96,16 @@ Console_Layer, Mail system). This mirrors the existing split, where
 
 ### Why a single Glitch_Controller covers both the five Glitches and the Logo_Flip
 
-Requirement 1.2 requires a shared 6-second minimum gap counted across "every
-Glitch, Logo_Flip and shared scheduler event". The simplest way to guarantee
-that invariant is one scheduler owning one clock, so the Logo_Flip
-(Requirement 12.17-12.18) is scheduled by the same `GlitchController` that
-fires the five Glitch_Catalogue entries, exposed as a second scheduler "slot"
-with its own selection odds but the same shared cooldown timestamp. No
+Requirement 1.3 requires a shared 6-second minimum gap counted across "every
+Glitch, Logo_Flip and shared scheduler event", and Requirement 2.4/2.7 require
+each of the six Glitch_Catalogue entries (five Glitches plus the Logo_Flip) to
+play at most once per visit, with the controller stopping for good once all
+six have played. The simplest way to guarantee both the shared floor and the
+shared "have we played them all" check is one scheduler owning one clock and
+one Played_List, so the Logo_Flip (Requirement 12.17-12.18) is tracked by the
+same `GlitchController` that fires the five Glitch_Catalogue entries, as a
+sixth catalogue entry with its own Target_Element (the Navbar logo) but the
+same shared Played_List and the same shared cooldown timestamp. No
 Navbar-local timer exists.
 
 ## Components and Interfaces
@@ -107,37 +123,59 @@ src/features/glitch/
 ```ts
 // scheduler.ts
 export type GlitchId =
-  | 'congregation-flash' | 'nav-flash' | 'lived-devil' | 'aged-flicker' | 'red-eyes-flash'
+  | 'congregation-flash' | 'nav-flash' | 'lived-devil' | 'aged-flicker'
+  | 'red-eyes-flash' | 'logo-flip'
 
-export type SchedulerEventId = GlitchId | 'logo-flip'
+export const GLITCH_CATALOGUE: readonly GlitchId[] = [
+  'congregation-flash', 'nav-flash', 'lived-devil', 'aged-flicker',
+  'red-eyes-flash', 'logo-flip',
+]
 
 export interface SchedulerState {
-  /** ms since page load when the next event may fire. */
+  /** Ids already played this visit (read from/written to the Played_List). */
+  played: ReadonlySet<GlitchId>
+  /** ms since Page_Load_Time when the next event may fire (the 12s floor). */
   nextEligibleAt: number
-  lastGlitchId: GlitchId | null
-  logoFlipsUsed: number
 }
 
-export interface SchedulerDeps {
-  now: () => number
-  random: () => number // [0, 1)
+/** A Target_Element id is "qualified" once it has satisfied the Dwell_Time. */
+export interface QualifiedTarget {
+  id: GlitchId
+  /** ms since Page_Load_Time at which this target first became qualified. */
+  qualifiedAt: number
 }
 
-/** Pure: given state + elapsed time, decide if/what fires next. No DOM, no timers. */
+/**
+ * Pure: given the current state, the elapsed time, and the set of targets
+ * that are currently qualified (visible >= 60%, continuously, for >= 2s),
+ * decide which single Glitch fires, if any. No DOM, no timers, no randomness
+ * — selection is deterministic (first-qualified-wins), matching Requirement
+ * 2.13.
+ */
 export function nextEvent(
   state: SchedulerState,
   elapsedMs: number,
-  deps: SchedulerDeps,
-  availableGlitches: readonly GlitchId[],
-): { event: SchedulerEventId | null; nextState: SchedulerState }
+  qualifiedTargets: readonly QualifiedTarget[],
+): { event: GlitchId | null; nextState: SchedulerState }
 ```
 
 `scheduler.ts` is plain, DOM-free TypeScript so it can run under
-property-based tests. `GlitchContext.tsx` drives it with a `setInterval`
-polling tick (e.g. every 500ms), checks `document.visibilityState` and
-`prefers-reduced-motion`, checks "has the player joined" (`isJoined()`) and
-"is a Join_Flow step active" (passed down as a context flag set by
-`JoinPage`), and only then calls `nextEvent`.
+property-based tests. It never generates randomness and never curves its
+timing — the only temporal rule is the fixed 20s-after-load floor for the
+first event (Requirement 2.11) and the fixed 12s floor between any two
+events (Requirement 2.12, which is simply `Glitch_Spacing` applied per
+Glitch; the global 6s floor in Requirement 1.3 is a looser bound subsumed by
+this stricter 12s one). `nextEvent` never returns an id already in
+`state.played`, and once `state.played` contains all six ids in
+`GLITCH_CATALOGUE`, it always returns `{ event: null, ... }` (Requirement
+2.7) — `GlitchContext.tsx` treats that as "stop scheduling for the rest of
+the visit" and stops polling targets entirely, rather than keep calling a
+function that always returns nothing.
+
+`GlitchContext.tsx` drives this pure function with a `setInterval` polling
+tick (e.g. every 250ms, so no fired Glitch is late by more than one flash's
+duration), and is responsible for all of the DOM-facing and suspension logic
+the pure function deliberately does not know about:
 
 ```tsx
 // GlitchContext.tsx
@@ -149,62 +187,120 @@ export interface GlitchValue {
 }
 export function GlitchProvider({ children }: { children: ReactNode }): ReactElement
 export function useGlitch(): GlitchValue
+/** Registers a Target_Element: tracks its own IntersectionObserver + 2s dwell timer. */
+export function useGlitchTarget(id: GlitchId, elementRef: RefObject<Element>): void
 ```
 
 Components consume `useGlitch()` and render their own corrupted state when
 `active` matches their glitch id — this keeps `src/content` as the source of
-the corrupted copy/image paths (Requirement 2.16) and keeps the controller
-itself free of markup for five different unrelated elements. Concretely:
+the corrupted copy/image paths (Requirement 2.28) and keeps the controller
+itself free of markup for six different unrelated elements. Concretely:
 
 - `Hero.tsx` swaps `heroContent` background image for
-  `GLITCH_CONTENT.congregationDark` while `active === 'congregation-flash'`.
+  `GLITCH_CONTENT.congregationDark` while `active === 'congregation-flash'`,
+  and calls `useGlitchTarget('congregation-flash', heroImageRef)` on the same
+  element.
 - `Navbar.tsx` swaps its `<ul>` of links for `GLITCH_CONTENT.navFlash` text
   while `active === 'nav-flash'`, keeping the same element so focus/tab order
-  is undisturbed (Requirement 2.17).
+  is undisturbed (Requirement 2.29), and calls
+  `useGlitchTarget('nav-flash', navListRef)`.
 - `About.tsx`'s pastor tagline (`aboutContent.pastorTagline`, currently
   rendered at `About.tsx:52`) swaps the word via a small pure helper
-  `glitchTagline()` when `active === 'lived-devil'`.
+  `glitchTagline()` when `active === 'lived-devil'`, tracked via
+  `useGlitchTarget('lived-devil', taglineRef)`.
 - `About.tsx`'s pastor bio line swaps to `GLITCH_CONTENT.agedFlicker` when
-  `active === 'aged-flicker'`.
+  `active === 'aged-flicker'`, tracked via
+  `useGlitchTarget('aged-flicker', bioLineRef)`.
 - `Shepherds.tsx` (the "shepherd portrait on the homepage") swaps one
   `shepherdPortraits` entry's `image`/`alt` for
   `GLITCH_CONTENT.redEyesFlash` (`/images/dark-elias.webp`) while
-  `active === 'red-eyes-flash'`; per Requirement 2.14, this targets whichever
-  shepherd image is present (Elias's, last in the list) and if `Shepherds` is
-  not mounted the controller treats the element as absent (see "Element
-  presence" below).
+  `active === 'red-eyes-flash'`, tracked via
+  `useGlitchTarget('red-eyes-flash', portraitRef)` on whichever shepherd
+  image is present (Elias's, last in the list).
 - `Navbar.tsx`'s `<Logo>` wraps in a span toggling `inverted` for 200ms when
   `logoFlipped` is true (reusing the existing `Logo` `inverted` prop already
-  used by `RevealPage.tsx`).
+  used by `RevealPage.tsx`), tracked via
+  `useGlitchTarget('logo-flip', logoWrapperRef)`.
 
-**Element presence (Requirement 2.14).** Because `GlitchProvider` is mounted
-at `Layout.tsx` and fires on any light-side page (Home, Join, Prayer), but
-`congregation-flash`/`red-eyes-flash`/`lived-devil`/`aged-flicker` only have a
-DOM target on the Homepage, the scheduler cannot query the DOM directly
-(it's deliberately DOM-free and pollable from a plain interval). Instead each
-consuming component registers its own id as "available" via a
-`useGlitchTarget(id)` effect hook that adds/removes the id from a small
-`Set<GlitchId>` held in the provider; the scheduler's `availableGlitches`
-argument is this live set intersected with the catalogue. `nav-flash` is
-always available (Navbar is present on every light-side page via `Layout`).
-If the intersected set is empty when a tick is due, no event fires and the
-cooldown is not consumed (so the next check can fire as soon as an element
-appears) — matching Requirement 2.14's "fire none if no element is present"
-without creating an unbounded backlog of skipped fires.
+**Per-target dwell tracking (Requirements 2.8-2.10, 2.31).** `useGlitchTarget`
+mounts one `IntersectionObserver` on `elementRef.current` with
+`threshold: 0.6` (the Visibility_Threshold). While the observer reports the
+target at or above threshold, a `setTimeout(..., 2000)` (the Dwell_Time)
+runs; if it completes, the hook calls `GlitchProvider`'s internal
+`markQualified(id, now())`, which both adds `{ id, qualifiedAt }` to the live
+`qualifiedTargets` list the scheduler reads and leaves it there until that id
+is consumed (fired) or removed. If the target drops below threshold before
+the 2s timer fires, the hook clears the timer (Requirement 2.10 — "reset that
+Target_Element's dwell timer") and starts over the next time the target
+re-crosses the threshold; an already-qualified target that scrolls out of
+view is *not* un-qualified (it already satisfied its dwell; Requirement 2.8
+only requires dwell before firing, not continuous visibility until firing,
+and Requirement 2.13's first-qualified-wins ordering depends on
+`qualifiedAt` being stable once set). If `typeof IntersectionObserver ===
+'undefined'`, the hook calls `markQualified` for nothing and the target
+simply never qualifies (Requirement 2.31 — no Glitch fires without one).
 
-**Join_Flow and joined suppression (Requirement 2.4-2.5).** `GlitchProvider`
-reads `isJoined()` (existing, `src/features/registration/storage.ts`) on
-every tick, and accepts a `suspended` boolean prop. `JoinPage.tsx` renders
-`<GlitchSuspend />` (a one-line effect component) for the duration of the
-multi-step flow, which flips a ref the provider checks — no separate
-timer, same scheduler clock, so the 6-second minimum global cooldown still
-applies once resumed.
+**Selection order (Requirement 2.13).** `nextEvent` picks, among
+`qualifiedTargets` filtered to ids not yet in `state.played`, the one with
+the smallest `qualifiedAt` (the Target_Element that satisfied its dwell
+first) — this is what "fire the Glitch of the Target_Element that qualified
+first, in the order the Target_Elements came into view" means precisely,
+and it is why `QualifiedTarget` carries a timestamp rather than a boolean.
 
-**Midnight scheduling curve (Requirement 2.18).** Requirement 2.18 only says
-the *normal* curve of 2.7 continues outside Midnight_Mode — i.e. Midnight_Mode
-does not alter glitch pacing, it only dims and shows the Live_Pill (Design
-decision: no separate Midnight curve needs implementing, just confirming the
-scheduler ignores `useMidnightMode()`'s value entirely).
+**Suspension (Requirements 2.3, 2.14-2.19, Requirement 1.5).** None of these
+conditions touch the pure `nextEvent` function; they all gate whether
+`GlitchContext.tsx`'s interval tick calls it at all, and — critically — gate
+it in a way that never consumes the floor or the Played_List while
+suspended:
+
+- `document.visibilityState === 'hidden'` (tab hidden, Requirement 2.14):
+  tracked via the existing `visibilitychange` pattern already used by
+  `useAbsenceTitle`; the tick is skipped entirely while hidden.
+- An `Open_Overlay` is open (Requirement 2.15): `GlitchProvider` exposes a
+  `setOverlayOpen(boolean)` setter; the Mobile menu and any modal
+  (`Modal.tsx`) call it on open/close via a small shared ref so no new
+  provider prop drilling is needed beyond what `Modal.tsx` already composes.
+- The Join_Flow is open (Requirement 2.16): `JoinPage.tsx` renders
+  `<GlitchSuspend />`, a one-line effect component that flips the same
+  overlay-style ref for the duration of the multi-step flow.
+- The Reveal is showing (Requirement 2.17): moot in practice because
+  `GlitchProvider` is only ever mounted inside `Layout.tsx`, and `RevealPage`
+  renders outside `<Layout>` (confirmed in `App.tsx`), so the provider is
+  simply not present there; no runtime flag is needed, matching how
+  `useTabCallTitle`'s Archive/Reveal exclusion (Requirement 3.4) works.
+- The player has joined (Requirement 2.18): checked via `isJoined()`
+  (existing, `src/features/registration/storage.ts`) on every tick.
+- `Reduced_Motion` is active (Requirement 1.5, 2.19): checked via
+  `useReducedMotion()` every tick; while true, the tick does nothing at
+  all — no dwell timers run, no event fires, and nothing is written to the
+  Played_List, so a player who later disables reduced motion mid-session
+  (rare, but not impossible to simulate in tests) starts from a clean slate
+  rather than a partially-consumed one.
+
+None of the suspension checks mutate `SchedulerState.nextEligibleAt`; a tick
+that is suspended simply does not call `nextEvent`, so the 12-second floor
+and the 20-second start floor are both measured in wall-clock time since
+Page_Load_Time regardless of how much of that time was spent suspended —
+this matches the requirements' wording exactly ("no sooner than 20 seconds
+after Page_Load_Time", not "20 seconds of eligible time").
+
+**Element presence.** A Target_Element that is never mounted on the current
+page (for example `congregation-flash` while the player is on `/prayer`)
+simply never registers via `useGlitchTarget`, so it can never appear in
+`qualifiedTargets` and can never be selected — no explicit "is this element
+present" check is needed in the scheduler itself, since absence from the
+live target set already means absence of opportunity.
+
+**Join_Flow step 7 is untouched (Requirement 2.30).** The existing "SUBJECT
+RECORD 007" flash on Join step 7 is implemented entirely inside the
+Join_Flow's own step component, outside `GlitchProvider`'s reach (the
+provider is suspended for the whole flow per Requirement 2.16), so it
+continues to fire exactly as it does today with no code change.
+
+**Midnight pacing (Requirement 5.6).** Midnight_Mode does not change any
+Glitch_Controller timing or selection rule — it only dims the Light_Side and
+shows the Live_Pill (Section 4 below). The scheduler never reads
+`useMidnightMode()`.
 
 ### 2. Tab title calls — `src/features/tabTitle/useTabCallTitle.ts`
 
@@ -619,7 +715,11 @@ matching the "record in memory" wording of 11.23.
   CSS `transform: rotate(-4deg)`, repositioned under the button at phone
   widths via a media query (mirroring the existing `Hero.css` 600px
   breakpoint). Uses the same `'Reenie Beanie'` handwriting font already
-  loaded for `MarthaNote.css` (Requirement 12.25 — no new font fetch).
+  loaded via `src/styles/fonts.css` and already used for Martha's biro style
+  elsewhere (`--am-font-biro` in `src/styles/antimeridian.css`,
+  `MarthaPage.css`) — Requirement 12.25's "no new font fetch" is satisfied by
+  that existing `@font-face`, not by the since-removed `MarthaNote.css`
+  (Section 12 below removes that component entirely).
 - **Hero_Join_Button copy**: `heroContent.ctaLabel` becomes a two-line label;
   `Hero.tsx`'s existing `<Link className="hero__cta">` wraps the text in two
   `<span>`s (main line + `.hero__cta-sub`) instead of a bare string — still one
@@ -653,6 +753,207 @@ returns true once `saveSignup` has run (at the end of the Join_Flow, before
 the Reveal is ever reached), so a player who has passed the Reveal is already
 "joined" by the time they could see the Homepage again. No special-casing
 needed beyond the existing `isJoined()` check used for the Sticky_Note gate.
+
+### 12. Failure note and the bound Daylight page
+
+**Removing Martha_Note (Requirement 15.1).** `src/components/MarthaNote/`
+(`MarthaNote.tsx`, `MarthaNote.css`) is deleted outright, along with its
+import and `<MarthaNote />` usage in `HomePage.tsx` (currently the last line
+of the fragment, after `<Faq />`) and its content entries in
+`src/content/signup.ts` (`boundContent.marthaLine`, `marthaDelayMs`). The one
+existing test that exercises it,
+`src/features/archive/joinReveal.integration.test.tsx`'s `"fades in Martha's
+handwritten line after a few seconds, linking to The Way Out"` test (and the
+`Not like that, child. Try again.` assertion inside the "leaves the homepage
+normal" test), is replaced by new assertions against `FailNote` in the same
+file — the brief's "remove that line and its section completely" extends to
+its test coverage, not just its runtime code.
+
+**FailNote component** — `src/components/FailNote/FailNote.tsx`:
+
+```tsx
+export function FailNote(): React.ReactElement | null
+```
+
+Mounted in `HomePage.tsx` where `<MarthaNote />` used to sit. Renders `null`
+unless `isBound()` (Requirement 15.26) and
+`!safeSession.get(FAIL_NOTE_CLOSED_KEY)` (`meridian.failNoteClosed`,
+Requirement 15.23). Internally:
+
+- A `setTimeout(..., 4000)` (Requirement 15.2) gates a `visible` state flip,
+  mirroring `MarthaNote`'s existing delayed-reveal shape but rendering a full
+  card instead of a single `<p>`.
+- `useReducedMotion()` selects the entrance class: slide-in from the right
+  (translateX, Requirement 15.3) vs. a plain opacity fade (Requirement
+  15.4) — both apply only once, to the whole card, never flashing.
+- Layout is `position: fixed`, `right`, vertically centred, `width: ~300px`
+  above `768px`-ish (desktop/tablet) via a media query; at phone widths
+  (Requirement 15.6) it switches to `position: fixed; bottom; inset-inline`
+  margins, full width minus margins, and sits **above** the Cookie_Bar by
+  reading the existing `--cookie-banner-height` CSS custom property that
+  `CookieBanner.tsx` already publishes onto `<body>` (confirmed at
+  `CookieBanner.tsx`'s `HEIGHT_VAR` effect) — `FailNote.css` sets
+  `bottom: calc(1rem + var(--cookie-banner-height, 0px))` at the phone
+  breakpoint, so it automatically sits above the bar whether or not the bar
+  is currently showing, with no JS coordination needed between the two
+  components.
+- Styling is deliberately plain and out-of-story (Requirement 15.7): an
+  off-white (`#F8F5EE`-family) card, a thin dark border, the site's normal
+  body font (`Inter`, not any archive/horror font), no red, no blood
+  imagery — this is the one moment the fourth wall briefly drops.
+- Heading "You didn't get out.", the First_Name line, the Look_Around_List,
+  and the two action controls plus close button all come from
+  `failNoteContent` in `src/content` (Requirement 15.27).
+
+**Look_Around_List conditionality (Requirements 15.10-15.16).** A small pure
+helper decides which items apply:
+
+```ts
+// src/content/failNote.ts (or src/features/failNote/buildLookAroundList.ts)
+export interface LookAroundItem {
+  readonly id: 'testimonial' | 'members' | 'vigil' | 'prayer' | 'luciasDoor'
+  readonly label: string
+  readonly action: 'scroll-testimonial' | 'scroll-members' | 'scroll-vigil' | 'open-prayer' | 'open-way-out'
+}
+export function buildLookAroundList(hasPrayer: boolean): readonly LookAroundItem[]
+```
+
+`hasPrayer` is computed once via `readPrayer() !== undefined`
+(`src/features/prayer/prayerStorage.ts`, already used identically by
+`PrayerForm.tsx`'s own "one candle per visitor" check). The four
+always-present items plus the conditional prayer item are rendered in the
+fixed order given by the brief; `FailNote.tsx` maps each item's `action` to
+a handler:
+
+- `scroll-testimonial` / `scroll-members` / `scroll-vigil`: call
+  `document.getElementById('testimonials' | 'members' (new id, see below) |
+  'gatherings')?.scrollIntoView(...)` then apply the Highlight_Outline (next
+  paragraph) to that same element. `MemberCounter.tsx`'s root `<section>`
+  currently has no `id`; this design adds `id="members"` to it — a
+  one-line, additive change, since nothing else needs to reference it and no
+  existing anchor/test depends on its absence. `Testimonials.tsx`'s
+  `<section id="testimonials">` and `Gatherings.tsx`'s `<section
+  id="gatherings">` already exist and are reused as-is (confirmed in both
+  files' current markup).
+- `open-prayer`: `navigate('/prayer')` (Requirement 15.14).
+- `open-way-out`: `navigate(archivePath('way-out'))` (Requirement 15.16);
+  since this leaves the Light_Side, no Highlight_Outline applies to it (there
+  is nothing on this page left to highlight once the player has navigated
+  away) — the Highlight_Outline behaviour is scoped to the three in-page
+  scroll targets only.
+- **Highlighting the testimonial card without touching it (per the
+  instruction to leave `Testimonials.tsx` unchanged).** Rather than add a
+  prop or markup to `Testimonials.tsx`, `FailNote.tsx` targets the existing
+  bound card's own stable class, `.testimonials__card--bound` (already
+  rendered unconditionally for a bound player, confirmed in
+  `Testimonials.tsx`), via `document.querySelector('.testimonials__card
+  --bound')` scoped under `#testimonials`. This reads an existing, already
+  user-facing CSS hook rather than inventing a new `id`/`ref`/prop on the
+  hand-built component, so `Testimonials.tsx` and `Testimonials.css` need no
+  edit at all — the Highlight_Outline is applied purely from `FailNote.tsx`
+  by toggling a short-lived class (`.fail-note-highlight`, defined in
+  `FailNote.css`, not `Testimonials.css`, keeping the hand-built file
+  untouched) on the located element for 2 seconds, then removing it
+  (Requirement 15.17-15.18, with `Reduced_Motion` skipping the CSS
+  transition on that class and applying the outline as an instant
+  show/hide).
+
+**Primary/secondary/close controls:**
+
+- Primary button "What really happened →" (Requirement 15.19): a
+  `<Link to={archivePath('daylight')}>` styled as a button — reaching
+  Bound_Daylight requires no special query param; the Daylight route reads
+  `isBound()` itself (see below) to choose which copy to show.
+- Secondary text button "Try another door" (Requirement 15.20): a
+  `<Link to={archivePath('way-out')}>` styled as a plain text link.
+  Requirement 15.21 ("Lucia's door stays scratched shut, the other two still
+  playable") requires no new work: `WayOutPage.tsx` already derives its
+  scratched-through state from `isBound()` (confirmed at `WayOutPage.tsx`'s
+  `const [bound] = useState(isBound)`), so arriving there from the Fail_Note
+  shows exactly the same already-correct state as arriving there any other
+  way.
+- Close (×) button (Requirements 15.22-15.23): on click, sets `visible` to
+  false and calls `safeSession.set(FAIL_NOTE_CLOSED_KEY, '1')`. On next
+  mount this visit, the component's initial state check
+  (`!safeSession.get(FAIL_NOTE_CLOSED_KEY)`) already prevents it from
+  showing again.
+- Non-modal (Requirement 15.24): no focus trap, no `role="dialog"`, no
+  backdrop — just a `<section role="complementary" aria-label="…">`
+  (or similar) positioned fixed, exactly like `CookieBanner` already does.
+- Keyboard/touch-target (Requirement 15.25): every link/button is a real
+  `<a>`/`<button>` with the project's existing visible focus style and a
+  minimum 44px tap target, matching the Sticky_Note's own requirement in
+  Section 11.
+
+**Bound Daylight variant — extends `DaylightPage.tsx` and
+`src/content/archive/daylight.ts`.** `DaylightPage.tsx` reads `isBound()`
+once on mount (`const [bound] = useState(isBound)`, the same pattern already
+used by `WayOutPage.tsx` and `Testimonials.tsx`) and selects copy from either
+the existing `daylightContent` (Escape_Daylight, unchanged — Requirement
+15.39) or a new `boundDaylightContent` (Requirement 15.38) that overrides
+only the four fields the brief lists:
+
+```ts
+// src/content/archive/daylight.ts — additive export, existing daylightContent untouched
+export const boundDaylightContent: Pick<DaylightContent, 'eyebrow' | 'title' | 'introParagraphs'> = {
+  eyebrow: 'YOU DIDN\u2019T GET OUT',                         // Requirement 15.30
+  title: 'It felt like a way out. It was a trap.',          // Requirement 15.31
+  introParagraphs: [
+    'Meridian isn\u2019t real. The people who build places like it are.',
+    'Look at how it ended. A kind voice offered you a quicker way out, and you took it. That is the fifth warning sign below: a \u201cway out\u201d that is really another trap. In real life, it works because by then you\u2019re tired, frightened and grateful to anyone who seems to help.',
+    daylightContent.introParagraphs[2], // kept verbatim, Requirement 15.33
+  ],
+}
+```
+
+`DaylightPage.tsx` computes `const copy = bound ? { ...daylightContent,
+...boundDaylightContent } : daylightContent` so every field the brief says
+stays the same (`warningSignsHeading`, `WARNING_SIGNS`, `callout`, `closing`,
+`beThatPerson`, `crossNote` — Requirement 15.33) is read from the untouched
+`daylightContent` object, and only the three overridden fields change. The
+actions block becomes conditional:
+
+- `bound === false`: unchanged — the existing "To morning" button, the
+  existing `toMorning()` state machine (Section 5, the Jumpscare_Sequence)
+  and the existing white-fade/cover markup, exactly as today (Requirement
+  15.39, 6.19).
+- `bound === true`: no "To morning" button, no fade overlays, no
+  `toMorning()` call ever happens (Requirement 15.34). Instead two
+  `<Link>`s styled as the existing `.am-daylight__button`: "Try another
+  door" → `archivePath('way-out')`, and "Back to the church" →
+  `CHURCH_HOME` (`/`) (Requirement 15.35). Arriving at the Homepage this way
+  needs no special flag for "show the Bound_Testimonial" (Requirement
+  15.36) because `Testimonials.tsx` already renders it unconditionally from
+  `isBound()`, independent of navigation history.
+
+**Progress guard (Requirement 15.37).** `RequireProgress` currently redirects
+to `way-out` or `home` whenever `hasProgress(flag)` is false, with no
+exception for Bound_State. A bound player who has not passed the Mirror Room
+(`mirrorPassed`) would otherwise be redirected away from `/antimeridian
+/daylight`. The fix is scoped to the Daylight route only — rather than
+loosen `RequireProgress` globally (which also guards `mirror-room` and
+`kept` and must keep doing so), the Daylight route in `ArchiveRoutes.tsx`
+gains a second, bound-aware condition:
+
+```tsx
+// ArchiveRoutes.tsx — Daylight route, additive change
+<Route
+  path="daylight"
+  element={
+    <RequireProgress flag="mirrorPassed" allowBound>
+      <DaylightPage />
+    </RequireProgress>
+  }
+/>
+```
+
+`RequireProgress` gains one new optional prop, `allowBound?: boolean`, and
+one additional check: `if (allowBound && isBound()) return <>{children}</>`
+evaluated alongside the existing `hasProgress(flag)` check, before the
+redirect. This is a minimal, additive change to an existing file (one new
+prop, one new early return) rather than a rewrite, and only the Daylight
+route opts in — `mirror-room` and `kept` keep their current, unmodified
+behaviour.
 
 ## Data Models
 
@@ -729,6 +1030,28 @@ export interface JoinHooksContent {
   readonly footerLeavingSoon: string
   footerWeKnewYoudStay(firstName: string): string
 }
+
+// src/content/failNote.ts
+export interface FailNoteContent {
+  readonly heading: string              // "You didn't get out."
+  lead(firstName: string): string       // "{firstName}, Lucia's "secret way" was the trap. You were kept."
+  readonly lookAroundHeading: string    // "Look around. Things have changed:"
+  readonly items: {
+    readonly testimonial: string
+    readonly members: string
+    readonly vigil: string
+    readonly prayer: string
+    readonly luciasDoor: string
+  }
+  readonly primaryLabel: string         // "What really happened →"
+  readonly secondaryLabel: string       // "Try another door"
+  readonly closeLabel: string
+  readonly delayMs: number              // 4000
+  readonly highlightMs: number          // 2000
+}
+
+// src/content/archive/daylight.ts — additive export alongside DaylightContent
+export type BoundDaylightContent = Pick<DaylightContent, 'eyebrow' | 'title' | 'introParagraphs'>
 ```
 
 **Existing data model changes:**
@@ -744,6 +1067,22 @@ export interface JoinHooksContent {
 - `SoundContext.tsx`'s `enabled` initializer and `toggle` gain the
   `safeSession` read/write described in Section 6; the exported `SoundValue`
   shape does not change, so no consumer needs edits.
+- `MemberCounter.tsx`'s root `<section>` gains `id="members"` (currently
+  unset) so the Fail_Note's `scroll-members` action has a stable anchor;
+  purely additive, no existing behaviour changes.
+- `src/content/signup.ts`'s `boundContent` loses `marthaLine` and
+  `marthaDelayMs` (Requirement 15.1); `src/components/MarthaNote/` is deleted
+  in full (`MarthaNote.tsx`, `MarthaNote.css`), its import/usage is removed
+  from `HomePage.tsx`, and the two `MarthaNote`-specific assertions in
+  `src/features/archive/joinReveal.integration.test.tsx` are replaced with
+  equivalent `FailNote` assertions (delayed visibility, link target) in the
+  same file.
+- `RequireProgress` (`src/features/archive/RequireProgress.tsx`) gains one
+  optional prop, `allowBound?: boolean`, and one additional early return for
+  `allowBound && isBound()`; its default behaviour for every other caller
+  (`mirror-room`, `kept`) is unchanged.
+- `ArchiveRoutes.tsx`'s `daylight` route passes `allowBound` to its
+  `RequireProgress` wrapper; no other route changes.
 - `CONTENT_NOTE.text` (`src/content/archive/shell.ts`) is updated to append
   "and a jumpscare" per Requirement 6.12.
 - `DaylightPage.tsx`'s `toMorning()` callback is restructured from a single
@@ -770,50 +1109,52 @@ valid executions of a system—essentially, a formal statement about what the
 system should do. Properties serve as the bridge between human-readable
 specifications and machine-verifiable correctness guarantees.*
 
-### Property 1: The 6-second floor always holds
+### Property 1: The 12-second (and 6-second global) floor always holds
 
-For any sequence of scheduler ticks (elapsed times) and any random draws fed
-to the pure scheduler (`nextEvent` in `scheduler.ts`), whenever two events are
-both fired, the gap between their start times is always 6000ms or more.
+For any sequence of calls to the pure scheduler (`nextEvent` in
+`scheduler.ts`), each built from a `SchedulerState` and a set of qualified
+targets, whenever two Glitches are both fired, the gap between their start
+times is always 12000ms or more — which also satisfies the looser 6000ms
+global floor required of every scheduler event.
 
-**Validates: Requirements 1.2**
+**Validates: Requirements 1.2, 1.3, 2.12**
 
-### Property 2: Reduced motion fires nothing
+### Property 2: Fires nothing once every Glitch has played
 
-For any scheduler state, any elapsed time, and any random draws, if
-`reducedMotion` is true, `nextEvent` never returns an event (the five
-Glitches and the Logo_Flip are all included among the possible event ids
-generated).
+For any `SchedulerState` whose `played` set already equals the full
+`GLITCH_CATALOGUE`, and any elapsed time and any set of qualified targets,
+`nextEvent` always returns `{ event: null, ... }` and never mutates `played`
+further.
 
-**Validates: Requirements 1.4**
+**Validates: Requirements 2.4, 2.7**
 
 ### Property 3: No event before 20 seconds
 
-For any scheduler state and any random draws, if the elapsed time since
-Page_Load_Time is less than 20000ms, `nextEvent` never returns an event.
+For any `SchedulerState` and any set of qualified targets, if the elapsed
+time since Page_Load_Time is less than 20000ms, `nextEvent` never returns an
+event.
 
-**Validates: Requirements 2.6**
+**Validates: Requirements 2.11**
 
-### Property 4: The scheduling curve never speeds past the floor and never slows down over time
+### Property 4: Each Glitch fires at most once per visit, and never before it has qualified
 
-For any two elapsed times `e1 < e2`, the curve function that computes the
-target interval before the next eligible fire satisfies
-`curveIntervalMs(e1) >= curveIntervalMs(e2)` (non-increasing as time passes)
-and `curveIntervalMs(e) >= 6000` for every `e`.
+For any `SchedulerState` and any set of qualified targets, `nextEvent` never
+returns an id already present in `state.played`; and for any id it does
+return, that id is present in the set of qualified targets passed in (i.e.
+its Target_Element has satisfied the Visibility_Threshold and Dwell_Time —
+`nextEvent` never fires an id that has not qualified).
 
-**Validates: Requirements 2.7**
+**Validates: Requirements 2.4, 2.6, 2.8, 2.9**
 
-### Property 5: Glitch selection never repeats the last glitch and never picks an unavailable one
+### Property 5: Selection always picks the earliest-qualified eligible target
 
-For any non-empty set of available event ids and any `lastGlitchId`, the
-value returned by the selection function is either `null`, or a member of
-the available set; and if the available set contains any id other than
-`lastGlitchId`, the returned value is never equal to `lastGlitchId`. (When
-the available set's only member is `lastGlitchId` itself, returning `null`
-is the sole correct outcome, covering the "fire none if no element is
-present" case once the caller excludes the just-fired id from availability.)
+For any `SchedulerState` and any non-empty set of qualified targets whose ids
+are not all already in `state.played`, the id `nextEvent` selects (when the
+12-second floor and 20-second start floor both already hold) is the one
+among the not-yet-played qualified targets with the smallest `qualifiedAt`
+timestamp — ties broken by catalogue order.
 
-**Validates: Requirements 2.8, 2.14, 12.17, 12.18**
+**Validates: Requirements 2.13**
 
 ### Property 6: Martha's log always reflects shard state, bound state and mail state, in that order of precedence
 
@@ -915,6 +1256,15 @@ set, at which point it returns the new string.
 
 **Validates: Requirements 11.4**
 
+### Property 16: The Look_Around_List includes the prayer item if and only if a prayer was left
+
+For any boolean `hasPrayer`, `buildLookAroundList(hasPrayer)` always includes
+the `testimonial`, `members`, `vigil` and `luciasDoor` items exactly once
+each, in that fixed order, and includes the `prayer` item, in its fixed
+position, if and only if `hasPrayer` is true.
+
+**Validates: Requirements 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16**
+
 ## Error Handling
 
 Every new browser-feature integration follows the same fail-silent shape
@@ -971,18 +1321,18 @@ referencing its design property and configured for a minimum of 100 runs:
 
 ```ts
 // Feature: glitches-jumpscare-sound, Property 1: for any sequence of
-// scheduler ticks and random draws, two fired events are always >= 6000ms apart
+// scheduler states and qualified-target sets, two fired Glitches are always >= 12000ms apart
 test.prop([...], { numRuns: 100 })('...', () => { ... })
 ```
 
 Each pure module introduced for this batch (`scheduler.ts`,
 `consoleLayer.ts`'s `buildMarthaLog`, `liveWindow`-style `isMidnightWindow`,
 `crossfade.ts`, the pupil `clampedLerpStep` helper, `pickVoice`, the
-door-channel decision function, the mail fallback-chain function, and
-`subscriber.ts`) is written with no DOM/React dependency specifically so it
-can be driven directly by fast-check generators, following the same
-separation already used by this codebase's `shatteredWindow.ts`,
-`liveWindow.ts`, and `email.ts`.
+door-channel decision function, the mail fallback-chain function,
+`subscriber.ts`, and `buildLookAroundList`) is written with no DOM/React
+dependency specifically so it can be driven directly by fast-check
+generators, following the same separation already used by this codebase's
+`shatteredWindow.ts`, `liveWindow.ts`, and `email.ts`.
 
 **Unit and integration tests** (Vitest + Testing Library, matching the
 existing `*.test.tsx` convention in this codebase) cover everything the
@@ -991,6 +1341,15 @@ Correctness Properties section excludes:
 - Glitch visual swaps render the correct content/markup per id
   (`Hero`, `Navbar`, `About`, `Shepherds` each get one example test per
   glitch they own), and that accessible name/structure is unchanged.
+- `GlitchContext`/`useGlitchTarget` integration: a target that crosses the
+  0.6 `IntersectionObserver` threshold and stays for the full 2s Dwell_Time
+  qualifies; one that drops below threshold before 2s resets its dwell
+  timer and does not qualify on that pass; a qualified-but-unfired target
+  survives going back out of view; the controller stops polling once
+  `meridian.glitchesPlayed` (via mocked `safeSession`) already contains all
+  six ids on mount; no Glitch fires while the tab is hidden, an Open_Overlay
+  is open, the Join_Flow is active, or the player has joined, verified with
+  fake timers so the 12s/20s floors are exercised deterministically.
 - Tab title sequence (`useTabCallTitle`) with fake timers: hide → "Come
   back…" → 30s → "We're still waiting." → focus → restored title; and that
   it never fires on `/reveal` or `/antimeridian/*` routes (structural, by
@@ -1037,6 +1396,28 @@ Correctness Properties section excludes:
   numbers match 114,203/114,204 exactly; Footer_Line swaps to the bound
   variant; Logo_Flip renders upside-down only while `logoFlipped` is true and
   never under reduced motion.
+- FailNote: renders only when bound and `meridian.failNoteClosed` is unset;
+  appears after the 4s delay (fake timers); slides in by default and fades
+  under reduced motion; phone-width layout sits above the Cookie_Bar via the
+  `--cookie-banner-height` variable; each Look_Around_List link scrolls to
+  (or navigates to) its target and applies/removes the Highlight_Outline
+  class within 2s; the prayer item is present only when `readPrayer()`
+  returns a value; close button hides the note and persists
+  `meridian.failNoteClosed`; it is not a dialog (no focus trap, Escape does
+  nothing special); `Testimonials.tsx`/`Testimonials.css` are asserted
+  byte-for-byte unchanged (a regression guard, since Requirement 14
+  forbids touching the hand-built component).
+- Bound Daylight: `DaylightPage` renders `boundDaylightContent`'s eyebrow,
+  title and first two intro paragraphs when `isBound()` is true, the
+  existing `daylightContent` fields otherwise unchanged; no "To morning"
+  button, no fade overlays and no `toMorning()` timer registered while
+  bound; the two bound-only links navigate to The_Way_Out and the Homepage;
+  `RequireProgress`'s new `allowBound` path lets a bound player without
+  `mirrorPassed` reach `/antimeridian/daylight`, while `mirror-room` and
+  `kept` keep redirecting an unprogressed player exactly as before.
+- Removal regression: `src/components/MarthaNote/` no longer exists, and a
+  search-based assertion (or TypeScript's own unresolved-import failure)
+  confirms nothing in `src` still imports it.
 - Safety-budget regression test (extending the existing pattern seen in
   `batchB.safety.test.tsx`, which already scans source for safety-rule
   violations): assert every new glitch/flash-style CSS transition/animation

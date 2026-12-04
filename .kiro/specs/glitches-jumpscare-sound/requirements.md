@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Batch D adds the glitch system, small hidden extras, the final jumpscare, sound, browser-feature touches, a hidden in-site email for newsletter subscribers, light-side join hooks and credits to The Meridian Fellowship. The full brief is `docs/prompts/batch-d-glitches-jumpscare-sound.md`. Canon comes from `docs/concept-bible.md`, `docs/lore-files.md` and `docs/escape-games.md`, with `src/content/about.ts` as the source for the Lightbearers. Where documents differ, the newer one wins.
+Batch D adds the glitch system, small hidden extras, the final jumpscare, sound, browser-feature touches, a hidden in-site email for newsletter subscribers, light-side join hooks, the bound-player failure note and bound Daylight page, and credits to The Meridian Fellowship. The full brief is `docs/prompts/batch-d-glitches-jumpscare-sound.md`. Canon comes from `docs/concept-bible.md`, `docs/lore-files.md` and `docs/escape-games.md`, with `src/content/about.ts` as the source for the Lightbearers. Where documents differ, the newer one wins.
 
 Scope rules for this batch:
 
@@ -13,23 +13,35 @@ Scope rules for this batch:
 - Every animation respects `prefers-reduced-motion`.
 - Glitches are visual only. The site stays fully functional while a glitch is active.
 
-The requirements are grouped to follow the brief: safety rules (1), glitch system (2), tab title and extras (3), console layer (4), Midnight_Mode (5), jumpscare (6), sound (7), eyes (8), speech (9), cross-tab messages (10), subscriber email (11), join hooks (12), credits (13).
+The requirements are grouped to follow the brief: safety rules (1), glitch system (2), tab title and extras (3), console layer (4), Midnight_Mode (5), jumpscare (6), sound (7), eyes (8), speech (9), cross-tab messages (10), subscriber email (11), join hooks (12), credits (13), the bound testimonial (14) and the failure note with the bound Daylight page (15).
 
 ## Glossary
 
 - **App**: The whole Meridian web application.
-- **Light_Side**: The pre-reveal site: Homepage, Prayer page, Join page, light-side Navbar and Footer.
+- **Light_Side**: The pre-reveal site: Homepage, Prayer_Page, Join_Flow, light-side Navbar and Footer.
 - **Archive**: The post-reveal Antimeridian routes under `/antimeridian`, also called the dark side.
 - **Homepage**: The Light_Side page at `/`.
+- **Prayer_Page**: The Light_Side page at `/prayer`.
 - **Join_Flow**: The multi-step signup at `/join`, including step 7 with its "SUBJECT RECORD 007" flash.
 - **Reveal**: The cross transformation screen at which the colours drain and the player's answers are read back.
-- **Daylight_Page**: The Archive page that ends the escape and offers "To morning".
+- **Daylight_Page**: The Archive page at the existing Daylight route that ends the escape. It has two versions: Escape_Daylight and Bound_Daylight.
+- **Escape_Daylight**: The Daylight_Page shown to a player who is not in Bound_State, with eyebrow "YOU GOT OUT" and the "To morning" button.
+- **Bound_Daylight**: The Daylight_Page shown to a player in Bound_State, defined in Requirement 15.
 - **Kept_Page**: The `/kept` page shown for the bound ending.
 - **Bound_State**: The state in which `meridian.bound` is set in sessionStorage.
-- **Glitch_Controller**: The single React-context controller in `src/features/glitch/` that schedules and fires every glitch and shared scheduler event.
-- **Glitch**: One brief visual corruption fired by the Glitch_Controller.
-- **Glitch_Catalogue**: The five Glitches listed in Requirement 2: Congregation_Flash, Nav_Flash, Lived_Devil, Aged_Flicker and Red_Eyes_Flash.
+- **The_Way_Out**: The existing Archive page offering the three doors (Lucia's game, Martha's game and the investigator's game).
+- **Progress_Guard**: The existing route guard that redirects a player away from an Archive page they have not unlocked.
+- **Glitch_Controller**: The single React-context controller in `src/features/glitch/` that schedules and fires every Glitch.
+- **Glitch**: One brief visual corruption fired by the Glitch_Controller. The Logo_Flip counts as a Glitch.
+- **Glitch_Catalogue**: The six Glitches: Congregation_Flash, Nav_Flash, Lived_Devil, Aged_Flicker, Red_Eyes_Flash and Logo_Flip.
+- **Target_Element**: The element a given Glitch acts on: the hero congregation photo (Congregation_Flash), the Navbar links (Nav_Flash), the "A faith that is truly lived." line (Lived_Devil), Pastor Elias's bio line (Aged_Flicker), a Homepage shepherd portrait (Red_Eyes_Flash) and the Navbar logo cross (Logo_Flip).
 - **Logo_Flip**: The 200ms upside-down turn of the Navbar logo cross.
+- **Played_List**: The list of Glitch identifiers already played, stored in sessionStorage under the Played_Key.
+- **Played_Key**: sessionStorage key `meridian.glitchesPlayed`.
+- **Visibility_Threshold**: 60% of a Target_Element's area visible in the viewport, measured by IntersectionObserver.
+- **Dwell_Time**: 2 seconds of continuous time during which a Target_Element stays at or above the Visibility_Threshold.
+- **Glitch_Spacing**: The minimum gap of 12 seconds between the start of any two Glitches.
+- **Open_Overlay**: Any open dialog or menu, including the Mobile menu, the Mail_Dialog and any modal dialog.
 - **Page_Load_Time**: The moment a Light_Side page finishes loading.
 - **Reduced_Motion**: The browser setting `prefers-reduced-motion: reduce`.
 - **Audio_Manager**: The single shared audio module (in `src/features/audio/`) that plays, fades and mutes all sound.
@@ -72,6 +84,13 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 - **Hero_Join_Button**: The main join button in the Homepage hero.
 - **Members_Banner**: The Homepage banner showing the members count.
 - **Footer_Line**: The italic serif line above the Footer contact grid.
+- **Bound_Testimonial**: The bound player's testimonial card in `src/components/Testimonials`, with the saved-seat photo, the player's name on the place card and the bio line "Came for one evening · member since tonight".
+- **Martha_Note**: The existing component `src/components/MarthaNote` that shows the Homepage line "Not like that, child. Try again." to a bound player.
+- **Fail_Note**: The card shown to a bound player on the Homepage, defined in Requirement 15.
+- **Fail_Note_Closed_Flag**: sessionStorage key `meridian.failNoteClosed`.
+- **Look_Around_List**: The list in the Fail_Note headed "Look around. Things have changed:".
+- **Highlight_Outline**: A soft gold outline shown on a Look_Around_List target for 2 seconds, with no flashing.
+- **Cookie_Bar**: The existing Homepage cookie notice bar fixed at the bottom of the screen.
 - **Safe_Storage**: The existing wrapper that catches every sessionStorage exception and returns a default.
 - **First_Name**: The first word of the player's name from `meridian.fullName`.
 - **README**: `README.md` in the repository root.
@@ -85,42 +104,56 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 #### Acceptance Criteria
 
 1. THE Glitch_Controller SHALL limit each Glitch to a duration of 250ms or less.
-2. THE Glitch_Controller SHALL leave at least 6 seconds between the start of one Glitch and the start of the next, counting every Glitch, Logo_Flip and shared scheduler event.
-3. THE App SHALL show no more than 3 flashes in any one-second window.
-4. WHILE Reduced_Motion is active, THE Glitch_Controller SHALL fire no Glitch and no Logo_Flip.
-5. WHILE Reduced_Motion is active, THE Jumpscare_Overlay SHALL show the Jumpscare_Image as a still image with no shake and no zoom.
-6. WHILE the player has made no click on the page, THE Audio_Manager SHALL play no sound.
-7. WHEN the Mute_Toggle is muted, THE Audio_Manager SHALL silence all audio and cancel any speech.
-8. IF an audio file fails to load or play, THEN THE Audio_Manager SHALL continue without sound and without showing an error.
-9. WHILE Reduced_Motion is active, THE App SHALL replace each Batch D animation with a fade or an instant change, as stated in the requirement for that feature.
-10. THE App SHALL make every new interactive control operable by keyboard, with a visible focus style and a Touch_Target of at least 44px in height.
-11. THE App SHALL send no network request containing player data for any Batch D feature.
-12. WHERE a browser API used by Batch D is unavailable, THE App SHALL skip the dependent feature without error and without a visible message.
+2. THE Glitch_Controller SHALL leave at least the Glitch_Spacing of 12 seconds between the start of one Glitch and the start of the next, counting every Glitch including the Logo_Flip.
+3. THE App SHALL leave at least 6 seconds between the start of any two Glitches or shared scheduler events, as the global floor that applies to every Batch D feature.
+4. THE App SHALL show no more than 3 flashes in any one-second window.
+5. WHILE Reduced_Motion is active, THE Glitch_Controller SHALL fire no Glitch.
+6. WHILE Reduced_Motion is active, THE Jumpscare_Overlay SHALL show the Jumpscare_Image as a still image with no shake and no zoom.
+7. WHILE the player has made no click on the page, THE Audio_Manager SHALL play no sound.
+8. WHEN the Mute_Toggle is muted, THE Audio_Manager SHALL silence all audio and cancel any speech.
+9. IF an audio file fails to load or play, THEN THE Audio_Manager SHALL continue without sound and without showing an error.
+10. WHILE Reduced_Motion is active, THE App SHALL replace each Batch D animation with a fade or an instant change, as stated in the requirement for that feature.
+11. THE App SHALL make every new interactive control operable by keyboard, with a visible focus style and a touch target of at least 44px in height.
+12. THE App SHALL send no network request containing player data for any Batch D feature.
+13. WHERE a browser API used by Batch D is unavailable, THE App SHALL skip the dependent feature without error and without a visible message.
 
-### Requirement 2: Glitch controller and the five Glitches
+### Requirement 2: Glitch controller and the Glitch catalogue
 
-**User Story:** As a player, I want rare, brief glitches that hint the church site is a front for an archive, so that the Light_Side feels uneasy without being unsafe.
+**User Story:** As a player, I want rare, brief glitches that play only when I am looking at them, so that the Light_Side feels uneasy ("did I just see that?") without feeling broken or nagging.
 
 #### Acceptance Criteria
 
 1. THE Glitch_Controller SHALL be the only component that schedules Glitches, and no other component SHALL run an independent glitch timer.
 2. THE Glitch_Controller SHALL reside in `src/features/glitch/` and SHALL expose its state to Light_Side components through a React context.
 3. THE Glitch_Controller SHALL fire Glitches only on Light_Side pages.
-4. IF the player has joined, THEN THE Glitch_Controller SHALL fire no Glitch.
-5. WHILE the player is on a Join_Flow step, THE Glitch_Controller SHALL fire no Glitch.
-6. THE Glitch_Controller SHALL fire no Glitch earlier than 20 seconds after Page_Load_Time.
-7. WHILE the player remains on a Light_Side page, THE Glitch_Controller SHALL shorten the average interval between Glitches as elapsed time grows, never below the 6-second minimum of Requirement 1.
-8. WHEN the Glitch_Controller selects a Glitch, THE Glitch_Controller SHALL pick at random from the Glitch_Catalogue and SHALL exclude the Glitch fired immediately before.
-9. WHEN Congregation_Flash fires, THE Homepage hero SHALL show the image `congregation-dark.webp` in place of the congregation photo for 250ms or less.
-10. WHEN Nav_Flash fires, THE Navbar SHALL show the text "ARCHIVE · SUBJECTS · INITIATION" in place of its usual links for 250ms or less.
-11. WHEN Lived_Devil fires, THE Homepage SHALL change the word "lived" in "A faith that is truly lived." to "devil" for 250ms or less.
-12. WHEN Aged_Flicker fires, THE Homepage SHALL show the line "Why hasn't he aged?" in place of Pastor Elias's bio line for 250ms or less.
-13. WHEN Red_Eyes_Flash fires, THE Homepage SHALL show `dark-elias.webp` in place of a shepherd portrait for 150ms or less.
-14. IF the element needed for the selected Glitch is not on the current page, THEN THE Glitch_Controller SHALL select a different Glitch whose element is present, and SHALL fire none if no element is present.
-15. WHILE a Glitch is active, THE App SHALL keep every link, button and field operable.
-16. THE Glitch_Controller SHALL take all Glitch copy and image paths from `src/content`.
-17. THE Glitch_Controller SHALL keep the accessible name and reading order of each affected element unchanged during a Glitch.
-18. WHILE Midnight_Mode is not active, THE Glitch_Controller SHALL use the normal scheduling curve of criterion 7.
+4. THE Glitch_Controller SHALL play each Glitch in the Glitch_Catalogue at most once per visit.
+5. WHEN a Glitch plays, THE Glitch_Controller SHALL add its identifier to the Played_List stored in sessionStorage under the Played_Key through Safe_Storage.
+6. WHEN the Glitch_Controller starts, THE Glitch_Controller SHALL read the Played_List and SHALL NOT play any Glitch already in it.
+7. WHEN every Glitch in the Glitch_Catalogue is in the Played_List, THE Glitch_Controller SHALL stop scheduling for the rest of the visit.
+8. THE Glitch_Controller SHALL fire a Glitch only while its Target_Element is at or above the Visibility_Threshold, measured by IntersectionObserver.
+9. THE Glitch_Controller SHALL fire a Glitch only after its Target_Element has stayed at or above the Visibility_Threshold for the Dwell_Time.
+10. IF a Target_Element leaves the Visibility_Threshold before the Dwell_Time ends, THEN THE Glitch_Controller SHALL reset that Target_Element's dwell timer and SHALL wait until the Target_Element is next at or above the Visibility_Threshold.
+11. THE Glitch_Controller SHALL fire the first Glitch no sooner than 20 seconds after Page_Load_Time.
+12. THE Glitch_Controller SHALL leave at least the Glitch_Spacing between the start of any two Glitches.
+13. WHEN more than one Target_Element qualifies at the same moment, THE Glitch_Controller SHALL fire the Glitch of the Target_Element that qualified first, in the order the Target_Elements came into view.
+14. WHILE the document is hidden, THE Glitch_Controller SHALL fire no Glitch.
+15. WHILE an Open_Overlay is open, THE Glitch_Controller SHALL fire no Glitch.
+16. WHILE the player is on a Join_Flow step, THE Glitch_Controller SHALL fire no Glitch.
+17. WHILE the player is on the Reveal, THE Glitch_Controller SHALL fire no Glitch.
+18. IF the player has joined, THEN THE Glitch_Controller SHALL fire no Glitch.
+19. WHILE Reduced_Motion is active, THE Glitch_Controller SHALL play no Glitch and SHALL add nothing to the Played_List.
+20. WHEN Congregation_Flash fires, THE Homepage hero SHALL show the image `congregation-dark.webp` in place of the congregation photo for 250ms or less.
+21. WHEN Nav_Flash fires, THE Navbar SHALL show the text "ARCHIVE · SUBJECTS · INITIATION" in place of its usual links for 250ms or less.
+22. WHEN Lived_Devil fires, THE Homepage SHALL change the word "lived" in "A faith that is truly lived." to "devil" for 250ms or less.
+23. WHEN Aged_Flicker fires, THE Homepage SHALL show the line "Why hasn't he aged?" in place of Pastor Elias's bio line for 250ms or less.
+24. WHEN Red_Eyes_Flash fires, THE Homepage SHALL show `dark-elias.webp` in place of a shepherd portrait for 150ms or less.
+25. WHEN Logo_Flip fires, THE Navbar logo cross SHALL turn upside down for 200ms and then return.
+26. THE Glitch_Controller SHALL fire each Glitch with no repeated flashing within its duration.
+27. WHILE a Glitch is active, THE App SHALL keep every link, button and field operable.
+28. THE Glitch_Controller SHALL take all Glitch copy and image paths from `src/content`.
+29. THE Glitch_Controller SHALL keep the accessible name and reading order of each affected element unchanged during a Glitch.
+30. WHILE the Join_Flow is open, THE Join_Flow SHALL keep its existing step 7 "SUBJECT RECORD 007" flash and SHALL gain no other Glitch.
+31. IF IntersectionObserver is unavailable, THEN THE Glitch_Controller SHALL fire no Glitch.
 
 ### Requirement 3: Tab title calls
 
@@ -177,7 +210,7 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 
 #### Acceptance Criteria
 
-1. THE ending order SHALL be Daylight_Page, "To morning", Jumpscare_Sequence, Homepage, then Final_Line.
+1. THE ending order for a player who is not in Bound_State SHALL be Escape_Daylight, "To morning", Jumpscare_Sequence, Homepage, then Final_Line.
 2. WHEN the player activates "To morning", THE App SHALL fade the screen to white over 1.2 seconds with a tolerance of 0.2 seconds.
 3. WHEN the fade to white completes, THE App SHALL hold white for 0.6 seconds with a tolerance of 0.1 seconds.
 4. WHEN the hold completes, THE Jumpscare_Overlay SHALL show the Jumpscare_Image full screen on black for 0.5 seconds with a tolerance of 0.1 seconds.
@@ -186,8 +219,8 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 7. WHEN the Jumpscare_Image appears and Sound_On holds, THE Audio_Manager SHALL play the Jumpscare_Sting once.
 8. WHEN the Jumpscare_Image time ends, THE App SHALL cut to black for 0.3 seconds with a tolerance of 0.1 seconds, then load the Homepage as normal.
 9. THE Jumpscare_Sequence SHALL show the Jumpscare_Image exactly once per run.
-10. THE Jumpscare_Sequence SHALL avoid a large bright full-screen flash by limiting the white screen to one fade and one hold, with no repeated white-to-dark flashes within one second of one another beyond the limit in Requirement 1.
-11. WHEN the Homepage loads after the Jumpscare_Sequence, THE Homepage SHALL show the Final_Line after a delay of several seconds, specifically 4 seconds with a tolerance of 1 second.
+10. THE Jumpscare_Sequence SHALL avoid a large bright full-screen flash by limiting the white screen to one fade and one hold, within the flash limit in Requirement 1.
+11. WHEN the Homepage loads after the Jumpscare_Sequence, THE Homepage SHALL show the Final_Line after a delay of 4 seconds with a tolerance of 1 second.
 12. THE Content_Note text SHALL read "Contains horror imagery: blood, occult symbols and a jumpscare."
 13. WHEN the Jumpscare_Overlay requests fullscreen on the Jumpscare_Overlay element just before the image, THE App SHALL wrap the request in a try/catch and continue normally if the request is refused.
 14. WHEN the Jumpscare_Overlay cuts to black, THE App SHALL exit fullscreen.
@@ -195,6 +228,7 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 16. WHILE Reduced_Motion is active, THE App SHALL skip the fullscreen request and the vibration.
 17. THE Final_Line, the Content_Note text and all Jumpscare_Sequence copy SHALL reside in `src/content`.
 18. WHILE the Jumpscare_Sequence runs, THE App SHALL keep the Mute_Toggle visible and operable.
+19. THE Escape_Daylight page SHALL keep its existing content, its "To morning" button and the Jumpscare_Sequence unchanged.
 
 ### Requirement 7: Sound system
 
@@ -207,7 +241,7 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 3. WHILE the player is on an Archive page other than the Daylight_Page, THE Audio_Manager SHALL play the Anti_Choir looping at volume 0.3.
 4. WHEN the Reveal turns the cross upside down, THE Audio_Manager SHALL play the Flip_Sting once.
 5. WHEN the Reveal drains the colours, THE Audio_Manager SHALL fade the Light_Choir out and the Anti_Choir in over 2 seconds with a tolerance of 0.2 seconds.
-6. WHILE the player is on the Daylight_Page, THE Audio_Manager SHALL play no sound.
+6. WHILE the player is on the Daylight_Page in either version, THE Audio_Manager SHALL play no sound.
 7. THE App SHALL display a Mute_Toggle that is visible on every page and operable by keyboard.
 8. WHEN the player changes the Mute_Toggle, THE Audio_Manager SHALL store the state in sessionStorage under the Mute_Key through Safe_Storage.
 9. WHEN a page loads, THE Audio_Manager SHALL restore the Mute_Toggle state from the Mute_Key.
@@ -326,8 +360,8 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 14. WHILE Reduced_Motion is active, THE Members_Banner SHALL change the number with no roll.
 15. WHILE the visitor has joined, THE Members_Banner SHALL show the current number as before.
 16. THE count the player receives when joining SHALL remain 114,204 on the membership card.
-17. WHEN the Glitch_Controller's shared scheduler fires a Logo_Flip, THE Navbar logo cross SHALL turn upside down for 200ms and then return.
-18. THE Logo_Flip SHALL occur at most 3 times per visit, at random intervals between 25 and 50 seconds, and SHALL keep at least 6 seconds from any Glitch.
+17. THE Logo_Flip SHALL be handled by the Glitch_Controller under the rules of Requirement 2, SHALL play once per visit, and SHALL count as one Glitch for the Glitch_Spacing.
+18. THE Logo_Flip SHALL fire only while the Navbar logo cross is at or above the Visibility_Threshold for the Dwell_Time.
 19. WHILE Reduced_Motion is active, THE Navbar logo cross SHALL stay upright.
 20. THE Footer_Line SHALL read "Leaving so soon? 114,203 people stayed." in italic serif, centred above the Footer contact grid.
 21. WHILE the player is in Bound_State, THE Footer_Line SHALL read "We knew you'd stay, {First_Name}."
@@ -347,3 +381,58 @@ The requirements are grouped to follow the brief: safety rules (1), glitch syste
 3. THE Credits section SHALL list the Freesound source by nomiqbomi, "choir sting 10", sound 578334, with its licence.
 4. THE Credits section SHALL list the Prince Valiant font credit.
 5. THE README SHALL add the subscriber email, the console layer and the other hidden features of this batch under "Hidden details".
+
+### Requirement 14: The bound testimonial stays as built
+
+**User Story:** As a maintainer, I want the hand-built bound testimonial left alone, so that Batch D does not overwrite finished work.
+
+#### Acceptance Criteria
+
+1. THE App SHALL leave the Bound_Testimonial in `src/components/Testimonials` unchanged by Batch D, including its saved-seat photo, the player's name on the place card and the bio line "Came for one evening · member since tonight".
+2. THE Fail_Note link "You're in What Our Members Say now." SHALL scroll to the Bound_Testimonial without modifying the Bound_Testimonial's content or markup beyond what the Highlight_Outline adds.
+
+### Requirement 15: Failure note and the bound Daylight page
+
+**User Story:** As a player who fails and is kept, I want a calm note that shows what changed and a Daylight page that explains the trap, so that I understand the lesson and can try another door.
+
+#### Acceptance Criteria
+
+1. THE App SHALL remove the Martha_Note line "Not like that, child. Try again." and its section, including the `src/components/MarthaNote` component, its content entries, its styles and its Homepage usage.
+2. WHILE the player is in Bound_State, is on the Homepage and the Fail_Note_Closed_Flag is not set, THE Homepage SHALL show the Fail_Note 4 seconds after the Homepage loads, with a tolerance of 1 second.
+3. WHEN the Fail_Note appears and Reduced_Motion is not active, THE Fail_Note SHALL slide in from the right side of the screen.
+4. WHILE Reduced_Motion is active, THE Fail_Note SHALL fade in instead of sliding.
+5. WHILE the viewport is wider than phone width, THE Fail_Note SHALL be fixed at the right side of the screen, vertically centred, about 300px wide.
+6. WHILE the viewport is phone width, THE Fail_Note SHALL be fixed at the bottom of the screen above the Cookie_Bar, at full width minus margins.
+7. THE Fail_Note SHALL use calm, out-of-story styling: an off-white card, a thin dark border, the body font and no blood imagery.
+8. THE Fail_Note SHALL show the heading "You didn't get out."
+9. THE Fail_Note SHALL show the line "{First_Name}, Lucia's “secret way” was the trap. You were kept."
+10. THE Fail_Note SHALL show the Look_Around_List headed "Look around. Things have changed:" in which each item is a link.
+11. THE Look_Around_List SHALL include the item "You're in What Our Members Say now." and WHEN the player follows it, THE App SHALL scroll to the Bound_Testimonial.
+12. THE Look_Around_List SHALL include the item "The member count has gone up by one. That one is you." and WHEN the player follows it, THE App SHALL scroll to the Members_Banner.
+13. THE Look_Around_List SHALL include the item "Friday's Vigil has saved you a seat." and WHEN the player follows it, THE App SHALL scroll to the Vigil_Card.
+14. WHERE the player left a prayer, THE Look_Around_List SHALL include the item "Your prayer has been answered." and WHEN the player follows it, THE App SHALL open the Prayer_Page.
+15. IF the player left no prayer, THEN THE Look_Around_List SHALL omit the item "Your prayer has been answered."
+16. THE Look_Around_List SHALL include the item "Lucia's door is scratched shut." and WHEN the player follows it, THE App SHALL open The_Way_Out.
+17. WHEN the player follows a Look_Around_List item that scrolls to a target, THE App SHALL show the Highlight_Outline on that target for 2 seconds with no flashing.
+18. WHILE Reduced_Motion is active, THE App SHALL show the Highlight_Outline without animation.
+19. THE Fail_Note SHALL show a primary button "What really happened →" that opens the Bound_Daylight page.
+20. THE Fail_Note SHALL show a secondary text button "Try another door" that opens The_Way_Out.
+21. WHEN the player opens The_Way_Out from the Fail_Note, THE App SHALL keep Lucia's door scratched shut and SHALL keep the other two doors playable.
+22. THE Fail_Note SHALL show a close (×) button.
+23. WHEN the player activates the close button, THE Fail_Note SHALL hide and THE App SHALL set the Fail_Note_Closed_Flag in sessionStorage through Safe_Storage so that the Fail_Note stays hidden for the visit.
+24. THE Fail_Note SHALL NOT trap focus and SHALL NOT block interaction with the rest of the Homepage.
+25. THE Fail_Note SHALL expose each control as keyboard-operable with a visible focus style and a touch target of at least 44px in height.
+26. WHILE the player is not in Bound_State, THE Homepage SHALL NOT show the Fail_Note.
+27. THE Fail_Note copy and the Look_Around_List items SHALL reside in `src/content`.
+28. WHILE the player is in Bound_State and opens the Daylight_Page route, THE App SHALL show Bound_Daylight.
+29. THE Bound_Daylight page SHALL use the same route and the same page as Escape_Daylight.
+30. THE Bound_Daylight page SHALL show the eyebrow "YOU DIDN'T GET OUT" in place of "YOU GOT OUT".
+31. THE Bound_Daylight page SHALL show the title "It felt like a way out. It was a trap."
+32. THE Bound_Daylight page SHALL replace the first two intro paragraphs with "Meridian isn't real. The people who build places like it are." and "Look at how it ended. A kind voice offered you a quicker way out, and you took it. That is the fifth warning sign below: a “way out” that is really another trap. In real life, it works because by then you're tired, frightened and grateful to anyone who seems to help."
+33. THE Bound_Daylight page SHALL keep the third intro paragraph, the warning signs, the real-world help callout and the closing unchanged from Escape_Daylight.
+34. THE Bound_Daylight page SHALL show no "To morning" button and SHALL trigger no Jumpscare_Sequence.
+35. THE Bound_Daylight page SHALL show two buttons at the end: "Try another door", which opens The_Way_Out, and "Back to the church", which opens the Homepage.
+36. WHEN the player opens the Homepage from "Back to the church", THE Homepage SHALL show the Bound_Testimonial.
+37. WHILE the player is in Bound_State, THE Progress_Guard SHALL allow the Daylight_Page route and SHALL NOT redirect the player away from it.
+38. THE Bound_Daylight copy SHALL reside in `src/content`.
+39. THE Escape_Daylight page SHALL stay exactly as it is for a player who is not in Bound_State, including "To morning" and the Jumpscare_Sequence.
