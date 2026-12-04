@@ -1,9 +1,10 @@
-/* Same look as the sound switch, stacked just above it in the bottom-left corner
-   (and lifted above the cookie banner while that is showing). */
+/* Phones and small tablets only: the same look as the sound switch, in the opposite
+   (bottom-right) corner, lifted above the cookie banner while that is showing.
+   Laptops have F11 and the one-time full screen note instead. */
 .fullscreen-toggle {
   position: fixed;
-  left: 1rem;
-  bottom: calc(1rem + 44px + 0.5rem + var(--cookie-banner-height, 0px));
+  right: 1rem;
+  bottom: calc(1rem + var(--cookie-banner-height, 0px));
   z-index: 35;
   display: inline-flex;
   align-items: center;
@@ -45,5 +46,11 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .fullscreen-toggle {
+    display: none;
   }
 }
