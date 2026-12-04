@@ -9,9 +9,10 @@ export const GLITCHES_PLAYED_KEY = 'meridian.glitchesPlayed'
 export const POLL_INTERVAL_MS = 250
 export const VISIBILITY_THRESHOLD = 0.6
 export const DWELL_MS = 2000
-/** How long each glitch stays on screen: a 2-second hold, one change in and one out (no flicker). */
+/** How long each glitch stays on screen: one change in and one out (no flicker). */
 export const GLITCH_DURATION_MS: Readonly<Record<GlitchId, number>> = {
-  'congregation-flash': 2000,
+  // The hero's dark congregation is a little shorter.
+  'congregation-flash': 1500,
   'nav-flash': 2000,
   'lived-devil': 2000,
   'aged-flicker': 2000,
