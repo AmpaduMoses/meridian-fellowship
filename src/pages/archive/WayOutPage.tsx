@@ -9,12 +9,13 @@ import {
 import { DoorCover } from '../../components/archive/Doors/DoorCover'
 import { PageHeading } from '../../components/archive/PageShell/PageHeading'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
-import { TRIAL_DOORS, TRIAL_HUB_COPY } from '../../content/archive/trials'
+import { TRIAL_DOORS, TRIAL_HUB_COPY, TRIAL_UI_COPY } from '../../content/archive/trials'
 import { boundContent } from '../../content/signup'
 import { isBound } from '../../features/registration/storage'
 import type { TrialId } from '../../content/archive/trials'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { archivePath } from '../../features/archive/routes'
+import { hasProgress } from '../../features/archive/progress'
 import type { ArchiveRouteKey } from '../../features/archive/routes'
 import './WayOutPage.css'
 
@@ -45,7 +46,10 @@ function Foxglove() {
   )
 }
 
-/** Jagged scratches over Lucia's door once the player is bound. Decoration only. */
+/**
+ * Jagged scratches over Lucia's door once the player is bound. The note sits on
+ * top of them so it stays readable. Decoration only.
+ */
 function Scratches() {
   return (
     <svg className="am-wayout__scratches" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -61,6 +65,8 @@ export default function WayOutPage() {
   usePageMeta(TRIAL_HUB_COPY.metaTitle, TRIAL_HUB_COPY.metaDescription)
   // Bound: Lucia's door is scratched through and cannot be opened again.
   const [bound] = useState(isBound)
+  // After winning Martha's or the investigator's game, the Mirror Room stays one click away.
+  const [won] = useState(() => hasProgress('trialWon'))
 
   return (
     <PageShell>
@@ -99,6 +105,13 @@ export default function WayOutPage() {
             </li>
           ))}
         </ul>
+        {won && (
+          <div className="am-wayout__mirror">
+            <Link className="am-wayout__mirror-link" to={archivePath('mirror-room')}>
+              {TRIAL_UI_COPY.mirrorLink}
+            </Link>
+          </div>
+        )}
       </section>
     </PageShell>
   )
