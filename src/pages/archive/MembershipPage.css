@@ -336,3 +336,12 @@
     animation: none;
   }
 }
+
+/* Three or four names: print smaller so the name stays a few lines on the card. */
+.am-root .am-membership__name[data-length='long'] {
+  font-size: clamp(1.3rem, 4.8vw, 1.65rem);
+}
+
+.am-root .am-membership__name[data-length='very-long'] {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+}

@@ -1,0 +1,49 @@
+/* Same look as the sound switch, stacked just above it in the bottom-left corner
+   (and lifted above the cookie banner while that is showing). */
+.fullscreen-toggle {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + 44px + 0.5rem + var(--cookie-banner-height, 0px));
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  color: #1f2a44;
+  background: rgba(248, 245, 238, 0.94);
+  border: 1px solid rgba(184, 149, 74, 0.8);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(31, 42, 68, 0.15);
+  font-family: var(--font-label, serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fullscreen-toggle:hover {
+  background: #f8f5ee;
+}
+
+.fullscreen-toggle:focus-visible {
+  outline: 2px solid #b8954a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .fullscreen-toggle {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .fullscreen-toggle__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

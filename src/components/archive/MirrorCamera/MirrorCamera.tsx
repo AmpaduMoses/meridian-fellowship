@@ -228,9 +228,12 @@ export function MirrorCamera({
       )}
 
       {!active && !complete && (
-        <button type="button" className="am-camera__button" onClick={handleBegin}>
-          {CAMERA_COPY.begin}
-        </button>
+        <>
+          <button type="button" className="am-camera__button" onClick={handleBegin}>
+            {CAMERA_COPY.begin}
+          </button>
+          <p className="am-camera__tips">{CAMERA_COPY.tips}</p>
+        </>
       )}
       {active && (
         <button type="button" className="am-camera__button" onClick={stop}>

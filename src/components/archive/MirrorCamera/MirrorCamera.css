@@ -83,6 +83,16 @@
   color: var(--am-muted-foreground);
 }
 
+.am-root .am-camera__tips {
+  max-width: 24rem;
+  margin: 0.75rem 0 0;
+  font-family: var(--am-font-type);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--am-muted-foreground);
+}
+
 .am-root .am-camera__message {
   min-height: 1.25rem;
   color: var(--am-blood-text);

@@ -15,6 +15,7 @@ import { JumpscareOverlay } from '../../features/jumpscare/JumpscareOverlay'
 import { archivePath } from '../../features/archive/routes'
 import { usePageMeta } from '../../features/archive/usePageMeta'
 import { isBound } from '../../features/registration/storage'
+import { endRunAfterEscape } from '../../features/state/gameState'
 import { StartOver } from '../../features/state/StartOver'
 import './DaylightPage.css'
 
@@ -128,10 +129,11 @@ export default function DaylightPage() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const goHome = useCallback(
-    () => navigate(CHURCH_HOME, { state: { showFinalLine: true } }),
-    [navigate],
-  )
+  // You got out: the run ends here and the church homepage starts clean.
+  const goHome = useCallback(() => {
+    endRunAfterEscape()
+    void navigate(CHURCH_HOME, { state: { showFinalLine: true } })
+  }, [navigate])
 
   // white (fade) -> hold -> image -> black -> homepage.
   const toMorning = useCallback(() => {

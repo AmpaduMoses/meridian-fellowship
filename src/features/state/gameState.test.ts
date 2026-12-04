@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PANEL_IDS } from '../archive/rules/shatteredWindow'
-import { applyGameRules, clearGameState, handleResetParam, staleKeys, windowRestored } from './gameState'
+import { applyGameRules, clearGameState, endRunAfterEscape, handleResetParam, staleKeys, windowRestored } from './gameState'
 import type { Snapshot } from './gameState'
 
 const ALL = JSON.stringify(PANEL_IDS)
@@ -143,6 +143,22 @@ describe('storage helpers', () => {
     expect(window.sessionStorage.getItem('meridian.cookies')).toBeNull()
     expect(window.sessionStorage.getItem('meridian.muted')).toBe('muted')
     expect(window.sessionStorage.getItem('other.app')).toBe('x')
+  })
+
+  it('endRunAfterEscape forgets the run but keeps judge mode, sound and answered notices', () => {
+    window.sessionStorage.setItem('meridian.fullName', 'Ada')
+    window.sessionStorage.setItem('meridian.shards', ALL)
+    window.sessionStorage.setItem('meridian.progress.mirrorPassed', '1')
+    window.sessionStorage.setItem('meridian.demo', '1')
+    window.sessionStorage.setItem('meridian.muted', 'muted')
+    window.sessionStorage.setItem('meridian.cookies', 'accepted')
+    endRunAfterEscape()
+    expect(window.sessionStorage.getItem('meridian.fullName')).toBeNull()
+    expect(window.sessionStorage.getItem('meridian.shards')).toBeNull()
+    expect(window.sessionStorage.getItem('meridian.progress.mirrorPassed')).toBeNull()
+    expect(window.sessionStorage.getItem('meridian.demo')).toBe('1')
+    expect(window.sessionStorage.getItem('meridian.muted')).toBe('muted')
+    expect(window.sessionStorage.getItem('meridian.cookies')).toBe('accepted')
   })
 
   it('/?reset=1 clears the state and drops the parameter', () => {

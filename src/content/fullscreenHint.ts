@@ -8,6 +8,9 @@ export const fullscreenHintContent = {
     mac: 'or press Control + ⌘ + F',
     other: 'or press F11',
   },
+  /** The always-visible switch beside the sound button. */
+  toggleEnter: 'Full screen',
+  toggleExit: 'Exit full screen',
   closeLabel: 'Close',
   regionLabel: 'Full screen suggestion',
   storageKey: 'meridian.fullscreenHint',

@@ -13,11 +13,12 @@ export interface ShardTriggerProps {
 
 /** A concealed piece of the page. No resting highlight; only direct contact reveals it. */
 export function ShardTrigger({ id, label, className, children }: ShardTriggerProps) {
-  const { found, recover } = useShards()
+  const { recover } = useShards()
+  // Recovering is idempotent, so a shard is never counted twice. The card shows on
+  // every click, so a revisited hiding place still answers instead of looking broken.
   const onClick = () => {
-    const isNew = !found.has(id)
     recover(id)
-    if (isNew) announceShardFound(id)
+    announceShardFound(id)
   }
   return (
     <button

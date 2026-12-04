@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { JoinedLine } from '../../components/archive/Member/JoinedLine'
+import { nameLength } from '../../components/archive/Member/nameLength'
 import { useMember } from '../../components/archive/Member/MemberContext'
 import { GoldRule, Sigil, WaxSeal } from '../../components/archive/Ornaments'
 import { PageShell } from '../../components/archive/PageShell/PageShell'
@@ -68,7 +69,9 @@ export default function KeptPage() {
             <h1 className="am-kept__title am-engraved-sm">{copy.title}</h1>
             <GoldRule className="am-kept__rule" />
             <p className="am-kept__label am-kept__awarded">{copy.awardedTo}</p>
-            <p className="am-kept__name">{fullName || UNRECORDED_NAME}</p>
+            <p className="am-kept__name" data-length={nameLength(fullName || '')}>
+              {fullName || UNRECORDED_NAME}
+            </p>
             <p className="am-kept__label am-kept__number">{copy.memberNumber}</p>
             <p className="am-kept__thanks">
               {copy.thanks} <span className="am-kept__bound">{copy.bound}</span>

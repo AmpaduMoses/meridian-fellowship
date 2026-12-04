@@ -121,3 +121,12 @@
 .am-root .am-kept__joined {
   text-align: center;
 }
+
+/* Three or four names: smaller, so the certificate keeps its shape. */
+.am-root .am-kept__name[data-length='long'] {
+  font-size: clamp(1.9rem, 7vw, 3.4rem);
+}
+
+.am-root .am-kept__name[data-length='very-long'] {
+  font-size: clamp(1.6rem, 6vw, 2.75rem);
+}

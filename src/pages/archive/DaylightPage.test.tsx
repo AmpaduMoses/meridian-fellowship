@@ -67,13 +67,15 @@ describe('Daylight page', () => {
     expect(screen.queryByRole('button', { name: A11Y_LABELS.escape })).toBeNull()
   })
 
-  it('"To morning" navigates to /', async () => {
+  it('"To morning" navigates to / and ends the run', async () => {
     setProgress('trialWon')
     setProgress('mirrorPassed')
     renderArchive('/antimeridian/daylight')
     await userEvent.click(await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 }))
     expect(await screen.findByText('church homepage', {}, { timeout: 8000 })).toBeInTheDocument()
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/)
+    expect(window.sessionStorage.getItem('meridian.fullName')).toBeNull()
+    expect(window.sessionStorage.getItem('meridian.progress.mirrorPassed')).toBeNull()
   })
 
   it('shows five numbered cards in an ordered list', async () => {

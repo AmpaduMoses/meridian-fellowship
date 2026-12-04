@@ -6,6 +6,7 @@ import { Sigil } from '../Ornaments/Sigil'
 import { WaxSeal } from '../Ornaments/WaxSeal'
 import { membershipContent as c } from '../../../content/archive/membership'
 import { JoinedLine } from './JoinedLine'
+import { nameLength } from './nameLength'
 
 export interface MembershipCardProps {
   /** The name as printed so far (shorter than `fullName` while typing). */
@@ -42,7 +43,11 @@ export function MembershipCard({ shownName, fullName, typing = false, stamped = 
           </header>
           <div className="am-membership__ident">
             <p className="am-membership__motto">{c.cardMotto}</p>
-            <p className="am-membership__name" aria-label={typing ? fullName : undefined}>
+            <p
+              className="am-membership__name"
+              data-length={nameLength(fullName)}
+              aria-label={typing ? fullName : undefined}
+            >
               {shownName}
               {typing && <span aria-hidden="true" className="am-membership__caret" />}
             </p>

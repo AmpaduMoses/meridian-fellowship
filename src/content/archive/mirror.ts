@@ -72,6 +72,8 @@ export const CAMERA_COPY = {
   stop: 'Stop camera',
   /** One line telling the player what to do. */
   guide: 'Make the sign of the cross, slowly, in front of the mirror.',
+  /** Shown under Begin before the camera starts: the conditions hand tracking needs. */
+  tips: "Works best in good light, about an arm's length from the screen, with your head and both shoulders in view. Be the only one in the picture, with a plain wall behind you if you can. Point with one finger and move slowly.",
   /** Status text while the camera runs. */
   status: 'Camera on. Nothing is recorded or sent.',
   /** Label of the pentagram loader while the hand tracker loads. */

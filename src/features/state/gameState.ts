@@ -49,6 +49,19 @@ const MEMBER_ONLY_PREFIXES: readonly string[] = ['meridian.spoken.']
 /** The only choice that survives "Start over": sound muted. Everything else starts fresh. */
 export const KEEP_ON_RESET: readonly string[] = ['meridian.muted']
 
+/**
+ * Also kept when the player escapes (Daylight, "To morning"): the same visitor
+ * in the same visit, so judge mode stays on and notices already answered stay
+ * answered. Only the run itself (name, answers, progress) is forgotten.
+ */
+export const KEEP_ON_ESCAPE: readonly string[] = [
+  ...KEEP_ON_RESET,
+  'meridian.demo',
+  'meridian.cookies',
+  'meridian.cookiesDismissed',
+  'meridian.fullscreenHint',
+]
+
 export type Snapshot = Readonly<Record<string, string | undefined>>
 
 function present(value: string | undefined): boolean {
@@ -137,17 +150,25 @@ export function applyGameRules(): void {
   }
 }
 
-/** Forgets the player, all progress and every notice choice. Keeps only the sound mute. */
-export function clearGameState(): void {
+/** Forgets the player, all progress and every notice choice. Keeps only the sound mute (or `keep`). */
+export function clearGameState(keep: readonly string[] = KEEP_ON_RESET): void {
   const store = storage()
   if (!store) return
   try {
     for (const key of meridianKeys(store)) {
-      if (!KEEP_ON_RESET.includes(key)) store.removeItem(key)
+      if (!keep.includes(key)) store.removeItem(key)
     }
   } catch {
     /* storage unavailable: a reload starts fresh anyway */
   }
+}
+
+/**
+ * The escape ending is over: you got out, so the church no longer knows you.
+ * Forgets the run but keeps judge mode, sound and answered notices.
+ */
+export function endRunAfterEscape(): void {
+  clearGameState(KEEP_ON_ESCAPE)
 }
 
 /** Handles /?reset=1 before the app renders: clears the state and drops the parameter. */

@@ -16,6 +16,7 @@ import { Logo } from '../Logo/Logo';
 import { useGlitch, useGlitchOverlay, useGlitchTarget } from '../../features/glitch/glitchCore';
 import { glitchContent } from '../../content/glitch';
 import { SoundToggleLight } from '../SoundToggleLight/SoundToggleLight';
+import { FullscreenToggle } from '../FullscreenToggle/FullscreenToggle';
 import { navContent } from '../../content/nav';
 import { memberAreaContent } from '../../content/memberArea';
 import { useMembership } from '../../features/registration/useMembership';
@@ -130,6 +131,7 @@ export function Navbar(): React.ReactElement {
         </nav>
 
         <SoundToggleLight />
+        <FullscreenToggle />
 
         {/* ── Hamburger button (mobile only) ──────────────── */}
         <button
