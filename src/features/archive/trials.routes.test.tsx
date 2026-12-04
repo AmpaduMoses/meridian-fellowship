@@ -47,6 +47,8 @@ const pathname = () => screen.getByTestId('where').textContent
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  // The Way Out and the trials need the whole window: all six shards.
+  window.sessionStorage.setItem('meridian.shards', JSON.stringify(['the-wolf', 'the-last-supper', 'the-kiss', 'the-denial', 'the-trial', 'peters-cross']))
   window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   clearProgress()
   forced.found = null
@@ -70,6 +72,10 @@ afterEach(() => {
   forced.found = null
 })
 
+// The Way Out and the trials need the whole window: all six shards in storage.
+function storeWholeWindow() {
+  window.sessionStorage.setItem('meridian.shards', JSON.stringify([...PANEL_IDS]))
+}
 const GUARDED: ReadonlyArray<readonly [string, ProgressFlag]> = [
   ['/antimeridian/mirror-room', 'trialWon'],
   ['/antimeridian/daylight', 'mirrorPassed'],

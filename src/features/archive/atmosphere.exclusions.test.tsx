@@ -18,6 +18,8 @@ function renderAt(path: string) {
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  // The Way Out and the trials need the whole window: all six shards.
+  window.sessionStorage.setItem('meridian.shards', JSON.stringify(['the-wolf', 'the-last-supper', 'the-kiss', 'the-denial', 'the-trial', 'peters-cross']))
   window.sessionStorage.setItem('meridian.fullName', 'Test Member')
   clearProgress()
   window.scrollTo = vi.fn()

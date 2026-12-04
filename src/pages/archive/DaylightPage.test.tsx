@@ -35,6 +35,8 @@ function renderArchive(path: string) {
 beforeEach(() => {
   window.sessionStorage.clear()
   window.sessionStorage.setItem('meridian.archive.contentNote', '1')
+  // The Way Out and the trials need the whole window: all six shards.
+  window.sessionStorage.setItem('meridian.shards', JSON.stringify(['the-wolf', 'the-last-supper', 'the-kiss', 'the-denial', 'the-trial', 'peters-cross']))
   clearProgress()
   window.scrollTo = vi.fn()
   saveSignup(
@@ -57,6 +59,7 @@ beforeEach(() => {
 
 describe('Daylight page', () => {
   it('has no sound toggle and no Escape control', async () => {
+    setProgress('trialWon')
     setProgress('mirrorPassed')
     renderArchive('/antimeridian/daylight')
     await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 })
@@ -65,6 +68,7 @@ describe('Daylight page', () => {
   })
 
   it('"To morning" navigates to /', async () => {
+    setProgress('trialWon')
     setProgress('mirrorPassed')
     renderArchive('/antimeridian/daylight')
     await userEvent.click(await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 }))
@@ -73,6 +77,7 @@ describe('Daylight page', () => {
   })
 
   it('shows five numbered cards in an ordered list', async () => {
+    setProgress('trialWon')
     setProgress('mirrorPassed')
     const { container } = renderArchive('/antimeridian/daylight')
     await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 })
@@ -88,6 +93,7 @@ describe('Daylight page', () => {
   })
 
   it('has no BloodAsset and no sigil', async () => {
+    setProgress('trialWon')
     setProgress('mirrorPassed')
     const { container } = renderArchive('/antimeridian/daylight')
     await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 })

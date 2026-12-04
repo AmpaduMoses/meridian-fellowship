@@ -109,6 +109,7 @@ describe('small fixes', () => {
 
   it('the Daylight page has the St Peter note before "To morning"', async () => {
     join()
+    setProgress('trialWon')
     setProgress('mirrorPassed')
     const { container } = renderArchive('/antimeridian/daylight')
     const button = await screen.findByRole('button', { name: 'To morning' }, { timeout: 15000 })
