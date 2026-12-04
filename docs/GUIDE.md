@@ -39,8 +39,8 @@ You can move back and forth. The church side changes depending on what you did u
 6. **The Way Out** opens when the window is whole. Three doors:
    - **Lucia's secret way.** Friendly, and impossible to fail. That's the problem.
    - **Martha's notebook** and **the investigator's file.** Six questions about the lore. Get four right to pass. A third wrong answer sends you back.
-7. **The Mirror Room.** Make the sign of the cross, the true way: forehead, chest, left, right. Use your camera (hand tracking runs on your device) or tap the four lights.
-8. **Daylight.** The way out of the fiction: warning signs of coercive groups, real recent cases with sources, and who to call. Then "To morning".
+7. **The Mirror Room.** Make the sign of the cross, the true way: forehead, chest, left, right. Use your camera (hand tracking runs on your device) or tap the four lights. The camera works best in good light, about an arm's length from the screen with your head and both shoulders in view, alone in the picture against a plain background, pointing with one finger and moving slowly. The page shows this tip under the Begin button. If it still won't respond, tap the four lights.
+8. **Daylight.** The way out of the fiction: warning signs of coercive groups, real recent cases with sources, and who to call. Then "To morning" ends the run.
 
 ---
 
@@ -48,8 +48,8 @@ You can move back and forth. The church side changes depending on what you did u
 
 | Ending | How you get there | What changes afterwards |
 |---|---|---|
-| **Escaped (Daylight)** | Pass Martha's or the investigator's game, then make the true sign in the Mirror Room | You leave through Daylight. The church greets you by name as a member |
-| **Kept** | Any of three traps: take Lucia's door to the altar, perform the Rite of Departure on the Rituals page, or make the upside-down sign in the Mirror Room | A kept certificate, then you are "returned to your seat". The homepage changes: the member count goes up by one, the first testimonial is yours (your name on a saved seat), the Vigil card says your seat is ready, and a note appears listing what changed. Lucia's door is scratched shut |
+| **Escaped (Daylight)** | Pass Martha's or the investigator's game, then make the true sign in the Mirror Room | You leave through Daylight. "To morning" ends the run: the homepage comes back clean, as if you had never joined (no name, no members' area), and one last line appears. Judge mode and the sound setting are kept |
+| **Kept** | Any of three traps: take Lucia's door to the altar, perform the Rite of Departure on the Rituals page, or make the upside-down sign in the Mirror Room | A kept certificate. Its "Return to the church" button (or a 10-second wait) fades to white and takes you to the top of the church homepage, which has changed: the member count goes up by one, the first testimonial is yours (your name on a saved seat), the Vigil card says your seat is ready, and a note appears listing what changed. Lucia's door is scratched shut |
 | **Escaping after being kept** | Find another door, win, pass the Mirror | Being kept is undone. The latest ending always replaces the earlier one |
 
 The progress rules are strict and consistent: no archive without joining, no Way Out without all six shards, no Mirror without a win. Start over (both endings, the archive footer, or `/?reset=1`) returns everything to the beginning.
@@ -71,7 +71,7 @@ The progress rules are strict and consistent: no archive without joining, no Way
 | **The newsletter** | Homepage → Stay connected | Subscribe (any made-up address), then open three archive pages or stay 90 seconds: a message from Pastor Elias arrives |
 | **Your prayer** | Prayer page | Light a candle with a prayer request. Later, in the archive's Correspondence, find it in Earl's ledger with his note about you |
 | **Your answers** | Archive → Writings | Your initiation record, filled in from the welcome questions |
-| **Members' area** | After joining | The church greets you by name and offers a way back into the archive |
+| **Members' area** | After joining (until you escape) | The church greets you by name and offers a way back into the archive |
 | **The Shepherds** | Church and archive | Five pastors since 1906. Look at the eyes, and the ring |
 
 ---
@@ -88,7 +88,7 @@ Meridian's tricks are not invented. The Daylight page lists the warning signs of
 - **Reduced motion:** with the system setting on, there are no glitches, no shaking, no full screen, and the final image is still.
 - **No flashing:** each glitch is a single 2-second change, never more than three changes a second, and no bright full-screen flashes.
 - **Keyboard and screen readers:** labelled controls, focus states, live regions, 44 px tap targets, and automated axe accessibility tests.
-- **Camera:** optional. Hand tracking runs entirely on the device, nothing is recorded, and there is always a tap alternative.
+- **Camera:** optional. Hand tracking runs entirely on the device, nothing is recorded, and there is always a tap alternative. It struggles in dim light or with a bright window behind you, when you sit too close for your shoulders to show, when someone else is in the picture, against a busy background, or with fast movements; the Mirror Room says so before you start.
 - **Consent:** the cookie banner is part of the fiction (the site sets no cookies). Closing it is not treated as accepting.
 
 ---
